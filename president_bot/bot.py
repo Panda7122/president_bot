@@ -11,7 +11,7 @@ from .wallet import UserError, Wallet
 log = logging.getLogger(__name__)
 
 EXTENSIONS = tuple(
-    f"president_bot.cogs.{name}" for name in ("economy", "loans", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "mahjong", "town", "heist", "cards", "pets", "outdoors")
+    f"president_bot.cogs.{name}" for name in ("economy", "loans", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "mahjong", "town", "heist", "cards", "pets", "lobby", "outdoors", "monsters", "shop", "abilities")
 )
 
 
@@ -53,7 +53,8 @@ class PresidentBot(commands.Bot):
 
     def missing_access_help(self) -> str:
         permissions = discord.Permissions(
-            view_channel=True, send_messages=True, embed_links=True, attach_files=True, connect=True, speak=True
+            view_channel=True, send_messages=True, embed_links=True, attach_files=True, connect=True, speak=True,
+            manage_roles=True,  # 商店販賣身份組用
         )
         url = discord.utils.oauth_url(
             self.application_id, permissions=permissions, scopes=("bot", "applications.commands")

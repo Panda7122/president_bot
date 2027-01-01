@@ -1,0 +1,115 @@
+# 寵物設備清單。改完存檔後重新啟動機器人就會生效。
+# id 是存檔用的代號，只能用英文、數字和底線。有人擁有之後就不要再改；其他欄位都可以隨時改。
+#
+# type 決定設備的功能：
+#   heat        加溫，power 是最多增加幾度
+#   cool        降溫，power 是最多降低幾度
+#   humid       加濕，power 是最多增加的濕度（%）
+#   dry         除濕，power 是最多降低的濕度（%）
+#   controller  自動控制上面四種設備，維持在最適合的溫度與濕度。本身不會加溫或加濕，不用 power
+#   box         隔絕天氣變化，power 是減少的幅度（%），最多 90。溫度會接近過去一天的平均
+#   toy         心情下降變慢，power 是減少的比例（%），最多 90
+# days 是使用壽命（天），再買一次可以延長
+# pets 是哪些寵物能用（填寵物的 id），省略代表需要控制溫度或濕度的寵物都能用
+
+[[equipment]]
+id = "heat_lamp"
+name = "保溫燈"
+emoji = "💡"
+price = 3000
+type = "heat"
+power = 18
+days = 30
+
+[[equipment]]
+id = "ceramic_heater"
+name = "陶瓷加熱器"
+emoji = "🔥"
+price = 8000
+type = "heat"
+power = 32
+days = 60
+
+[[equipment]]
+id = "air_conditioner"
+name = "冷氣"
+emoji = "🧊"
+price = 6000
+type = "cool"
+power = 15
+days = 60
+
+[[equipment]]
+id = "mister"
+name = "噴霧器"
+emoji = "💦"
+price = 2000
+type = "humid"
+power = 40
+days = 30
+
+[[equipment]]
+id = "dehumidifier"
+name = "除濕機"
+emoji = "🌬️"
+price = 4000
+type = "dry"
+power = 50
+days = 60
+
+[[equipment]]
+id = "terrarium"
+name = "保溫飼養箱"
+emoji = "📦"
+price = 5000
+type = "box"
+power = 70
+days = 180
+
+[[equipment]]
+id = "controller"
+name = "恆溫恆濕控制器"
+emoji = "🎛️"
+price = 30000
+type = "controller"
+days = 30
+
+[[equipment]]
+id = "wheel"
+name = "滾輪"
+emoji = "🎡"
+price = 1500
+type = "toy"
+power = 50
+days = 60
+pets = ["hamster"]
+
+[[equipment]]
+id = "cat_tree"
+name = "貓跳台"
+emoji = "🪜"
+price = 3000
+type = "toy"
+power = 50
+days = 90
+pets = ["cat"]
+
+[[equipment]]
+id = "chew_toy"
+name = "潔牙骨玩具"
+emoji = "🦴"
+price = 1500
+type = "toy"
+power = 40
+days = 30
+pets = ["dog", "rabbit"]
+
+[[equipment]]
+id = "perch"
+name = "棲木與鏡子"
+emoji = "🪞"
+price = 2500
+type = "toy"
+power = 40
+days = 60
+pets = ["parrot", "chicken"]

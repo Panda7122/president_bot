@@ -8,7 +8,7 @@ from discord.ext import commands
 from ..cards import Card, Cards, draw_sheet
 from ..catalog import catalog
 from ..wallet import UserError
-from .boards import whisper
+from .boards import admin_only, whisper
 from .casino import LOSE, PLAYING, WIN, image_file
 
 PAGE = 20
@@ -105,7 +105,7 @@ class TradeOffer(discord.ui.View):
 @app_commands.guild_only()
 class CardCog(commands.GroupCog, group_name="卡牌", group_description="抽卡、蒐集與交換"):
     def __init__(self, bot):
-        self.cards = Cards(bot.wallet, catalog())
+        self.bot, self.cards = bot, Cards(bot.wallet, catalog())
 
     async def card_names(self, interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
         found = [c for c in self.cards.catalog.cards.values() if current.strip().lower() in c.name.lower()]
@@ -176,6 +176,13 @@ class CardCog(commands.GroupCog, group_name="卡牌", group_description="抽卡�
         await interaction.response.send_message(
             member.mention, embed=offer.embed(), view=offer, allowed_mentions=discord.AllowedMentions(users=[member])
         )
+
+    @app_commands.command(name="掉落", description="管理員：在這個頻道立刻掉落一張卡牌")
+    async def drop(self, interaction: discord.Interaction):
+        if await admin_only(interaction):
+            await interaction.response.defer(ephemeral=True)
+            await self.bot.get_cog("LobbyCog").drop_card(interaction.guild_id, interaction.channel)
+            await interaction.followup.send("已掉落卡牌", ephemeral=True)
 
 
 async def setup(bot):

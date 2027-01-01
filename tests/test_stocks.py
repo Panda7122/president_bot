@@ -29,8 +29,8 @@ def market():
 
 
 def test_hours_and_trading_day():
-    assert [sm.is_open(at(4, *t)) for t in ((4, 59), (5, 0), (8, 59), (9, 0), (0, 0))] == [True, False, False, True, True]
-    assert sm.trading_day(at(5, 4, 59)) == sm.trading_day(at(4, 9)) == "2027-01-04"
+    assert [sm.is_open(at(4, *t)) for t in ((11, 59), (12, 0), (23, 59), (0, 0), (9, 0))] == [False, True, True, False, False]
+    assert sm.trading_day(at(5, 11, 59)) == sm.trading_day(at(4, 12)) == "2027-01-04"
 
 
 def test_scores():
@@ -48,11 +48,11 @@ def test_daily_limit_and_new_day_base(market):
     for i in range(20):
         s = market.update(50, at(4, 13, i), good, 7, 0, noise=0.01)
     assert s.price == 15_000 and s.base == 10_000
-    assert market.update(50, at(5, 5, 0), NONE, 7, 0, noise=-0.01).base == 10_000  # 收市前最後一期仍屬前一日
-    s = market.update(50, at(5, 9, 10), good, 7, 0, noise=0.01)
+    assert market.update(50, at(5, 0, 0), NONE, 7, 0, noise=-0.01).base == 10_000  # 收市前最後一期仍屬前一日
+    s = market.update(50, at(5, 12, 10), good, 7, 0, noise=0.01)
     assert s.base == 14_850 and s.price > 15_000
     for i in range(40):
-        s = market.update(50, at(5, 10, i), BAD, 0, 0, noise=-0.01)
+        s = market.update(50, at(5, 13, i), BAD, 0, 0, noise=-0.01)
     assert s.price == 7_425
 
 
@@ -147,23 +147,23 @@ def test_affordable_is_the_maximum(price):
 
 def test_plan_buys_once_per_day(market):
     assert market.add_plan(1, 2, 50, 250, 1, at(4, 12)) == "2027-01-05"
-    assert market.run_plans(at(4, 13)) == [] == market.run_plans(at(5, 8, 59))
-    notice, = market.run_plans(at(5, 9))
+    assert market.run_plans(at(4, 13)) == [] == market.run_plans(at(5, 11, 59))
+    notice, = market.run_plans(at(5, 12))
     assert notice.user_id == 2 and "**2** 股" in notice.text
-    assert market.wallet.balance(1, 2) == START - 210 and market.run_plans(at(5, 23)) == []
-    assert market.run_plans(at(6, 4)) == []  # 凌晨仍是前一個交易日
-    assert len(market.run_plans(at(9, 9))) == 1 and market.orders(1, 2)[0].next_day == "2027-01-10"  # 錯過的不補
+    assert market.wallet.balance(1, 2) == START - 210 and market.run_plans(at(5, 20)) == []
+    assert market.run_plans(at(6, 4)) == []  # 休市
+    assert len(market.run_plans(at(9, 12))) == 1 and market.orders(1, 2)[0].next_day == "2027-01-10"  # 錯過的不補
 
 
 def test_plan_skips_and_replaces(market):
     market.add_plan(1, 2, 50, 50, 1, at(4, 12))
     market.add_plan(1, 2, 50, 5_000, 7, at(4, 12))
     assert len(market.orders(1, 2)) == 1
-    notice, = market.run_plans(at(5, 9))
+    notice, = market.run_plans(at(5, 12))
     assert "餘額不足" in notice.text and market.wallet.balance(1, 2) == START and market.holdings(1, 2) == []
     assert market.orders(1, 2)[0].next_day == "2027-01-12"
     market.add_plan(1, 2, 50, 104, 1, at(5, 12))
-    assert "不夠買 1 股" in market.run_plans(at(6, 9))[0].text
+    assert "不夠買 1 股" in market.run_plans(at(6, 12))[0].text
 
 
 def test_targets(market):
@@ -208,15 +208,15 @@ def test_step_runs_orders_and_sends_dm(market):
         bot.get_user.return_value = user
         bot.get_channel.return_value.members = []
         cog = stocks.Stocks(bot, model)
-        cog.slot = cog.slot_of(at(5, 8, 59))
+        cog.slot = cog.slot_of(at(5, 11, 59))
         market.add_plan(1, 2, 50, 250, 1, at(4, 12))
-        await cog.step(at(5, 9, 0))
+        await cog.step(at(5, 12, 0))
         assert "定期定額買進" in user.send.await_args.args[0]
         market.add_target(1, 2, 50, 10_100, None)
-        cog.slot = cog.slot_of(at(6, 4, 50))  # 收市前最後一次更新也要成交
+        cog.slot = cog.slot_of(at(5, 23, 50))  # 收市前最後一次更新也要成交
         for i in range(5):  # 五個人都說一樣的話，仍算五個人
-            await cog.on_message(NS(channel=NS(id=50), author=NS(id=i, bot=False), created_at=at(6, 4, 52), content="讚"))
-        await cog.step(at(6, 5, 0))
+            await cog.on_message(NS(channel=NS(id=50), author=NS(id=i, bot=False), created_at=at(5, 23, 52), content="讚"))
+        await cog.step(at(6, 0, 0))
         assert "停利賣出" in user.send.await_args.args[0] and user.send.await_count == 2
         for command, args in ((cog.plan, (NS(id=50, mention=""), 100)), (cog.show_orders, ()), (cog.cancel_order, (3,))):
             it = NS(guild_id=1, user=NS(id=2), response=AsyncMock())
@@ -297,3 +297,8 @@ def test_position_commands(market):
         assert "拿回 **100** 元" in texts[3] and "跌到 90.50 元買進 2 股" in texts[5]
 
     asyncio.run(run())
+
+
+def test_plan_before_opening_starts_today(market):
+    assert market.add_plan(1, 2, 50, 250, 1, at(5, 10)) == "2027-01-05"
+    assert market.run_plans(at(5, 11, 59)) == [] and len(market.run_plans(at(5, 12))) == 1

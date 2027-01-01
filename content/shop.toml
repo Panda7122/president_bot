@@ -1,0 +1,139 @@
+# 商品清單。改完存檔後重新啟動機器人就會生效。
+# image 填 images 資料夾底下的路徑，沒有圖片可以省略。
+# id 是存檔用的代號，只能用英文、數字和底線。有人擁有之後就不要再改；其他欄位都可以隨時改。
+#
+# type 決定商品的功能：
+#   weapon    武器，打怪時自動使用。power 是增加的傷害，uses 是可以用幾次
+#   bait      魚餌，釣魚時自動使用。power 是抽幾次取最值錢的（2 到 5），uses 是可以用幾次
+#   heist_chance  搶劫時全隊每關的成功率增加 power %（最多 30），uses 是可以用幾次
+#   heist_alarm   搶劫時全隊第一次失敗不會觸發警報，uses 是可以用幾次
+#   heist_loot    搶劫時自己的收穫增加 power %（最多 200），uses 是可以用幾次
+#   license   考駕照，搶劫時選車手要有。power 是通過率（%），買一次考一次，沒通過不退費
+#   refresh   立刻清除釣魚和打獵的冷卻時間
+#   summon    在目前的頻道召喚怪物
+#   announce  在目前的頻道發布公告
+#   money     隨機得到 low 到 high 元
+#   role      身份組，role 填伺服器裡身份組的名稱或 ID，購買後立刻給予
+#
+# 上架身份組的範例（把每行開頭的 # 拿掉，role 改成你們伺服器已經有的身份組）：
+# [[shop]]
+# id = "rich"
+# name = "富豪"
+# emoji = "💎"
+# price = 50000
+# type = "role"
+# role = "富豪"
+# text = "尊貴的象徵。"
+
+[[shop]]
+id = "wooden_sword"
+name = "木劍"
+emoji = "🗡️"
+price = 150
+type = "weapon"
+power = 5
+uses = 30
+text = "打怪時每次攻擊傷害 +5。"
+image = "shop/wooden_sword.png"
+
+[[shop]]
+id = "hero_sword"
+name = "勇者之劍"
+emoji = "⚔️"
+price = 500
+type = "weapon"
+power = 12
+uses = 50
+text = "打怪時每次攻擊傷害 +12。"
+image = "shop/hero_sword.png"
+
+[[shop]]
+id = "bait"
+name = "高級魚餌"
+emoji = "🪱"
+price = 250
+type = "bait"
+power = 2
+uses = 10
+text = "釣魚時更容易釣到值錢的魚。"
+image = "shop/bait.png"
+
+[[shop]]
+id = "master_key"
+name = "萬能鑰匙"
+emoji = "🗝️"
+price = 350
+type = "heist_chance"
+power = 10
+uses = 1
+text = "搶劫時全隊每關的成功率 +10%。"
+image = "shop/master_key.png"
+
+[[shop]]
+id = "smoke_bomb"
+name = "煙霧彈"
+emoji = "💨"
+price = 450
+type = "heist_alarm"
+uses = 1
+text = "搶劫時全隊第一次失敗不會觸發警報。"
+image = "shop/smoke_bomb.png"
+
+[[shop]]
+id = "big_bag"
+name = "大背包"
+emoji = "🎒"
+price = 250
+type = "heist_loot"
+power = 30
+uses = 1
+text = "搶劫成功時自己的收穫 +30%。"
+image = "shop/big_bag.png"
+
+[[shop]]
+id = "license"
+name = "考駕照"
+emoji = "🪪"
+price = 10000
+type = "license"
+power = 40
+text = "通過後永久擁有駕照，搶劫時可以選車手。"
+image = "shop/license.png"
+
+[[shop]]
+id = "energy_drink"
+name = "提神飲料"
+emoji = "🥤"
+price = 200
+type = "refresh"
+text = "釣魚和打獵立刻可以再來一次。"
+image = "shop/energy_drink.png"
+
+[[shop]]
+id = "summon_scroll"
+name = "怪物召喚書"
+emoji = "📜"
+price = 600
+type = "summon"
+text = "在目前的頻道召喚一隻隨機怪物，大家一起打。"
+image = "shop/summon_scroll.png"
+
+[[shop]]
+id = "megaphone"
+name = "大聲公"
+emoji = "📣"
+price = 100
+type = "announce"
+text = "在目前的頻道發布一則醒目的公告。"
+image = "shop/megaphone.png"
+
+[[shop]]
+id = "lucky_bag"
+name = "福袋"
+emoji = "🧧"
+price = 200
+type = "money"
+low = 20
+high = 340
+text = "打開隨機得到一筆錢。"
+image = "shop/lucky_bag.png"

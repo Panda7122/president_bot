@@ -129,7 +129,7 @@ class Stocks(commands.GroupCog, group_name="股票", group_description="買賣�
     async def show_all(self, interaction: discord.Interaction):
         stocks = self.market.all(interaction.guild_id)
         text = "\n".join(f"{self.name(s.channel_id)}　**{money(s.price)}** 元　{arrow(s.change)}" for s in stocks[:30])
-        state = "🟢 開市中" if is_open(datetime.now(TAIPEI)) else "🔒 休市中（09:00 開市）"
+        state = "🟢 開市中" if is_open(datetime.now(TAIPEI)) else "🔒 休市中（12:00 開市）"
         embed = discord.Embed(title="📈 股票市場", description=f"{state}\n\n{text or '還沒有頻道上市。'}", color=COLOR)
         embed.set_footer(text="每 10 分鐘更新｜每日漲跌停 50%｜紅漲綠跌")
         await interaction.response.send_message(embed=embed)
@@ -185,7 +185,7 @@ class Stocks(commands.GroupCog, group_name="股票", group_description="買賣�
         text = "\n".join(lines[:30]) + f"\n\n總市值 **{value:,}** 元，未實現損益 **{value - cost:+,}** 元" if lines else "目前沒有持股。"
         await interaction.response.send_message(embed=discord.Embed(title="💼 我的持股", description=text, color=COLOR), ephemeral=True)
 
-    @app_commands.command(name="定期定額", description="每天或每週 09:00 開市時，自動用固定金額買進")
+    @app_commands.command(name="定期定額", description="每天或每週 12:00 開市時，自動用固定金額買進")
     @app_commands.rename(channel="頻道", amount="金額", every="週期")
     @app_commands.describe(amount=f"每次最多花多少錢，已包含 {FEE_PERCENT}% 手續費", every="預設每天")
     async def plan(
@@ -196,7 +196,7 @@ class Stocks(commands.GroupCog, group_name="股票", group_description="買賣�
             interaction.guild_id, interaction.user.id, channel.id, amount, 7 if every == "每週" else 1, datetime.now(TAIPEI)
         )
         await interaction.response.send_message(
-            f"📅 已設定{every}用 **{amount:,}** 元買進 {channel.mention}，第一次是 {first} 09:00。結果會私訊你。", ephemeral=True
+            f"📅 已設定{every}用 **{amount:,}** 元買進 {channel.mention}，第一次是 {first} 12:00。結果會私訊你。", ephemeral=True
         )
 
     @app_commands.command(name="到價賣出", description="股價漲到或跌到目標價時自動賣出")

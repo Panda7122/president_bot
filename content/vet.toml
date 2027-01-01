@@ -1,0 +1,145 @@
+# 獸醫清單。改完存檔後重新啟動機器人就會生效。
+# id 是存檔用的代號，只能用英文、數字和底線；其他欄位都可以隨時改。
+
+# ---------- 疾病 ----------
+# hours 是不治療的話大約幾小時會死，weight 是得到的比重
+# pets 是哪些寵物會得（填寵物的 id），省略代表都會
+[[illnesses]]
+id = "cold"
+name = "感冒"
+emoji = "🤧"
+hours = 72
+weight = 30
+text = "一直打噴嚏，沒什麼精神。"
+
+[[illnesses]]
+id = "parasite"
+name = "寄生蟲"
+emoji = "🪱"
+hours = 96
+weight = 20
+text = "吃很多卻越來越瘦。"
+
+[[illnesses]]
+id = "pneumonia"
+name = "肺炎"
+emoji = "🫁"
+hours = 36
+weight = 12
+text = "呼吸很喘，需要住院。"
+
+[[illnesses]]
+id = "bad_shed"
+name = "脫皮不全"
+emoji = "🩹"
+hours = 96
+weight = 25
+pets = ["snake", "gecko", "turtle", "crocodile"]
+text = "舊皮卡在身上脫不下來。"
+
+[[illnesses]]
+id = "fracture"
+name = "骨折"
+emoji = "🦴"
+hours = 72
+weight = 10
+text = "不小心摔傷，走路一拐一拐。"
+
+[[illnesses]]
+id = "blockage"
+name = "腸阻塞"
+emoji = "🌀"
+hours = 24
+weight = 8
+text = "吞了不該吞的東西，非常緊急。"
+
+[[illnesses]]
+id = "tumor"
+name = "腫瘤"
+emoji = "🎗️"
+hours = 120
+weight = 6
+text = "摸到一個硬塊，只能開刀。"
+
+# ---------- 治療 ----------
+# type 決定治療的功能：
+#   checkup  恢復健康，不能治病
+#   cure     治好 cures 列出的疾病
+#   vaccine  days 天內比較不容易生病
+# percent 是費用，占寵物領養價的比例（%），最少 100 元
+# success 是成功率（%），danger 是失敗時死亡的機率（%）。寵物的健康越差，成功率越低、越危險
+[[treatments]]
+id = "checkup"
+name = "一般診療"
+emoji = "🩺"
+type = "checkup"
+percent = 2
+success = 100
+danger = 0
+text = "健康恢復到 100，不能治療疾病。"
+
+[[treatments]]
+id = "vaccine"
+name = "預防針"
+emoji = "💉"
+type = "vaccine"
+percent = 3
+success = 100
+danger = 0
+days = 30
+text = "30 天內生病的機率減少七成。"
+
+[[treatments]]
+id = "medicine"
+name = "藥物治療"
+emoji = "💊"
+type = "cure"
+percent = 3
+success = 80
+danger = 0
+cures = ["cold", "parasite", "bad_shed"]
+text = "吃藥觀察，失敗了可以再試。"
+
+[[treatments]]
+id = "hospital"
+name = "住院治療"
+emoji = "🏥"
+type = "cure"
+percent = 8
+success = 90
+danger = 5
+cures = ["cold", "parasite", "bad_shed", "pneumonia"]
+text = "有專人照顧，成功率比吃藥高。"
+
+[[treatments]]
+id = "bone_surgery"
+name = "骨科手術"
+emoji = "🔩"
+type = "cure"
+percent = 10
+success = 85
+danger = 20
+cures = ["fracture"]
+text = "打鋼釘固定骨頭。"
+
+[[treatments]]
+id = "bowel_surgery"
+name = "腸道手術"
+emoji = "🔪"
+type = "cure"
+percent = 15
+success = 75
+danger = 40
+cures = ["blockage"]
+text = "緊急開刀取出異物。"
+
+[[treatments]]
+id = "tumor_surgery"
+name = "腫瘤切除手術"
+emoji = "✂️"
+type = "cure"
+percent = 20
+success = 65
+danger = 50
+cures = ["tumor"]
+text = "高風險的大手術，先把身體養好再開刀。"

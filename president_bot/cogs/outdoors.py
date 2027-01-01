@@ -11,11 +11,11 @@ from discord.ext import commands
 from ..aquarium_image import draw_aquarium
 from ..catalog import Area, Loot, catalog
 from ..games.casino import rng
-from ..outdoors import EXPANSIONS, TICKET_PERCENT, Outdoors, Tank
+from ..outdoors import EXPANSIONS, REACT_PER_LEVEL, TICKET_PERCENT, Outdoors, Tank
 from ..wallet import UserError
 from .boards import whisper
 from .casino import LOSE, PLAYING, WIN, image_file
-from .panel import Panel, Style
+from .panel import OwnPanel, Panel, Style
 
 log = logging.getLogger(__name__)
 
@@ -28,8 +28,8 @@ def label(item: Loot) -> str:
     return f"{item.emoji} {item.name}"
 
 
-def loot_message(title: str, item: Loot, text: str) -> dict:
-    embed = discord.Embed(title=title, description=f"{text}\n可以賣 **{item.price:,}** 元，已放進背包", color=WIN)
+def loot_message(title: str, item: Loot, text: str, note: str) -> dict:
+    embed = discord.Embed(title=title, description=f"{text}\n可以賣 **{item.price:,}** 元，已放進背包" + (f"\n{note}" if note else ""), color=WIN)
     files = []
     if item.image:
         files = [discord.File(item.image, f"loot{item.image.suffix.lower()}")]
@@ -58,6 +58,7 @@ class FishingRod(Owned):
     def __init__(self, outdoors: Outdoors, interaction: discord.Interaction):
         super().__init__(interaction.user.id, None)
         self.outdoors, self.origin = outdoors, interaction
+        self.react = self.REACT + REACT_PER_LEVEL * outdoors.abilities.level(interaction.guild_id, self.user, "耐心")
         self.biting = False
         self.pulled = asyncio.Event()
         self.final: dict | None = None
@@ -76,8 +77,8 @@ class FishingRod(Owned):
             await whisper(interaction, "已經收竿了。")
             return
         if self.biting:
-            fish = self.outdoors.catch(interaction.guild_id, self.user)
-            self.final = loot_message("🎣 釣到了！", fish, f"{interaction.user.mention} 釣到 **{label(fish)}**")
+            fish, note = self.outdoors.catch(interaction.guild_id, self.user)
+            self.final = loot_message("🎣 釣到了！", fish, f"{interaction.user.mention} 釣到 **{label(fish)}**", note)
         else:
             self.final = self.escaped("太早收竿，魚還沒上鉤就嚇跑了。")
         self.pulled.set()
@@ -97,7 +98,7 @@ class FishingRod(Owned):
                 return
             self.biting = True
             await self.origin.edit_original_response(embed=self.embed(), view=self)
-            if await self.wait(self.REACT):
+            if await self.wait(self.react):
                 return
             self.final = self.escaped("收竿太慢，魚跑掉了。")
             await self.origin.edit_original_response(**self.final)
@@ -121,7 +122,7 @@ class HuntPanel(Owned):
         for area in self.outdoors.catalog.areas.values():
             animals = [x for x in self.outdoors.catalog.loot.values() if x.area == area.name]
             lines.append(
-                f"{area.emoji} **{area.name}**　成功率 {area.success}%" + (f"，失敗醫藥費 {area.injury} 元" if area.injury else "")
+                f"{area.emoji} **{area.name}**　成功率 {self.outdoors.hunt_rate(self.origin.guild_id, self.user, area)}%" + (f"，失敗醫藥費 {area.injury} 元" if area.injury else "")
                 + "\n　" + "、".join(f"{label(a)} {a.price:,} 元" for a in animals)
             )
         return discord.Embed(title="🏹 要去哪裡打獵？", description="\n".join(lines), color=PLAYING)
@@ -129,7 +130,7 @@ class HuntPanel(Owned):
     def choose(self, area: Area):
         async def go(interaction: discord.Interaction):
             try:
-                animal, cost = self.outdoors.hunt(interaction.guild_id, self.user, area, now())
+                animal, cost, note = self.outdoors.hunt(interaction.guild_id, self.user, area, now())
             except UserError as error:
                 await whisper(interaction, str(error))
                 return
@@ -138,9 +139,9 @@ class HuntPanel(Owned):
             await interaction.response.edit_message(embed=aiming, view=None)
             await asyncio.sleep(self.AIM_SECONDS)
             if animal:
-                result = loot_message("🏹 打獵成功！", animal, f"{interaction.user.mention} 在{area.name}獵到 **{label(animal)}**")
+                result = loot_message("🏹 打獵成功！", animal, f"{interaction.user.mention} 在{area.name}獵到 **{label(animal)}**", note)
             else:
-                text = f"{interaction.user.mention} 讓獵物跑掉了" + (f"，還受了傷，付了 **{cost:,}** 元醫藥費" if cost else "")
+                text = f"{interaction.user.mention} 讓獵物跑掉了" + (f"，還受了傷，付了 **{cost:,}** 元醫藥費" if cost else "") + (f"\n{note}" if note else "")
                 result = {"embed": discord.Embed(title="🏹 打獵失敗", description=text, color=LOSE), "attachments": [], "view": None}
             await interaction.edit_original_response(**result)
 
@@ -153,39 +154,17 @@ class HuntPanel(Owned):
             log.debug("打獵面板逾時後無法更新")
 
 
-class OwnPanel(Panel):
-    """只有本人能操作的面板。"""
-
+class OutdoorPanel(OwnPanel):
     def __init__(self, outdoors: Outdoors, interaction: discord.Interaction):
-        super().__init__(outdoors.wallet, interaction)
         self.outdoors = outdoors
-        self.user, self.owner = interaction.user.id, interaction.user.display_name
-        self.build()
-
-    async def interaction_check(self, interaction: discord.Interaction) -> bool:
-        if interaction.user.id == self.user:
-            return True
-        await whisper(interaction, "這是別人的，請自己輸入指令。")
-        return False
-
-    def select(self, placeholder: str, options: list[discord.SelectOption], row: int, action) -> None:
-        """action 收到選擇的值，回傳結果文字。"""
-        if not options:
-            return
-        menu = discord.ui.Select(placeholder=placeholder, options=options[:25], row=row)
-
-        async def choose(interaction: discord.Interaction):
-            await self.perform(interaction, lambda: action(menu.values[0]))
-
-        menu.callback = choose
-        self.add_item(menu)
+        super().__init__(outdoors.wallet, interaction)
 
 
-class WorkPanel(OwnPanel):
+class WorkPanel(OutdoorPanel):
     def embed(self) -> discord.Embed:
         times = self.outdoors.worked(self.guild, self.user)
         lines = [
-            f"{'✅' if times >= j.need else '🔒'} {j.emoji} **{j.name}**　約 {j.wage:,} 元" + (f"（需工作 {j.need} 次）" if times < j.need else "")
+            f"{'✅' if times >= j.need else '🔒'} {j.emoji} **{j.name}**　約 {j.wage:,} 元" + (f"（需工作 {j.need} 次）" if times < j.need else "") + (f"　訓練{j.train}" if j.train else "")
             for j in self.outdoors.catalog.jobs.values()
         ]
         embed = discord.Embed(
@@ -200,14 +179,14 @@ class WorkPanel(OwnPanel):
         jobs = self.outdoors.catalog.jobs
 
         def work(name: str) -> str:
-            wage = self.outdoors.work(self.guild, self.user, jobs[name], now())
-            return f"💵 當了一小時的{name}，領到 **{wage:,}** 元"
+            wage, note = self.outdoors.work(self.guild, self.user, jobs[name], now())
+            return f"💵 當了一小時的{name}，領到 **{wage:,}** 元" + (f"\n{note}" if note else "")
 
         options = [discord.SelectOption(label=f"{j.emoji} {j.name}", value=j.name, description=f"約 {j.wage:,} 元") for j in jobs.values() if times >= j.need]
         self.select("選擇工作", options[::-1], 0, work)
 
 
-class BagPanel(OwnPanel):
+class BagPanel(OutdoorPanel):
     def embed(self) -> discord.Embed:
         bag = self.outdoors.bag(self.guild, self.user)
         lines = [f"{label(x)} ×{n}　每個 {x.price:,} 元" for x, n in list(bag.items())[:40]]
@@ -249,7 +228,7 @@ def tank_file(tank: Tank) -> discord.File:
     return image_file(draw_aquarium(tank.fish), "aquarium.gif")
 
 
-class AquariumPanel(OwnPanel):
+class AquariumPanel(OutdoorPanel):
     @property
     def tank(self) -> Tank:
         return self.outdoors.tank(self.guild, self.user, now())

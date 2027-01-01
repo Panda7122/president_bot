@@ -1,0 +1,105 @@
+# 魚清單。改完存檔後重新啟動機器人就會生效。
+# image 填 images 資料夾底下的路徑，沒有圖片可以省略。
+# id 是存檔用的代號，只能用英文、數字和底線。有人擁有之後就不要再改；其他欄位都可以隨時改。
+# weight 是釣到的比重，price 是賣價。tank = false 代表不能放進水族箱，floor = true 代表待在水底不游動
+# 魚的圖片請用透明背景、頭朝左，水族箱會自動左右翻轉
+
+[[fish]]
+id = "boot"
+name = "舊靴子"
+emoji = "🥾"
+weight = 12
+price = 1
+tank = false
+image = "fish/boot.png"
+
+[[fish]]
+id = "seaweed"
+name = "水草"
+emoji = "🌿"
+weight = 10
+price = 2
+floor = true
+image = "fish/seaweed.png"
+
+[[fish]]
+id = "small_fish"
+name = "小魚"
+emoji = "🐟"
+weight = 30
+price = 15
+image = "fish/small_fish.png"
+
+[[fish]]
+id = "tropical_fish"
+name = "熱帶魚"
+emoji = "🐠"
+weight = 18
+price = 30
+image = "fish/tropical_fish.png"
+
+[[fish]]
+id = "shrimp"
+name = "蝦子"
+emoji = "🦐"
+weight = 10
+price = 25
+image = "fish/shrimp.png"
+
+[[fish]]
+id = "pufferfish"
+name = "河豚"
+emoji = "🐡"
+weight = 9
+price = 45
+image = "fish/pufferfish.png"
+
+[[fish]]
+id = "crab"
+name = "螃蟹"
+emoji = "🦀"
+weight = 5
+price = 60
+floor = true
+image = "fish/crab.png"
+
+[[fish]]
+id = "squid"
+name = "烏賊"
+emoji = "🦑"
+weight = 4
+price = 80
+image = "fish/squid.png"
+
+[[fish]]
+id = "octopus"
+name = "章魚"
+emoji = "🐙"
+weight = 3
+price = 100
+image = "fish/octopus.png"
+
+[[fish]]
+id = "lobster"
+name = "龍蝦"
+emoji = "🦞"
+weight = 2
+price = 180
+floor = true
+image = "fish/lobster.png"
+
+[[fish]]
+id = "shark"
+name = "鯊魚"
+emoji = "🦈"
+weight = 0.8
+price = 500
+image = "fish/shark.png"
+
+[[fish]]
+id = "golden_fish"
+name = "黃金魚"
+emoji = "🐟"
+weight = 0.2
+price = 2000
+image = "fish/golden_fish.png"

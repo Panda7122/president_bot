@@ -1,0 +1,73 @@
+# 怪物清單。改完存檔後重新啟動機器人就會生效。
+# image 填 images 資料夾底下的路徑，沒有圖片可以省略。
+# hp 是血量，reward 是擊倒後由所有參加者依傷害分配的獎金，minutes 是幾分鐘後逃走，weight 是出現的比重
+# 一個人每 10 秒攻擊一次，每次大約 10 點傷害
+[[monsters]]
+id = "slime"
+name = "迷路的外星人"
+emoji = "👾"
+hp = 120
+reward = 150
+minutes = 5
+weight = 30
+image = "monsters/slime.png"
+
+[[monsters]]
+id = "ghost"
+name = "夜市幽靈"
+emoji = "👻"
+hp = 200
+reward = 250
+minutes = 5
+weight = 25
+image = "monsters/ghost.png"
+
+[[monsters]]
+id = "spider"
+name = "巨大蜘蛛"
+emoji = "🕷️"
+hp = 300
+reward = 400
+minutes = 5
+weight = 18
+image = "monsters/spider.png"
+
+[[monsters]]
+id = "zombie"
+name = "熬夜殭屍"
+emoji = "🧟"
+hp = 450
+reward = 600
+minutes = 5
+weight = 12
+image = "monsters/zombie.png"
+
+[[monsters]]
+id = "ogre"
+name = "赤鬼"
+emoji = "👹"
+hp = 700
+reward = 1000
+minutes = 8
+weight = 8
+image = "monsters/ogre.png"
+
+[[monsters]]
+id = "robot"
+name = "失控機器人"
+emoji = "🤖"
+hp = 1000
+reward = 1600
+minutes = 8
+weight = 5
+image = "monsters/robot.png"
+
+[[monsters]]
+id = "trex"
+name = "暴龍"
+emoji = "🦖"
+hp = 1800
+reward = 3000
+minutes = 10
+weight = 2
+image = "monsters/trex.png"

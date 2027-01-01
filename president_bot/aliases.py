@@ -12,14 +12,15 @@ NAMES: dict[str, str | tuple[str, dict[str, str]]] = {
     "擲硬幣": "coinflip", "拉霸": "slots", "彈珠台": "plinko", "幸運轉盤": "wheel", "百家樂": "baccarat",
     "採地雷": ("mines", {"mine_count": "mines"}), "電梯": "elevator", "21點": "blackjack",
     "火箭飛天": "rocket", "賽馬": "horserace", "輪盤": "roulette", "吹牛": "liarsdice", "射龍門": ("dragongate", {"bet": "ante"}),
-    "刮刮樂": ("scratch", {"name": "edition"}), "刮刮樂資訊": "scratchinfo",
+    "刮刮樂": "scratch", "刮刮樂 購買": ("buy", {"name": "edition"}), "刮刮樂 資訊": "info",
     "彩票": "lottery", "彩票 購買": ("buy", {"name": "game", "text": "numbers"}), "彩票 我的": "mine",
     "彩票 開獎結果": ("results", {"name": "game"}), "彩票 設定頻道": "channel",
     "西洋棋": "chess", "象棋": "xiangqi", "圍棋": "go", "暗棋": "banqi", "大老二": "bigtwo", "麻將": "mahjong", "戰績": "record",
-    "農場": "farm", "城市": "city", "搶劫": ("heist", {"name": "target"}),
+    "農場": "farm", "城市": "city", "能力": "abilities", "搶劫": ("heist", {"name": "target"}),
     "釣魚": "fish", "打獵": "hunt", "工作": "work", "背包": "bag", "水族箱": "aquarium",
-    "卡牌": "card", "卡牌 抽卡": "draw", "卡牌 圖鑑": "album", "卡牌 查看": "view", "卡牌 分解": "recycle", "卡牌 交換": "trade",
-    "寵物": "pet", "寵物 領養": "adopt", "寵物 查看": "view", "寵物 放生": "release",
+    "商店": "shop", "道具": "items", "怪物": "monster", "怪物 設定頻道": "channel", "怪物 召喚": "summon",
+    "卡牌": "card", "卡牌 抽卡": "draw", "卡牌 圖鑑": "album", "卡牌 查看": "view", "卡牌 分解": "recycle", "卡牌 交換": "trade", "卡牌 掉落": "drop",
+    "寵物": "pet", "寵物 領養": "adopt", "寵物 查看": "view", "寵物 放生": "release", "寵物 房地產": "estate", "寵物 獸醫": "vet", "寵物 靈骨塔": "columbarium", "寵物 設定大廳": "lobby", "寵物 拍賣": "auction",
     "點歌": ("play", {"text": "song", "amount": "bid"}), "加價": "boost", "佇列": "queue", "播放器": "player",
     "暫停": "pause", "跳過": "skip", "移除歌曲": "remove", "離開語音": "leave",
     "股票": "stock", "股票 列表": "list", "股票 走勢": "chart", "股票 買進": "buy", "股票 賣出": "sell",
@@ -53,7 +54,8 @@ def add_english(tree: app_commands.CommandTree) -> None:
     for command in tree.get_commands():
         if isinstance(command, app_commands.Group):
             group = app_commands.Group(
-                name=_english(command.name)[0], description=command.description, guild_only=command.guild_only
+                name=_english(command.name)[0], description=command.description, guild_only=command.guild_only,
+                default_permissions=command.default_permissions,
             )
             for child in command.commands:
                 group.add_command(_copy_command(child, group))

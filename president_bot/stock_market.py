@@ -7,6 +7,7 @@ from .games.casino import rng
 from .wallet import TAIPEI, InsufficientFunds, UserError, Wallet, fee_for
 
 UPDATE_MINUTES = 10
+OPEN_HOUR = 12  # 中午 12:00 開市，午夜 00:00 收市
 SENTIMENT_IMPACT = 0.05
 VOICE_IMPACT = 0.001
 STREAM_WEIGHT = 2
@@ -60,12 +61,12 @@ class MarketError(UserError):
 
 
 def is_open(now: datetime) -> bool:
-    """09:00 開市，隔日 05:00 收市。"""
-    return not 5 <= now.astimezone(TAIPEI).hour < 9
+    return now.astimezone(TAIPEI).hour >= OPEN_HOUR
 
 
 def trading_day(now: datetime) -> str:
-    return (now.astimezone(TAIPEI) - timedelta(hours=9)).date().isoformat()
+    """所屬的交易日，開市前仍算前一個交易日。"""
+    return (now.astimezone(TAIPEI) - timedelta(hours=OPEN_HOUR)).date().isoformat()
 
 
 def days_later(day: str, days: int) -> str:
@@ -462,7 +463,7 @@ class StockMarket:
 
     def _tradable(self, channel: int, now: datetime) -> Stock:
         if not is_open(now):
-            raise MarketError("現在休市，交易時間為 09:00 到隔日 05:00。")
+            raise MarketError("現在休市，交易時間為每天 12:00 到 24:00。")
         return self.get(channel)
 
     def holdings(self, guild: int, user: int):

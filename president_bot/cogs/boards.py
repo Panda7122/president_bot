@@ -9,6 +9,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from ..abilities import Abilities
 from ..games.boards import Banqi, BoardGame, Go, WesternChess, Xiangqi
 from ..games.casino import rng
 from .casino import LOSE, PLAYING, WIN, image_file
@@ -30,6 +31,7 @@ class Records:
     def __init__(self, wallet):
         self.db = wallet.db
         self.db.executescript(SCHEMA)
+        self.abilities = Abilities(wallet)
 
     def add(self, guild: int, game: str, players: list[int], winner: int | None) -> None:
         """winner 為 players 的索引，None 代表和棋。"""
@@ -40,6 +42,7 @@ class Records:
                     f"INSERT INTO game_records (guild_id, user_id, game, {column}) VALUES (?, ?, ?, 1) "
                     f"ON CONFLICT DO UPDATE SET {column} = {column} + 1", (guild, user, game)
                 )
+                self.abilities._train(guild, user, "技術", 8)
 
     def of(self, guild: int, user: int) -> list[tuple[str, int, int, int]]:
         return self.db.execute(
@@ -51,12 +54,19 @@ async def whisper(interaction: discord.Interaction, text: str) -> None:
     await interaction.response.send_message(text, ephemeral=True)
 
 
-class TextModal(discord.ui.Modal):
-    """輸入座標。handler 收到 (interaction, 文字)。"""
+async def admin_only(interaction: discord.Interaction) -> bool:
+    if interaction.user.guild_permissions.manage_guild:
+        return True
+    await whisper(interaction, "需要「管理伺服器」權限。")
+    return False
 
-    def __init__(self, title: str, label: str, placeholder: str, handler):
+
+class TextModal(discord.ui.Modal):
+    """輸入一行文字。handler 收到 (interaction, 文字)。"""
+
+    def __init__(self, title: str, label: str, placeholder: str, handler, max_length: int = 12):
         super().__init__(title=title)
-        self.field = discord.ui.TextInput(label=label, placeholder=placeholder[:100], max_length=12)
+        self.field = discord.ui.TextInput(label=label, placeholder=placeholder[:100], max_length=max_length)
         self.add_item(self.field)
         self.handler = handler
 

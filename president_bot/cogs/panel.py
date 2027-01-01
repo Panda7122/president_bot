@@ -54,3 +54,30 @@ class Panel(discord.ui.View):
             await self.latest.edit_original_response(view=None)
         except discord.HTTPException:
             log.debug("面板逾時後無法更新")
+
+
+class OwnPanel(Panel):
+    """只有本人能操作的面板。"""
+
+    def __init__(self, wallet, interaction: discord.Interaction):
+        super().__init__(wallet, interaction)
+        self.user, self.owner = interaction.user.id, interaction.user.display_name
+        self.build()
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        if interaction.user.id == self.user:
+            return True
+        await whisper(interaction, "這是別人的，請自己輸入指令。")
+        return False
+
+    def select(self, placeholder: str, options: list[discord.SelectOption], row: int, action) -> None:
+        """action 收到選擇的值，回傳結果文字。"""
+        if not options:
+            return
+        menu = discord.ui.Select(placeholder=placeholder, options=options[:25], row=row)
+
+        async def choose(interaction: discord.Interaction):
+            await self.perform(interaction, lambda: action(menu.values[0]))
+
+        menu.callback = choose
+        self.add_item(menu)

@@ -1,0 +1,44 @@
+# 工作清單。改完存檔後重新啟動機器人就會生效。
+# need 是要先工作幾次才能做，wage 是每次的薪水（實際會有上下 10% 的變動）
+# train 是工作時訓練的能力（力量、潛行、技術、駕駛、耐心），可以省略
+[[jobs]]
+name = "洗碗工"
+emoji = "🍽️"
+need = 0
+wage = 100
+train = "耐心"
+
+[[jobs]]
+name = "外送員"
+emoji = "🛵"
+need = 10
+wage = 140
+train = "駕駛"
+
+[[jobs]]
+name = "手搖飲店員"
+emoji = "🧋"
+need = 30
+wage = 180
+train = "力量"
+
+[[jobs]]
+name = "工程師"
+emoji = "💻"
+need = 80
+wage = 240
+train = "技術"
+
+[[jobs]]
+name = "醫師"
+emoji = "🩺"
+need = 150
+wage = 300
+train = "耐心"
+
+[[jobs]]
+name = "總統"
+emoji = "🏛️"
+need = 300
+wage = 400
+train = "潛行"

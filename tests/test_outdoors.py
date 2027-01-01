@@ -38,33 +38,33 @@ def test_fishing_cooldown_and_catch(world):
         world.cast(1, 2, 1_299)
     world.cast(1, 3, 1_299), world.cast(1, 2, 1_300)
     for _ in range(50):
-        assert world.catch(1, 2).area is None
+        assert world.catch(1, 2)[0].area is None
     assert sum(world.bag(1, 2).values()) == 50
 
 
 def test_hunting(world, monkeypatch):
     forest, now = world.catalog.areas["森林"], 1_000
     monkeypatch.setattr(o.rng, "random", lambda: 0.649, raising=False)
-    animal, cost = world.hunt(1, 2, forest, now)
+    animal, cost, _ = world.hunt(1, 2, forest, now)
     assert animal.area == "森林" and cost == 0 and names(world.bag(1, 2)) == {animal.id: 1}
     with pytest.raises(o.OutdoorError):
         world.hunt(1, 2, forest, now + 1_799)
     monkeypatch.setattr(o.rng, "random", lambda: 0.65, raising=False)
-    assert world.hunt(1, 2, forest, now + 1_800) == (None, 20) and world.wallet.balance(1, 2) == START - 20
+    assert world.hunt(1, 2, forest, now + 1_800)[:2] == (None, 20) and world.wallet.balance(1, 2) == START - 20
     world.wallet._change(1, 2, -START + 25, "測試")
-    assert world.hunt(1, 2, forest, now + 9_000) == (None, 5) and world.wallet.balance(1, 2) == 0
+    assert world.hunt(1, 2, forest, now + 9_000)[:2] == (None, 5) and world.wallet.balance(1, 2) == 0
 
 
 def test_work(world):
     jobs = world.catalog.jobs
     with pytest.raises(o.OutdoorError, match="10 次"):
         world.work(1, 2, jobs["外送員"], 0)
-    wages = [world.work(1, 2, jobs["洗碗工"], i * 3_600) for i in range(1, 11)]
+    wages = [world.work(1, 2, jobs["洗碗工"], i * 3_600)[0] for i in range(1, 11)]
     assert all(90 <= w <= 110 for w in wages) and world.wallet.balance(1, 2) == START + sum(wages)
     with pytest.raises(o.OutdoorError, match="下班"):
         world.work(1, 2, jobs["外送員"], 10 * 3_600 + 5)
     assert world.worked(1, 2) == 10
-    assert 126 <= world.work(1, 2, jobs["外送員"], 20 * 3_600) <= 154
+    assert 126 <= world.work(1, 2, jobs["外送員"], 20 * 3_600)[0] <= 154
 
 
 def test_sell(world):

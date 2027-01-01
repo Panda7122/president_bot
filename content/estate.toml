@@ -1,0 +1,411 @@
+# 房地產清單。改完存檔後重新啟動機器人就會生效。
+# image 填 images 資料夾底下的路徑，沒有圖片可以省略。
+# id 是存檔用的代號，只能用英文、數字和底線。有人擁有之後就不要再改；其他欄位都可以隨時改。
+#
+# region 是地區，place 是地點類型，都可以自己取名
+# lat、lon 是緯度與經度，用來抓當地的即時天氣。可以在 Google 地圖按右鍵查到；省略的話用台北的天氣推算
+# price 是買價，省略代表公共場所，不能買。rent 是每天的租金，0 代表免費入住
+#
+# 下面的欄位是環境，會影響住在裡面的寵物，都可以省略：
+#   pets    可以養幾隻（1 到 10，預設 3）
+#   swing   室內隨室外天氣變化的幅度（%），100 和室外一樣，越小越穩定（預設 100）
+#   winter、summer、humid  冬天、夏天的溫度與濕度比台北室外高多少，負數代表較低（預設 0）
+#           只有抓不到當地即時天氣時，才用這三個推算
+#   mood    寵物心情下降減少的比例（%），負數代表下降更快（-100 到 90，預設 0）
+
+# ---------- 免費的公共場所 ----------
+[[properties]]
+id = "live_taipei_station"
+name = "台北車站"
+emoji = "🚉"
+region = "北部"
+place = "車站"
+lat = 25.0478
+lon = 121.517
+rent = 0
+pets = 3
+winter = 1
+summer = 1
+swing = 70
+humid = -3
+mood = -40
+text = "睡在大廳的黑白格子地板上，有屋頂遮雨，但人來人往非常吵。"
+image = "estate/live_taipei_station.png"
+
+[[properties]]
+id = "live_daan_park"
+name = "大安森林公園"
+emoji = "🌳"
+region = "北部"
+place = "公園"
+lat = 25.0297
+lon = 121.5358
+rent = 0
+pets = 2
+winter = 0
+summer = -1
+swing = 100
+humid = 5
+mood = 10
+text = "睡在樹下的長椅，空氣很好，冬天很冷。"
+image = "estate/live_daan_park.png"
+
+[[properties]]
+id = "live_kaohsiung_station"
+name = "高雄車站"
+emoji = "🚉"
+region = "南部"
+place = "車站"
+lat = 22.6394
+lon = 120.302
+rent = 0
+pets = 3
+winter = 5
+summer = 1
+swing = 70
+humid = -3
+mood = -40
+text = "睡在車站的天棚底下，冬天溫暖，但一樣很吵。"
+image = "estate/live_kaohsiung_station.png"
+
+[[properties]]
+id = "live_central_park"
+name = "中央公園"
+emoji = "🌳"
+region = "南部"
+place = "公園"
+lat = 22.6252
+lon = 120.3008
+rent = 0
+pets = 2
+winter = 5
+summer = 0
+swing = 100
+humid = 0
+mood = 10
+text = "高雄的中央公園，捷運站旁邊就有大草地，蚊子很多。"
+image = "estate/live_central_park.png"
+
+# ---------- 房子 ----------
+[[properties]]
+id = "taipei_station"
+name = "台北車站小套房"
+emoji = "🚉"
+region = "北部"
+place = "車站"
+lat = 25.0478
+lon = 121.517
+price = 400000
+rent = 3000
+pets = 3
+winter = 3
+summer = 2
+swing = 60
+humid = -3
+mood = -20
+text = "出門就是車站，方便但很吵。"
+image = "estate/taipei_station.png"
+
+[[properties]]
+id = "hsinchu_station"
+name = "新竹車站老公寓"
+emoji = "🚉"
+region = "北部"
+place = "車站"
+lat = 24.8016
+lon = 120.9717
+price = 180000
+rent = 1400
+pets = 3
+winter = 1
+summer = 0
+swing = 90
+humid = -10
+mood = -15
+text = "風很大，所以比較乾燥。"
+image = "estate/hsinchu_station.png"
+
+[[properties]]
+id = "daan_park"
+name = "大安森林公園景觀宅"
+emoji = "🌳"
+region = "北部"
+place = "公園"
+lat = 25.0297
+lon = 121.5358
+price = 900000
+rent = 6800
+pets = 6
+winter = 1
+summer = 0
+swing = 80
+humid = 3
+mood = 40
+text = "每天都能帶寵物散步，北部最搶手的地段。"
+image = "estate/daan_park.png"
+
+[[properties]]
+id = "taoyuan_park"
+name = "桃園公園旁透天"
+emoji = "🌳"
+region = "北部"
+place = "公園"
+lat = 24.9937
+lon = 121.301
+price = 350000
+rent = 2600
+pets = 5
+winter = 0
+summer = 0
+swing = 100
+humid = 2
+mood = 30
+text = "空間大，附近有大片草地。"
+image = "estate/taoyuan_park.png"
+
+[[properties]]
+id = "tamsui"
+name = "淡水海景屋"
+emoji = "🌅"
+region = "北部"
+place = "海邊"
+lat = 25.17
+lon = 121.443
+price = 300000
+rent = 2200
+pets = 4
+winter = -2
+summer = -1
+swing = 70
+humid = 8
+mood = 20
+text = "夕陽很美，冬天的海風很冷。"
+image = "estate/tamsui.png"
+
+[[properties]]
+id = "yangming"
+name = "陽明山溫泉別墅"
+emoji = "♨️"
+region = "北部"
+place = "山區"
+lat = 25.155
+lon = 121.548
+price = 1000000
+rent = 7500
+pets = 8
+winter = -3
+summer = -5
+swing = 90
+humid = 10
+mood = 50
+text = "夏天涼爽，冬天又濕又冷。"
+image = "estate/yangming.png"
+
+[[properties]]
+id = "keelung"
+name = "基隆港邊老屋"
+emoji = "⚓"
+region = "北部"
+place = "海邊"
+lat = 25.131
+lon = 121.74
+price = 120000
+rent = 900
+pets = 3
+winter = 0
+summer = -1
+swing = 70
+humid = 13
+mood = 0
+text = "便宜，但一年有兩百天在下雨。"
+image = "estate/keelung.png"
+
+[[properties]]
+id = "taichung_station"
+name = "台中車站電梯大樓"
+emoji = "🚉"
+region = "中部"
+place = "車站"
+lat = 24.1369
+lon = 120.685
+price = 250000
+rent = 1900
+pets = 4
+winter = 2
+summer = 1
+swing = 70
+humid = -6
+mood = -15
+text = "氣候宜人，不冷不熱。"
+image = "estate/taichung_station.png"
+
+[[properties]]
+id = "sun_moon_lake"
+name = "日月潭湖畔小屋"
+emoji = "🏞️"
+region = "中部"
+place = "湖邊"
+lat = 23.865
+lon = 120.915
+price = 500000
+rent = 3800
+pets = 5
+winter = -1
+summer = -4
+swing = 100
+humid = 6
+mood = 45
+text = "安靜涼爽，適合怕熱的動物。"
+image = "estate/sun_moon_lake.png"
+
+[[properties]]
+id = "tainan_station"
+name = "台南車站老洋房"
+emoji = "🚉"
+region = "南部"
+place = "車站"
+lat = 22.9971
+lon = 120.2127
+price = 160000
+rent = 1200
+pets = 4
+winter = 4
+summer = 1
+swing = 80
+humid = -5
+mood = -15
+text = "冬天溫暖，樓下就有牛肉湯。"
+image = "estate/tainan_station.png"
+
+[[properties]]
+id = "kaohsiung_station"
+name = "高雄車站大樓"
+emoji = "🚉"
+region = "南部"
+place = "車站"
+lat = 22.6394
+lon = 120.302
+price = 220000
+rent = 1700
+pets = 4
+winter = 6
+summer = 1
+swing = 60
+humid = -4
+mood = -20
+text = "冬天也很溫暖，交通方便。"
+image = "estate/kaohsiung_station.png"
+
+[[properties]]
+id = "tainan_park"
+name = "台南公園旁透天"
+emoji = "🌳"
+region = "南部"
+place = "公園"
+lat = 23.001
+lon = 120.211
+price = 320000
+rent = 2400
+pets = 6
+winter = 4
+summer = 1
+swing = 90
+humid = -2
+mood = 35
+text = "老樹很多，鄰居會餵流浪貓。"
+image = "estate/tainan_park.png"
+
+[[properties]]
+id = "weiwuying"
+name = "衛武營都會公園宅"
+emoji = "🌳"
+region = "南部"
+place = "公園"
+lat = 22.622
+lon = 120.342
+price = 480000
+rent = 3600
+pets = 6
+winter = 6
+summer = 1
+swing = 80
+humid = -2
+mood = 40
+text = "公園裡有大草皮，冬天溫暖。"
+image = "estate/weiwuying.png"
+
+[[properties]]
+id = "kenting"
+name = "墾丁海景民宿"
+emoji = "🏝️"
+region = "南部"
+place = "海邊"
+lat = 21.9483
+lon = 120.7798
+price = 600000
+rent = 4500
+pets = 6
+winter = 8
+summer = -1
+swing = 50
+humid = 2
+mood = 35
+text = "全年溫暖，日夜溫差小，爬蟲類的天堂。"
+image = "estate/kenting.png"
+
+[[properties]]
+id = "pingtung"
+name = "屏東鄉間農舍"
+emoji = "🏡"
+region = "南部"
+place = "鄉下"
+lat = 22.6
+lon = 120.54
+price = 90000
+rent = 700
+pets = 7
+winter = 6
+summer = 2
+swing = 110
+humid = 0
+mood = 15
+text = "便宜又大間，夏天很熱。"
+image = "estate/pingtung.png"
+
+[[properties]]
+id = "hualien_station"
+name = "花蓮車站旅店"
+emoji = "🚉"
+region = "東部"
+place = "車站"
+lat = 23.993
+lon = 121.601
+price = 150000
+rent = 1100
+pets = 3
+winter = 2
+summer = -1
+swing = 70
+humid = 4
+mood = -5
+text = "看得到山，火車票很難買。"
+image = "estate/hualien_station.png"
+
+[[properties]]
+id = "taitung_forest"
+name = "台東森林公園小屋"
+emoji = "🌳"
+region = "東部"
+place = "公園"
+lat = 22.765
+lon = 121.161
+price = 260000
+rent = 2000
+pets = 6
+winter = 5
+summer = 0
+swing = 70
+humid = 1
+mood = 40
+text = "空氣很好，走路就能到海邊。"
+image = "estate/taitung_forest.png"

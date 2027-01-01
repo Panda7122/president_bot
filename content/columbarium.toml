@@ -1,0 +1,30 @@
+# 寵物靈骨塔的塔位清單。改完存檔後重新啟動機器人就會生效。
+# id 是存檔用的代號，只能用英文、數字和底線。有人使用之後就不要再改；其他欄位都可以隨時改。
+# 過世的寵物一開始都放在免費的「暫時安置區」，飼主可以買塔位讓牠搬過去
+[[niches]]
+id = "standard"
+name = "一般塔位"
+emoji = "🪦"
+price = 5000
+text = "乾淨整齊，有專人打掃。"
+
+[[niches]]
+id = "garden"
+name = "花園樹葬區"
+emoji = "🌳"
+price = 20000
+text = "長眠在大樹底下。"
+
+[[niches]]
+id = "mountain"
+name = "山海景觀塔位"
+emoji = "⛰️"
+price = 60000
+text = "背山面海，視野很好。"
+
+[[niches]]
+id = "palace"
+name = "帝王龍穴"
+emoji = "🏯"
+price = 300000
+text = "風水師認證，據說會保佑飼主。"

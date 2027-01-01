@@ -98,7 +98,9 @@ class Tickets(commands.Cog):
     async def cog_unload(self):
         self.draw_loop.cancel()
 
-    @app_commands.command(name="刮刮樂", description="買一張刮刮樂，逐格刮開")
+    scratch_group = app_commands.Group(name="刮刮樂", description="購買刮刮樂與查看剩餘大獎")
+
+    @scratch_group.command(name="購買", description="買一張刮刮樂，逐格刮開")
     @app_commands.rename(name="款式")
     @app_commands.choices(name=EditionChoice)
     async def buy_scratch(self, interaction: discord.Interaction, name: str):
@@ -108,7 +110,7 @@ class Tickets(commands.Cog):
         view = ScratchView(interaction, edition, prize, self.wallet.balance(guild, user))
         await interaction.response.send_message(embed=view.embed(), view=view)
 
-    @app_commands.command(name="刮刮樂資訊", description="查看各款刮刮樂的中獎率與剩餘大獎")
+    @scratch_group.command(name="資訊", description="查看各款刮刮樂的中獎率與剩餘大獎")
     async def scratch_info(self, interaction: discord.Interaction):
         embed = discord.Embed(
             title="🎟️ 刮刮樂", description="總中獎率包含獎金等於或低於售價的獎項，中獎不一定賺錢。", color=PLAYING

@@ -1,0 +1,246 @@
+# 寵物與食物清單，設備在 equipment.toml。改完存檔後重新啟動機器人就會生效。
+# image 填 images 資料夾底下的路徑，沒有圖片可以省略。
+# id 是存檔用的代號，只能用英文、數字和底線。有人擁有之後就不要再改；其他欄位都可以隨時改。
+
+# ---------- 寵物 ----------
+# price 是領養價格，拍賣的起標價是它的 30%。note 是給飼主看的說明
+# stages 是成長階段，level 是長到這個樣子需要的等級，第一個階段必須是 1
+#
+# 下面的欄位決定多難養，都可以省略：
+#   weight      在大廳拍賣出現的比重，0 代表不會出現（預設 10）
+#   hunger      每小時減少的飽食度（預設 4）
+#   boredom     每小時減少的心情（預設 3）
+#   starve      飽食度歸零後，幾小時會餓死（預設 24）
+#   sad         心情歸零後，幾小時會憂鬱而死（預設 0，不會死）
+#   lonely      主人幾小時沒來看牠就會暴斃（預設 0，不會）
+#   temp        適合的溫度 [最低, 最高]，省略代表不怕冷熱
+#   temp_hours  溫度不適合時，大約幾小時會死，溫度差越多越快（預設 12）
+#   humid       適合的濕度 [最低, 最高]（%），省略代表不在意
+#   humid_hours 濕度不適合時，大約幾小時會死（預設 48）
+#   mess        每小時減少的清潔度，歸零後大約三天會病死（預設 1.5）
+#   foods       吃哪些食物，省略代表什麼都吃
+
+[[pets]]
+id = "chicken"
+name = "小雞"
+price = 10000
+weight = 20
+note = "很好養，只是餓得快。"
+hunger = 5
+foods = ["飼料", "牧草", "昆蟲", "大餐"]
+stages = [
+  { level = 1, name = "小雞", emoji = "🐣", image = "pets/chicken_1.png" },
+  { level = 5, name = "小黃雞", emoji = "🐤", image = "pets/chicken_2.png" },
+  { level = 12, name = "戰鬥雞", emoji = "🐓", image = "pets/chicken_3.png" },
+]
+
+[[pets]]
+id = "hamster"
+name = "倉鼠"
+price = 12000
+weight = 20
+note = "非常敏感，超過 30 小時沒有人看牠就會暴斃。"
+hunger = 5
+lonely = 30
+foods = ["飼料", "牧草", "大餐"]
+stages = [
+  { level = 1, name = "小倉鼠", emoji = "🐹", image = "pets/hamster_1.png" },
+  { level = 8, name = "胖倉鼠", emoji = "🐹", image = "pets/hamster_2.png" },
+]
+
+[[pets]]
+id = "rabbit"
+name = "兔子"
+price = 18000
+weight = 15
+note = "怕熱，夏天要幫牠開冷氣。"
+temp = [10, 28]
+temp_hours = 12
+foods = ["飼料", "牧草"]
+stages = [
+  { level = 1, name = "小兔子", emoji = "🐰", image = "pets/rabbit_1.png" },
+  { level = 8, name = "大兔子", emoji = "🐇", image = "pets/rabbit_2.png" },
+]
+
+[[pets]]
+id = "cat"
+name = "貓咪"
+price = 30000
+weight = 12
+note = "很獨立，不太需要人陪。"
+boredom = 1.5
+foods = ["飼料", "罐頭", "大餐"]
+stages = [
+  { level = 1, name = "幼貓", emoji = "🐱", image = "pets/cat_1.png" },
+  { level = 5, name = "大貓", emoji = "🐈", image = "pets/cat_2.png" },
+  { level = 12, name = "黑夜之貓", emoji = "🐈‍⬛", image = "pets/cat_3.png" },
+]
+
+[[pets]]
+id = "dog"
+name = "狗狗"
+price = 30000
+weight = 12
+note = "需要常常陪牠玩，被冷落太久會憂鬱。"
+boredom = 5
+sad = 36
+foods = ["飼料", "罐頭", "大餐"]
+stages = [
+  { level = 1, name = "幼犬", emoji = "🐶", image = "pets/dog_1.png" },
+  { level = 5, name = "大狗", emoji = "🐕", image = "pets/dog_2.png" },
+  { level = 12, name = "護衛犬", emoji = "🐕‍🦺", image = "pets/dog_3.png" },
+]
+
+[[pets]]
+id = "turtle"
+name = "烏龜"
+price = 35000
+weight = 10
+note = "變溫動物，不能太冷。吃得少，溫度變化也比較能忍。"
+hunger = 1.5
+boredom = 1
+starve = 72
+humid = [50, 85]
+temp = [22, 32]
+temp_hours = 18
+foods = ["牧草", "昆蟲", "飼料"]
+stages = [
+  { level = 1, name = "小烏龜", emoji = "🐢", image = "pets/turtle_1.png" },
+  { level = 10, name = "老烏龜", emoji = "🐢", image = "pets/turtle_2.png" },
+]
+
+[[pets]]
+id = "parrot"
+name = "鸚鵡"
+price = 40000
+weight = 8
+note = "聰明又怕寂寞，沒有人陪會憂鬱而死。"
+boredom = 5
+sad = 24
+foods = ["飼料", "牧草", "大餐"]
+stages = [
+  { level = 1, name = "雛鳥", emoji = "🐥", image = "pets/parrot_1.png" },
+  { level = 6, name = "鸚鵡", emoji = "🦜", image = "pets/parrot_2.png" },
+]
+
+[[pets]]
+id = "gecko"
+name = "守宮"
+price = 50000
+weight = 6
+note = "變溫動物，對溫度非常挑剔，只吃昆蟲。"
+hunger = 2
+boredom = 0.5
+humid = [30, 55]
+humid_hours = 60
+mess = 0.8
+temp = [25, 32]
+temp_hours = 10
+foods = ["昆蟲"]
+stages = [
+  { level = 1, name = "小守宮", emoji = "🦎", image = "pets/gecko_1.png" },
+  { level = 10, name = "豹紋守宮", emoji = "🦎", image = "pets/gecko_2.png" },
+]
+
+[[pets]]
+id = "snake"
+name = "蛇"
+price = 60000
+weight = 5
+note = "變溫動物，溫度不對很快就會暴斃。很久吃一次，只吃乳鼠。"
+hunger = 1
+boredom = 0.5
+starve = 72
+humid = [45, 75]
+mess = 0.8
+temp = [24, 32]
+temp_hours = 8
+foods = ["乳鼠"]
+stages = [
+  { level = 1, name = "小蛇", emoji = "🐍", image = "pets/snake_1.png" },
+  { level = 10, name = "大蟒蛇", emoji = "🐍", image = "pets/snake_2.png" },
+]
+
+[[pets]]
+id = "crocodile"
+name = "鱷魚"
+price = 150000
+weight = 3
+note = "變溫動物，食量很大，只吃肉。"
+hunger = 6
+boredom = 1
+starve = 36
+humid = [55, 95]
+mess = 3
+temp = [24, 33]
+temp_hours = 12
+foods = ["乳鼠", "罐頭", "大餐"]
+stages = [
+  { level = 1, name = "小鱷魚", emoji = "🐊", image = "pets/crocodile_1.png" },
+  { level = 12, name = "巨鱷", emoji = "🐊", image = "pets/crocodile_2.png" },
+]
+
+[[pets]]
+id = "dragon"
+name = "龍"
+price = 500000
+weight = 1
+note = "喜歡高溫，食量驚人，也很需要關心。"
+hunger = 7
+boredom = 4
+sad = 24
+lonely = 48
+humid = [10, 50]
+mess = 3
+temp = [34, 44]
+temp_hours = 12
+foods = ["大餐"]
+stages = [
+  { level = 1, name = "龍蛋", emoji = "🥚", image = "pets/dragon_1.png" },
+  { level = 5, name = "幼龍", emoji = "🐲", image = "pets/dragon_2.png" },
+  { level = 12, name = "巨龍", emoji = "🐉", image = "pets/dragon_3.png" },
+]
+
+# ---------- 食物 ----------
+# satiety 是增加的飽食度，mood 是增加的心情，上限都是 100
+[[foods]]
+name = "飼料"
+emoji = "🥣"
+price = 20
+satiety = 30
+mood = 0
+
+[[foods]]
+name = "牧草"
+emoji = "🌿"
+price = 40
+satiety = 40
+mood = 5
+
+[[foods]]
+name = "昆蟲"
+emoji = "🦗"
+price = 60
+satiety = 40
+mood = 5
+
+[[foods]]
+name = "乳鼠"
+emoji = "🐁"
+price = 150
+satiety = 70
+mood = 10
+
+[[foods]]
+name = "罐頭"
+emoji = "🥫"
+price = 60
+satiety = 60
+mood = 10
+
+[[foods]]
+name = "大餐"
+emoji = "🍗"
+price = 150
+satiety = 100
+mood = 30

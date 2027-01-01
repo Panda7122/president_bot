@@ -2,8 +2,10 @@
 
 from dataclasses import dataclass
 
+from .abilities import Abilities
 from .catalog import Area, Catalog, Job, Loot
 from .games.casino import rng
+from .shop import Items
 from .town import Town
 from .wallet import UserError, Wallet
 
@@ -27,6 +29,10 @@ CREATE TABLE IF NOT EXISTS workers (
 FISH_COOLDOWN, HUNT_COOLDOWN, WORK_COOLDOWN = 300, 1_800, 3_600
 DAY = 86_400
 TICKET_PERCENT = 5  # 每天的門票收入占魚價的比例
+LUCK_PER_LEVEL = 2  # 耐心每級多抽一次的機率（%）
+REACT_PER_LEVEL = 0.1  # 耐心每級多幾秒可以收竿
+MAX_HUNT = 95
+WORK_EXP = 10
 START_CAPACITY = 5
 EXPANSIONS = {5: 500, 10: 1_500, 15: 3_000}  # 目前容量：擴建費用，每次多 5 隻
 
@@ -55,6 +61,8 @@ class Outdoors:
         self.wallet, self.db, self.catalog = wallet, wallet.db, catalog
         self.db.executescript(SCHEMA)
         self.town = Town(wallet)  # 共用冷卻時間
+        self.items = Items(wallet, catalog)
+        self.abilities = Abilities(wallet)
 
     # ---------- 取得 ----------
     def _start(self, guild: int, user: int, key: str, seconds: int, now: int, text: str) -> None:
@@ -72,32 +80,50 @@ class Outdoors:
         with self.db:
             self._start(guild, user, "釣魚", FISH_COOLDOWN, now, "剛釣過魚，讓魚休息一下")
 
-    def catch(self, guild: int, user: int) -> Loot:
-        fish = self._pick(None)
+    def catch(self, guild: int, user: int) -> tuple[Loot, str]:
+        """回傳 (魚, 能力經驗的說明)。"""
+        lucky = rng.random() * 100 < LUCK_PER_LEVEL * self.abilities.level(guild, user, "耐心")
         with self.db:
+            bait = self.items._spend_best(guild, user, "bait")
+            fish = max((self._pick(None) for _ in range((bait.power if bait else 1) + lucky)), key=lambda x: x.price)
             self._put("bag", guild, user, fish.id, 1)
-        return fish
+            return fish, self.abilities._train(guild, user, "耐心", 3)
 
-    def hunt(self, guild: int, user: int, area: Area, now: int) -> tuple[Loot | None, int]:
-        """回傳 (獵物, 醫藥費)，失敗時獵物為 None。"""
+    def hunt_rate(self, guild: int, user: int, area: Area) -> int:
+        """力量與潛行每 2 級增加 1% 成功率。清單設定的成功率本來就比上限高時不會降低。"""
+        levels = self.abilities.level(guild, user, "力量") + self.abilities.level(guild, user, "潛行")
+        return max(area.success, min(MAX_HUNT, area.success + levels // 2))
+
+    def hunt(self, guild: int, user: int, area: Area, now: int) -> tuple[Loot | None, int, str]:
+        """回傳 (獵物, 醫藥費, 能力經驗的說明)，失敗時獵物為 None。"""
+        rate = self.hunt_rate(guild, user, area)
         with self.db:
             self._start(guild, user, "打獵", HUNT_COOLDOWN, now, "剛打完獵，還在休息")
-            if rng.random() * 100 < area.success:
+            success = rng.random() * 100 < rate
+            notes = [self.abilities._train(guild, user, name, 6 if success else 3) for name in ("力量", "潛行")]
+            note = "\n".join(filter(None, notes))
+            if success:
                 animal = self._pick(area.name)
                 self._put("bag", guild, user, animal.id, 1)
-                return animal, 0
+                return animal, 0, note
             self.wallet._ensure(guild, user)
             cost = min(area.injury, self.wallet._balance(guild, user))
             if cost:
                 self.wallet._change(guild, user, -cost, "打獵：醫藥費")
-            return None, cost
+            return None, cost, note
+
+    def refresh(self, guild: int, user: int) -> None:
+        """清除釣魚與打獵的冷卻，必須在交易中呼叫。"""
+        for key in ("釣魚", "打獵"):
+            self.town._cool(guild, user, key, 0)
 
     # ---------- 工作 ----------
     def worked(self, guild: int, user: int) -> int:
         row = self.db.execute("SELECT times FROM workers WHERE guild_id = ? AND user_id = ?", (guild, user)).fetchone()
         return row[0] if row else 0
 
-    def work(self, guild: int, user: int, job: Job, now: int) -> int:
+    def work(self, guild: int, user: int, job: Job, now: int) -> tuple[int, str]:
+        """回傳 (薪水, 能力經驗的說明)。"""
         times = self.worked(guild, user)
         if times < job.need:
             raise OutdoorError(f"{job.name}需要先工作 {job.need} 次，目前 {times} 次。")
@@ -106,7 +132,7 @@ class Outdoors:
             self._start(guild, user, "工作", WORK_COOLDOWN, now, "剛下班，休息一下")
             self.wallet._change(guild, user, wage, f"工作：{job.name}")
             self.db.execute("INSERT INTO workers VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET times = times + 1", (guild, user))
-        return wage
+            return wage, self.abilities._train(guild, user, job.train, WORK_EXP) if job.train else ""
 
     # ---------- 背包 ----------
     def _items(self, table: str, guild: int, user: int) -> dict[Loot, int]:

@@ -10,6 +10,7 @@ from discord import app_commands
 from president_bot.aliases import NAMES
 from president_bot.bot import PresidentBot
 from president_bot.cogs.economy import Economy
+from president_bot.cogs.shop import ItemPanel
 from president_bot.cogs import casino
 from president_bot.config import Config
 from president_bot.wallet import STARTING_BALANCE, Wallet
@@ -280,6 +281,24 @@ def test_card_autocomplete_in_both_languages(tmp_path, group, command, option):
         it.response.is_done = lambda: False
         await trade._invoke_autocomplete(it, option, SimpleNamespace(**{option: "黑熊"}))
         assert [c.value for c in it.response.autocomplete.await_args.args[0]] == ["black_bear"]
+        await bot.close()
+
+    asyncio.run(run())
+
+
+def test_summon_scroll_reaches_monster_cog(tmp_path):
+    """用真的機器人物件確認道具找得到怪物功能，而且英文指令保留權限設定。"""
+    async def run():
+        bot = PresidentBot(Config("x", None, Path(tmp_path / "bot.db")))
+        await bot.load_all()
+        assert bot.tree.get_command("monster").default_permissions == bot.tree.get_command("怪物").default_permissions != None  # noqa: E711
+        shop, it = bot.get_cog("ShopCog"), fake_interaction()
+        it.user.display_name, it.client, it.channel = "小明", bot, SimpleNamespace(send=AsyncMock())
+        scroll = shop.items.catalog.shop["summon_scroll"]
+        shop.items.buy(1, 2, scroll)
+        await ItemPanel(shop, it).use(it, scroll)
+        it.channel.send.assert_awaited_once()
+        assert shop.items.owned(1, 2) == {}
         await bot.close()
 
     asyncio.run(run())

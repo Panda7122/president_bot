@@ -1,0 +1,102 @@
+# 打獵地區與獵物清單。改完存檔後重新啟動機器人就會生效。
+# image 填 images 資料夾底下的路徑，沒有圖片可以省略。
+# id 是存檔用的代號，只能用英文、數字和底線。有人擁有之後就不要再改；其他欄位都可以隨時改。
+# success 是成功率（%），injury 是失敗時的醫藥費
+[[areas]]
+name = "草原"
+emoji = "🌾"
+success = 90
+injury = 0
+
+[[areas]]
+name = "森林"
+emoji = "🌲"
+success = 65
+injury = 20
+
+[[areas]]
+name = "深山"
+emoji = "⛰️"
+success = 40
+injury = 60
+
+[[animals]]
+id = "rabbit"
+name = "野兔"
+emoji = "🐇"
+area = "草原"
+weight = 50
+price = 35
+image = "animals/rabbit.png"
+
+[[animals]]
+id = "turkey"
+name = "火雞"
+emoji = "🦃"
+area = "草原"
+weight = 35
+price = 45
+image = "animals/turkey.png"
+
+[[animals]]
+id = "fox"
+name = "狐狸"
+emoji = "🦊"
+area = "草原"
+weight = 15
+price = 70
+image = "animals/fox.png"
+
+[[animals]]
+id = "boar"
+name = "野豬"
+emoji = "🐗"
+area = "森林"
+weight = 50
+price = 110
+image = "animals/boar.png"
+
+[[animals]]
+id = "deer"
+name = "野鹿"
+emoji = "🦌"
+area = "森林"
+weight = 35
+price = 140
+image = "animals/deer.png"
+
+[[animals]]
+id = "wolf"
+name = "野狼"
+emoji = "🐺"
+area = "森林"
+weight = 15
+price = 220
+image = "animals/wolf.png"
+
+[[animals]]
+id = "bear"
+name = "棕熊"
+emoji = "🐻"
+area = "深山"
+weight = 70
+price = 300
+image = "animals/bear.png"
+
+[[animals]]
+id = "tiger"
+name = "猛虎"
+emoji = "🐅"
+area = "深山"
+weight = 25
+price = 500
+image = "animals/tiger.png"
+
+[[animals]]
+id = "dragon"
+name = "山中古龍"
+emoji = "🐲"
+area = "深山"
+weight = 5
+price = 1000
+image = "animals/dragon.png"

@@ -77,6 +77,17 @@ class Cards:
                 seen.add(card.id)
         return result
 
+    def pick(self) -> Card:
+        """隨機一張，機率與抽卡相同。"""
+        return rng.choice(self.pool[rng.choices(list(self.pool), [r.weight for r in self.pool])[0]])
+
+    def give(self, guild: int, user: int, card: Card) -> bool:
+        """免費得到一張，回傳是否第一次擁有。"""
+        new = card.id not in self.owned(guild, user)
+        with self.db:
+            self._add(guild, user, card.id)
+        return new
+
     def recycle(self, guild: int, user: int, card: Card | None) -> tuple[int, int]:
         """分解重複的卡牌，每種保留一張。card 為 None 時分解全部。回傳 (張數, 金額)。"""
         owned = self.owned(guild, user)
