@@ -17,6 +17,7 @@ NAMES: dict[str, str | tuple[str, dict[str, str]]] = {
     "彩票 開獎結果": ("results", {"name": "game"}), "彩票 設定頻道": "channel",
     "西洋棋": "chess", "象棋": "xiangqi", "圍棋": "go", "暗棋": "banqi", "大老二": "bigtwo", "麻將": "mahjong", "戰績": "record",
     "農場": "farm", "城市": "city", "搶劫": ("heist", {"name": "target"}),
+    "釣魚": "fish", "打獵": "hunt", "工作": "work", "背包": "bag", "水族箱": "aquarium",
     "卡牌": "card", "卡牌 抽卡": "draw", "卡牌 圖鑑": "album", "卡牌 查看": "view", "卡牌 分解": "recycle", "卡牌 交換": "trade",
     "寵物": "pet", "寵物 領養": "adopt", "寵物 查看": "view", "寵物 放生": "release",
     "點歌": ("play", {"text": "song", "amount": "bid"}), "加價": "boost", "佇列": "queue", "播放器": "player",

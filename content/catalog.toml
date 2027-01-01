@@ -260,3 +260,246 @@ emoji = "🍗"
 price = 150
 satiety = 100
 mood = 30
+
+# ---------- 釣魚 ----------
+# weight 是釣到的比重，price 是賣價。tank = false 代表不能放進水族箱，floor = true 代表待在水底不游動
+# 魚的圖片請用透明背景、頭朝左，水族箱會自動左右翻轉
+
+[[fish]]
+id = "boot"
+name = "舊靴子"
+emoji = "🥾"
+weight = 12
+price = 1
+tank = false
+image = "fish/boot.png"
+
+[[fish]]
+id = "seaweed"
+name = "水草"
+emoji = "🌿"
+weight = 10
+price = 2
+floor = true
+image = "fish/seaweed.png"
+
+[[fish]]
+id = "small_fish"
+name = "小魚"
+emoji = "🐟"
+weight = 30
+price = 15
+image = "fish/small_fish.png"
+
+[[fish]]
+id = "tropical_fish"
+name = "熱帶魚"
+emoji = "🐠"
+weight = 18
+price = 30
+image = "fish/tropical_fish.png"
+
+[[fish]]
+id = "shrimp"
+name = "蝦子"
+emoji = "🦐"
+weight = 10
+price = 25
+image = "fish/shrimp.png"
+
+[[fish]]
+id = "pufferfish"
+name = "河豚"
+emoji = "🐡"
+weight = 9
+price = 45
+image = "fish/pufferfish.png"
+
+[[fish]]
+id = "crab"
+name = "螃蟹"
+emoji = "🦀"
+weight = 5
+price = 60
+floor = true
+image = "fish/crab.png"
+
+[[fish]]
+id = "squid"
+name = "烏賊"
+emoji = "🦑"
+weight = 4
+price = 80
+image = "fish/squid.png"
+
+[[fish]]
+id = "octopus"
+name = "章魚"
+emoji = "🐙"
+weight = 3
+price = 100
+image = "fish/octopus.png"
+
+[[fish]]
+id = "lobster"
+name = "龍蝦"
+emoji = "🦞"
+weight = 2
+price = 180
+floor = true
+image = "fish/lobster.png"
+
+[[fish]]
+id = "shark"
+name = "鯊魚"
+emoji = "🦈"
+weight = 0.8
+price = 500
+image = "fish/shark.png"
+
+[[fish]]
+id = "golden_fish"
+name = "黃金魚"
+emoji = "🐟"
+weight = 0.2
+price = 2000
+image = "fish/golden_fish.png"
+
+# ---------- 打獵 ----------
+# success 是成功率（%），injury 是失敗時的醫藥費
+[[areas]]
+name = "草原"
+emoji = "🌾"
+success = 90
+injury = 0
+
+[[areas]]
+name = "森林"
+emoji = "🌲"
+success = 65
+injury = 20
+
+[[areas]]
+name = "深山"
+emoji = "⛰️"
+success = 40
+injury = 60
+
+[[animals]]
+id = "rabbit"
+name = "野兔"
+emoji = "🐇"
+area = "草原"
+weight = 50
+price = 35
+image = "animals/rabbit.png"
+
+[[animals]]
+id = "turkey"
+name = "火雞"
+emoji = "🦃"
+area = "草原"
+weight = 35
+price = 45
+image = "animals/turkey.png"
+
+[[animals]]
+id = "fox"
+name = "狐狸"
+emoji = "🦊"
+area = "草原"
+weight = 15
+price = 70
+image = "animals/fox.png"
+
+[[animals]]
+id = "boar"
+name = "野豬"
+emoji = "🐗"
+area = "森林"
+weight = 50
+price = 110
+image = "animals/boar.png"
+
+[[animals]]
+id = "deer"
+name = "野鹿"
+emoji = "🦌"
+area = "森林"
+weight = 35
+price = 140
+image = "animals/deer.png"
+
+[[animals]]
+id = "wolf"
+name = "野狼"
+emoji = "🐺"
+area = "森林"
+weight = 15
+price = 220
+image = "animals/wolf.png"
+
+[[animals]]
+id = "bear"
+name = "棕熊"
+emoji = "🐻"
+area = "深山"
+weight = 70
+price = 300
+image = "animals/bear.png"
+
+[[animals]]
+id = "tiger"
+name = "猛虎"
+emoji = "🐅"
+area = "深山"
+weight = 25
+price = 500
+image = "animals/tiger.png"
+
+[[animals]]
+id = "dragon"
+name = "山中古龍"
+emoji = "🐲"
+area = "深山"
+weight = 5
+price = 1000
+image = "animals/dragon.png"
+
+# ---------- 工作 ----------
+# need 是要先工作幾次才能做，wage 是每次的薪水（實際會有上下 10% 的變動）
+[[jobs]]
+name = "洗碗工"
+emoji = "🍽️"
+need = 0
+wage = 100
+
+[[jobs]]
+name = "外送員"
+emoji = "🛵"
+need = 10
+wage = 140
+
+[[jobs]]
+name = "手搖飲店員"
+emoji = "🧋"
+need = 30
+wage = 180
+
+[[jobs]]
+name = "工程師"
+emoji = "💻"
+need = 80
+wage = 240
+
+[[jobs]]
+name = "醫師"
+emoji = "🩺"
+need = 150
+wage = 300
+
+[[jobs]]
+name = "總統"
+emoji = "🏛️"
+need = 300
+wage = 400

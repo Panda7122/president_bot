@@ -46,6 +46,7 @@ def test_bundled_catalog_is_complete():
     assert len(data.cards) == 20 and all(x.image for x in data.cards.values())
     assert all(s.image for pet in data.pets.values() for s in pet.stages)
     used = {x.image for x in data.cards.values()} | {s.image for pet in data.pets.values() for s in pet.stages}
+    used |= {x.image for x in data.loot.values()}
     assert used == set((cat.CONTENT / "images").rglob("*.*"))
     total = sum(r.weight for r in data.rarities.values())
     assert sum(r.weight * r.refund for r in data.rarities.values()) / total < data.draw_price  # 分解不能賺錢
@@ -55,7 +56,8 @@ def test_bundled_catalog_is_complete():
     ('id = "rice_ball"', 'id = "bubble_tea"', "飯糰.*重複"), ('rarity = "SSR"', 'rarity = "UR"', "沒有 UR"),
     ('image = "cards/mango.png"', 'image = "../../.env"', "芒果.*images"), ('weight = 70', 'weight = "多"', "weight"),
     ("price = 100 ", "price = 0 ", "price"), ("level = 5", "level = 1", "由小到大"), ('id = "dog"', 'id = "小狗"', "英文"),
-    ("[draw]", "[draw", "格式錯誤"), ('color = "#42a5f5"', 'color = "blue"', "color"),
+    ("[draw]", "[draw", "格式錯誤"), ('area = "森林"', 'area = "火星"', "野豬.*火星"),
+    ('id = "rabbit"', 'id = "shark"', "野兔.*重複"), ("\ntank = false", "\ntank = 0", "true 或 false"), ("need = 0", "need = 5", "need = 0"), ('color = "#42a5f5"', 'color = "blue"', "color"),
 ])
 def test_mistakes_are_explained(tmp_path, old, new, message):
     text = (cat.CONTENT / "catalog.toml").read_text()

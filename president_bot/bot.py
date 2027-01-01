@@ -11,7 +11,7 @@ from .wallet import UserError, Wallet
 log = logging.getLogger(__name__)
 
 EXTENSIONS = tuple(
-    f"president_bot.cogs.{name}" for name in ("economy", "loans", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "mahjong", "town", "heist", "cards", "pets")
+    f"president_bot.cogs.{name}" for name in ("economy", "loans", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "mahjong", "town", "heist", "cards", "pets", "outdoors")
 )
 
 

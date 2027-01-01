@@ -1,4 +1,4 @@
-"""讀取 content/catalog.toml 的卡牌與寵物清單。"""
+"""讀取 content/catalog.toml 的卡牌、寵物、魚、獵物與工作清單。"""
 
 import logging
 import re
@@ -65,12 +65,46 @@ class Food:
 
 
 @dataclass(frozen=True)
+class Loot:
+    """釣到的魚或打到的獵物。"""
+
+    id: str
+    name: str
+    emoji: str
+    weight: float
+    price: int
+    image: Path | None
+    area: str | None = None  # 獵物出現的地區，魚沒有
+    tank: bool = False  # 可以放進水族箱
+    floor: bool = False  # 待在水底
+
+
+@dataclass(frozen=True)
+class Area:
+    name: str
+    emoji: str
+    success: int
+    injury: int
+
+
+@dataclass(frozen=True)
+class Job:
+    name: str
+    emoji: str
+    need: int
+    wage: int
+
+
+@dataclass(frozen=True)
 class Catalog:
     draw_price: int
     rarities: dict[str, Rarity]
     cards: dict[str, Card]
     pets: dict[str, Species]
     foods: dict[str, Food]
+    loot: dict[str, Loot]  # 魚與獵物，id 不能重複
+    areas: dict[str, Area]
+    jobs: dict[str, Job]
 
 
 class Reader:
@@ -92,6 +126,12 @@ class Reader:
         value = self.data.get(key)
         if isinstance(value, bool) or not isinstance(value, int if whole else (int, float)) or value < low:
             self.fail(f"{key} 必須是 {low} 以上的{'整數' if whole else '數字'}")
+        return value
+
+    def flag(self, key: str, default: bool) -> bool:
+        value = self.data.get(key, default)
+        if not isinstance(value, bool):
+            self.fail(f"{key} 必須是 true 或 false")
         return value
 
     def id(self) -> str:
@@ -173,7 +213,37 @@ def load_catalog(folder: Path = CONTENT) -> Catalog:
         collect(foods, food.name, food, r)
     if len(foods) > 25:
         raise CatalogError("catalog.toml 的食物最多 25 種")
-    return Catalog(price, rarities, cards, pets, foods)
+    loot, areas, jobs = {}, {}, {}
+    for r in each("fish", "魚"):
+        item = Loot(
+            r.id(), r.text("name", limit=40), r.text("emoji", "🐟"), r.number("weight", 0, whole=False), r.number("price", 0), r.image(),
+            tank=r.flag("tank", True), floor=r.flag("floor", False),
+        )
+        collect(loot, item.id, item, r)
+    for r in each("areas", "打獵地區"):
+        area = Area(r.text("name", limit=20), r.text("emoji", "🏞️"), r.number("success", 0), r.number("injury", 0))
+        if area.success > 100:
+            r.fail("success 不能超過 100")
+        collect(areas, area.name, area, r)
+    for r in each("animals", "獵物"):
+        item = Loot(
+            r.id(), r.text("name", limit=40), r.text("emoji", "🐾"), r.number("weight", 0, whole=False), r.number("price", 0), r.image(),
+            area=r.text("area"),
+        )
+        if item.area not in areas:
+            r.fail(f"沒有 {item.area} 這個地區")
+        collect(loot, item.id, item, r)
+    for place in (None, *areas):
+        if not any(x.weight for x in loot.values() if x.area == place):
+            raise CatalogError(f"catalog.toml 的{place or '釣魚'}沒有任何可以得到的東西，請檢查 weight")
+    for r in each("jobs", "工作"):
+        job = Job(r.text("name", limit=40), r.text("emoji", "💼"), r.number("need", 0), r.number("wage", 1))
+        collect(jobs, job.name, job, r)
+    if not any(j.need == 0 for j in jobs.values()):
+        raise CatalogError("catalog.toml 至少要有一個 need = 0 的工作")
+    if len(jobs) > 25 or len(areas) > 5:
+        raise CatalogError("catalog.toml 的工作最多 25 種，打獵地區最多 5 個")
+    return Catalog(price, rarities, cards, pets, foods, loot, areas, jobs)
 
 
 @lru_cache(1)
