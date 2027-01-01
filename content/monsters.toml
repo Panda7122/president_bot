@@ -2,6 +2,9 @@
 # image 填 images 資料夾底下的路徑，沒有圖片可以省略。
 # hp 是血量，reward 是擊倒後由所有參加者依傷害分配的獎金，minutes 是幾分鐘後逃走，weight 是出現的比重
 # 一個人每 10 秒攻擊一次，每次大約 10 點傷害
+# attack 是每 15 秒反擊一次的傷害，填 0 就不會反擊
+# weak 是弱點屬性（物理、火焰、冰霜、雷電、神聖、劇毒），可以省略
+# skill 是大招的名稱，可以省略。skill_type 是效果：smash 重傷所有人、stun 傷害並暈眩所有人、heal 傷害並恢復自己的血量
 [[monsters]]
 id = "slime"
 name = "迷路的外星人"
@@ -10,6 +13,10 @@ hp = 120
 reward = 150
 minutes = 5
 weight = 30
+attack = 8
+weak = "物理"
+skill = "腦波干擾"
+skill_type = "stun"
 image = "monsters/slime.png"
 
 [[monsters]]
@@ -20,6 +27,10 @@ hp = 200
 reward = 250
 minutes = 5
 weight = 25
+attack = 11
+weak = "神聖"
+skill = "淒厲尖叫"
+skill_type = "stun"
 image = "monsters/ghost.png"
 
 [[monsters]]
@@ -30,6 +41,10 @@ hp = 300
 reward = 400
 minutes = 5
 weight = 18
+attack = 14
+weak = "冰霜"
+skill = "毒液噴射"
+skill_type = "smash"
 image = "monsters/spider.png"
 
 [[monsters]]
@@ -40,6 +55,10 @@ hp = 450
 reward = 600
 minutes = 5
 weight = 12
+attack = 16
+weak = "火焰"
+skill = "啃食自癒"
+skill_type = "heal"
 image = "monsters/zombie.png"
 
 [[monsters]]
@@ -50,6 +69,10 @@ hp = 700
 reward = 1000
 minutes = 8
 weight = 8
+attack = 22
+weak = "劇毒"
+skill = "狼牙棒橫掃"
+skill_type = "smash"
 image = "monsters/ogre.png"
 
 [[monsters]]
@@ -60,6 +83,10 @@ hp = 1000
 reward = 1600
 minutes = 8
 weight = 5
+attack = 26
+weak = "雷電"
+skill = "全彈發射"
+skill_type = "smash"
 image = "monsters/robot.png"
 
 [[monsters]]
@@ -70,4 +97,8 @@ hp = 1800
 reward = 3000
 minutes = 10
 weight = 2
+attack = 32
+weak = "冰霜"
+skill = "毀滅咆哮"
+skill_type = "smash"
 image = "monsters/trex.png"

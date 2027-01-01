@@ -14,6 +14,7 @@
 | `animals.toml` | 打獵地區與獵物 | `images/animals/` |
 | `jobs.toml` | 工作與它訓練的能力 | 無 |
 | `monsters.toml` | 怪物 | `images/monsters/` |
+| `hunters.toml` | 打怪的職業與技能 | 無 |
 | `shop.toml` | 商品與身份組 | `images/shop/` |
 | `dnd_classes.toml` | DND 的種族與職業 | 無 |
 | `dnd_monsters.toml` | DND 的怪物與首領 | `images/dnd/` |

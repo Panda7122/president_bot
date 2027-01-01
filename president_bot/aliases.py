@@ -19,7 +19,7 @@ NAMES: dict[str, str | tuple[str, dict[str, str]]] = {
     "農場": "farm", "城市": "city", "能力": "abilities", "搶劫": ("heist", {"name": "target"}),
     "地下城": "dnd", "地下城 角色": "character", "地下城 冒險": ("adventure", {"name": "dungeon"}), "地下城 擲骰": ("roll", {"text": "dice"}),
     "釣魚": "fish", "打獵": "hunt", "工作": "work", "背包": "bag", "水族箱": "aquarium",
-    "商店": "shop", "道具": "items", "怪物": "monster", "怪物 設定頻道": "channel", "怪物 召喚": "summon",
+    "商店": "shop", "道具": "items", "怪物": "monster", "怪物 設定頻道": "channel", "怪物 召喚": "summon", "怪物 職業": "class",
     "卡牌": "card", "卡牌 抽卡": "draw", "卡牌 圖鑑": "album", "卡牌 查看": "view", "卡牌 分解": "recycle", "卡牌 交換": "trade", "卡牌 掉落": "drop",
     "寵物": "pet", "寵物 領養": "adopt", "寵物 查看": "view", "寵物 放生": "release", "寵物 房地產": "estate", "寵物 獸醫": "vet", "寵物 靈骨塔": "columbarium", "寵物 設定大廳": "lobby", "寵物 拍賣": "auction",
     "點歌": ("play", {"text": "song", "amount": "bid"}), "加價": "boost", "佇列": "queue", "播放器": "player",

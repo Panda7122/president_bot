@@ -6,9 +6,9 @@ from .casino import rng
 
 # 角色: (圖示, 對應的能力)
 ROLES = {"潛行者": ("🥷", "潛行"), "駭客": ("💻", "技術"), "強攻手": ("💪", "力量"), "車手": ("🚗", "駕駛")}
-DRIVER = "車手"  # 需要駕照
+DRIVER = "車手"
 ROLE_BONUS = 15
-DRIVER_BONUS = 30  # 車手要先花錢考駕照，所以加成較高
+LICENSE_BONUS = 15  # 車手有駕照時，逃脫的額外加成
 MAX_ALARMS = 2  # 失敗幾次就被捕
 MIN_CHANCE, MAX_CHANCE = 15, 95
 
@@ -124,10 +124,6 @@ PHASES = (
 )
 
 
-def role_bonus(role: str) -> int:
-    return DRIVER_BONUS if role == DRIVER else ROLE_BONUS
-
-
 def chance(choice: int, target: Target, police: int = 0, bonus: int = 0) -> int:
     """bonus 是角色、能力與道具的加成。"""
     return max(MIN_CHANCE, min(MAX_CHANCE, ODDS[choice][0] - target.difficulty - police + bonus))
@@ -136,13 +132,14 @@ def chance(choice: int, target: Target, police: int = 0, bonus: int = 0) -> int:
 class Heist:
     def __init__(
         self, target: Target, roles: dict[int, str], police: int = 0, tool: int = 0, shields: int = 0,
-        bags: dict[int, int] | None = None, levels: dict[int, int] | None = None,
+        bags: dict[int, int] | None = None, levels: dict[int, int] | None = None, licensed: set[int] | None = None,
     ):
-        """roles 為每位隊員的角色，police 為警察局的加成，levels 是隊員在該角色對應能力的等級。
+        """roles 為每位隊員的角色，police 為警察局的加成，levels 是隊員在該角色對應能力的等級，licensed 是有駕照的隊員。
 
         道具：tool 提高每關成功率，shields 是能抵銷的失敗次數，bags 是各隊員多拿的收穫（%）。
         """
         self.tool, self.shields, self.bags, self.levels = tool, shields, bags or {}, levels or {}
+        self.licensed = licensed or set()
         self.target, self.roles, self.police = target, roles, police
         self.events = [rng.choice(p.events) for p in PHASES]
         self.stage = self.alarms = 0
@@ -165,14 +162,19 @@ class Heist:
     def done(self) -> bool:
         return self.caught or self.stage >= len(PHASES)
 
+    def skill(self, user: int) -> int:
+        """能力等級加上駕照的加成，駕照只在車手逃脫時有用。"""
+        driving = self.phase is PHASES[-1] and self.roles[user] == DRIVER and user in self.licensed
+        return self.levels.get(user, 0) + (LICENSE_BONUS if driving else 0)
+
     def performer(self, choice: int) -> int | None:
-        """執行這個選項的隊員，同角色有多人時由能力最高的負責。"""
+        """執行這個選項的隊員，同角色有多人時由加成最高的負責。"""
         able = [user for user, role in self.roles.items() if role == self.event.options[choice].role]
-        return max(able, key=lambda user: self.levels.get(user, 0), default=None)
+        return max(able, key=self.skill, default=None)
 
     def chance(self, choice: int) -> int:
         user = self.performer(choice)
-        skill = 0 if user is None else role_bonus(self.roles[user]) + self.levels.get(user, 0)
+        skill = 0 if user is None else ROLE_BONUS + self.skill(user)
         return chance(choice, self.target, self.police, skill + self.tool)
 
     def decide(self, votes: dict[int, int]) -> int:

@@ -287,11 +287,11 @@ def test_card_autocomplete_in_both_languages(tmp_path, group, command, option):
 
 
 def test_summon_scroll_reaches_monster_cog(tmp_path):
-    """用真的機器人物件確認道具找得到怪物功能，而且英文指令保留權限設定。"""
+    """用真的機器人物件確認道具找得到怪物功能，而且一般成員看得到怪物指令（要選職業）。"""
     async def run():
         bot = PresidentBot(Config("x", None, Path(tmp_path / "bot.db")))
         await bot.load_all()
-        assert bot.tree.get_command("monster").default_permissions == bot.tree.get_command("怪物").default_permissions != None  # noqa: E711
+        assert bot.tree.get_command("monster").default_permissions is bot.tree.get_command("怪物").default_permissions is None
         shop, it = bot.get_cog("ShopCog"), fake_interaction()
         it.user.display_name, it.client, it.channel = "小明", bot, SimpleNamespace(send=AsyncMock())
         scroll = shop.items.catalog.shop["summon_scroll"]

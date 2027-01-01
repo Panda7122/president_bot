@@ -35,7 +35,17 @@ def test_chances(monkeypatch):
     assert game.performer(0) == 2 and game.chance(0) == 70 - 20 - 2 + 10 + 15 + 7  # 由能力最高的人負責
     assert game.performer(1) is None and game.chance(1) == 55 - 20 - 2 + 10
     game.stage = 3
-    assert game.chance(0) == 70 - 20 - 2 + 10 + 30 + 5
+    assert game.chance(0) == 70 - 20 - 2 + 10 + 15 + 5
+
+
+def test_license_only_helps_drivers_escape(monkeypatch):
+    fixed(monkeypatch)
+    game = h.Heist(BANK, {1: "車手", 2: "車手", 3: "潛行者"}, levels={1: 9, 2: 0, 3: 0}, licensed={2, 3})
+    assert game.chance(0) == 70 - 20 + 15  # 潛行者的駕照沒有用
+    game.stage = 3
+    assert game.performer(0) == 2 and game.chance(0) == 70 - 20 + 15 + h.LICENSE_BONUS
+    game.licensed = set()
+    assert game.performer(0) == 1 and game.chance(0) == 70 - 20 + 15 + 9
 
 
 def test_vote_and_result(monkeypatch):
@@ -108,10 +118,20 @@ def test_full_heist(cog, monkeypatch, roll, change):
     assert levels.exp(1, 1)["技術"] == levels.exp(1, 2)["駕駛"] == exp and levels.exp(1, 2)["力量"] == 0
 
 
-def test_driver_needs_license(cog):
-    it = click(1)
-    asyncio.run(cog.rob.callback(cog, it, "便利商店", "車手"))
-    assert "駕照" in said(it) and not cog.rounds and cog.items.wallet.balance(1, 1) == START
+@pytest.mark.parametrize("licensed", [False, True])
+def test_driver_license_is_optional(cog, monkeypatch, licensed):
+    monkeypatch.setattr(cog_heist.HeistRound, "VOTE_SECONDS", 0.01)
+    if licensed:
+        cog_heist.Abilities(cog.items.wallet).db.execute("INSERT INTO licenses VALUES (1, 1)")
+
+    async def run():
+        game = cog_heist.HeistRound(cog.items, cog.town, click(1), SHOP)
+        assert "車手的身分加入" in game.enlist(1, "車手") and ("有駕照" in game.embed().description.split("出發")[1]) == licensed
+        game.redraw = AsyncMock()
+        await game.play()
+        return game
+
+    assert asyncio.run(run()).heist.licensed == ({1} if licensed else set())
 
 
 def test_too_few_people_refunds_without_cooldown(cog):

@@ -54,8 +54,6 @@ class HeistRound(Round):
         """加入或更換角色，回傳給玩家的訊息。"""
         if not self.open:
             return "來不及了，他們已經出發。"
-        if role == heist.DRIVER and not self.abilities.licensed(self.guild_id, user):
-            return "車手需要駕照，可以到 `/商店` 報考。"
         for ticket in self.tickets:
             if ticket.user_id == user:
                 ticket.pick = role
@@ -128,7 +126,8 @@ class HeistRound(Round):
 
     def skill(self, user: int, role: str) -> str:
         name = heist.ROLES[role][1]
-        return f"{name} {self.abilities.level(self.guild_id, user, name)} 級"
+        licensed = role == heist.DRIVER and self.abilities.licensed(self.guild_id, user)
+        return f"{name} {self.abilities.level(self.guild_id, user, name)} 級" + ("・🪪 有駕照" if licensed else "")
 
     def option_line(self, i: int, option: heist.Option) -> str:
         h, user = self.heist, self.heist.performer(i)
@@ -144,7 +143,7 @@ class HeistRound(Round):
             text = (
                 f"{head}\n至少 {t.crew} 人｜裝備費每人 {t.gear:,} 元｜基本收穫每人 {t.loot:,} 元\n"
                 f"{' → '.join(p.emoji + p.name for p in heist.PHASES)}\n"
-                f"隊伍有對應角色時成功率 +{heist.ROLE_BONUS}%（車手 +{heist.DRIVER_BONUS}%，需要駕照），能力每級再 +1%\n<t:{self.closes_at}:R> 出發\n\n{crew}"
+                f"隊伍有對應角色時成功率 +{heist.ROLE_BONUS}%，能力每級再 +1%；車手有駕照時逃脫再 +{heist.LICENSE_BONUS}%\n<t:{self.closes_at}:R> 出發\n\n{crew}"
             )
             return discord.Embed(title=self.title, description=text, color=PLAYING)
         h = self.heist
@@ -178,6 +177,7 @@ class HeistRound(Round):
             self.target, roles, self.town.bonus(self.guild_id, "警察局"), tool=power.get("heist_chance", 0),
             shields=int("heist_alarm" in power), bags={user: good.power for user, good in self.used if good.type == "heist_loot"},
             levels={user: self.abilities.level(self.guild_id, user, heist.ROLES[role][1]) for user, role in roles.items()},
+            licensed={user for user in roles if self.abilities.licensed(self.guild_id, user)},
         )
         until = int(time.time() + COOLDOWN)
         for user in roles:

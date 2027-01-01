@@ -56,6 +56,8 @@ def test_bundled_catalog_is_complete():
     ('pets = ["hamster"]', 'pets = ["whale"]', "滾輪.*pets"), ('type = "cool"', 'type = "warm"', "冷氣.*type"), ("starve = 72", "starve = 0", "starve"),
     ('cures = ["tumor"]', 'cures = ["flu"]', "腫瘤切除.*cures"), ('cures = ["fracture"]', "cures = []", "治好骨折"), ("danger = 50", "danger = 150", "不能超過 100"),
     ("rent = 3000", "rent = -1", "台北車站.*rent"), ("mood = -20", "mood = 95", "mood"), ("price = 5000\ntext", "price = -1\ntext", "一般塔位.*price"),
+    ('weak = "物理"', 'weak = "水"', "外星人.*weak"), ('skill_type = "stun"', 'skill_type = "fly"', "外星人.*skill_type"),
+    ('type = "hit"', 'type = "crit"', "劍士.*第 1 個技能.*type"), ('element = "物理"\nhp', 'element = "土"\nhp', "劍士.*element"), ("power = 40\ngrowth = 5", "power = 70\ngrowth = 5", "守衛.*80%"),
     ("low = 20", "low = 999", "low 不能大於"), ("hp = 120", "hp = 0", "外星人.*hp"), ('color = "#42a5f5"', 'color = "blue"', "color"),
 ])
 def test_mistakes_are_explained(tmp_path, old, new, message):

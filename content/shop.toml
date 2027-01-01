@@ -8,7 +8,7 @@
 #   heist_chance  搶劫時全隊每關的成功率增加 power %（最多 30），uses 是可以用幾次
 #   heist_alarm   搶劫時全隊第一次失敗不會觸發警報，uses 是可以用幾次
 #   heist_loot    搶劫時自己的收穫增加 power %（最多 200），uses 是可以用幾次
-#   license   考駕照，搶劫時選車手要有。power 是通過率（%），買一次考一次，沒通過不退費
+#   license   考駕照，搶劫當車手時提高逃脫成功率。power 是通過率（%），買一次考一次，沒通過不退費
 #   refresh   立刻清除釣魚和打獵的冷卻時間
 #   summon    在目前的頻道召喚怪物
 #   announce  在目前的頻道發布公告
@@ -97,7 +97,7 @@ emoji = "🪪"
 price = 10000
 type = "license"
 power = 40
-text = "通過後永久擁有駕照，搶劫時可以選車手。"
+text = "通過後永久擁有駕照，搶劫當車手時逃脫成功率 +15%。"
 image = "shop/license.png"
 
 [[shop]]

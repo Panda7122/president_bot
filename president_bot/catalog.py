@@ -17,11 +17,17 @@ MAX_IMAGE_BYTES = 8_000_000
 FILES = {
     "cards.toml": ("draw", "rarities", "cards"), "pets.toml": ("pets", "foods"), "equipment.toml": ("equipment",), "estate.toml": ("properties",),
     "vet.toml": ("illnesses", "treatments"), "columbarium.toml": ("niches",), "fish.toml": ("fish",),
-    "animals.toml": ("areas", "animals"), "jobs.toml": ("jobs",), "monsters.toml": ("monsters",), "shop.toml": ("shop",),
+    "animals.toml": ("areas", "animals"), "jobs.toml": ("jobs",), "monsters.toml": ("monsters",), "hunters.toml": ("hunters",), "shop.toml": ("shop",),
 }
 GEAR_TYPES = ("heat", "cool", "humid", "dry", "controller", "box", "toy")
 TREATMENT_TYPES = ("checkup", "cure", "vaccine")
 GOOD_TYPES = ("weapon", "bait", "heist_chance", "heist_alarm", "heist_loot", "refresh", "summon", "announce", "money", "role", "license")
+ELEMENTS = {"物理": "👊", "火焰": "🔥", "冰霜": "❄️", "雷電": "⚡", "神聖": "🌟", "劇毒": "🧪"}
+ACTIVE_SKILLS = ("hit", "poison", "stun", "break", "taunt", "shield", "heal", "boost")
+LASTING_SKILLS = ("poison", "break", "taunt", "shield", "boost")
+PASSIVE_SKILLS = ("damage", "crit", "dodge", "tough", "healing")
+MONSTER_SKILLS = ("smash", "stun", "heal")
+MAX_SKILL_LEVEL = 5
 MAX_POWER = {"bait": 5, "heist_chance": 30, "heist_loot": 200, "license": 100}
 
 
@@ -214,6 +220,43 @@ class Monster:
     minutes: int
     weight: float
     image: Path | None
+    attack: int = 0
+    weak: str = ""
+    skill: str = ""  # 大招的名稱
+    skill_type: str = ""
+
+
+@dataclass(frozen=True)
+class Skill:
+    """打怪技能，各種 type 的意義寫在 hunters.toml。"""
+
+    name: str
+    emoji: str
+    type: str
+    power: int
+    growth: int
+    level: int
+    cooldown: int
+    seconds: int
+    hits: int
+    element: str
+
+    def at(self, level: int) -> int:
+        return self.power + self.growth * (level - 1)
+
+
+@dataclass(frozen=True)
+class HunterJob:
+    """打怪的職業，最後一個技能是被動。"""
+
+    id: str
+    name: str
+    emoji: str
+    element: str
+    hp: int
+    attack: int
+    text: str
+    skills: tuple[Skill, ...]
 
 
 @dataclass(frozen=True)
@@ -245,6 +288,7 @@ class Catalog:
     areas: dict[str, Area]
     jobs: dict[str, Job]
     monsters: dict[str, Monster]
+    hunters: dict[str, HunterJob]
     shop: dict[str, Good]
     equipment: dict[str, Equipment]
     properties: dict[str, Property]
@@ -324,6 +368,32 @@ def read_file(path: Path) -> dict:
         raise CatalogError(f"找不到 {path}") from None
     except (tomllib.TOMLDecodeError, UnicodeDecodeError) as error:
         raise CatalogError(f"{path.name} 格式錯誤：{error}") from None
+
+
+def _element(r: Reader, default: str | None = None) -> str:
+    if (value := r.text("element", default)) not in ELEMENTS:
+        r.fail(f"element 必須是 {'、'.join(ELEMENTS)} 其中之一")
+    return value
+
+
+def _skills(r: Reader) -> tuple[Skill, ...]:
+    rows, skills = r.data.get("skills"), []
+    if not isinstance(rows, list) or len(rows) != 4 or not all(isinstance(x, dict) for x in rows):
+        r.fail("skills 必須剛好 4 個：3 個主動，最後 1 個被動")
+    for i, row in enumerate(rows):
+        s = Reader(r.folder, row, f"{r.where}的第 {i + 1} 個技能")
+        kind, allowed = s.text("type"), ACTIVE_SKILLS if i < 3 else PASSIVE_SKILLS
+        if kind not in allowed:
+            s.fail(f"type 必須是 {'、'.join(allowed)} 其中之一")
+        skill = Skill(
+            s.text("name", limit=20), s.text("emoji", "✨"), kind, s.number("power", 1), s.number("growth", 0), s.number("level", 1),
+            s.number("cooldown", 10) if i < 3 else 0, s.number("seconds", 5) if kind in LASTING_SKILLS else 0, s.number("hits", 1, default=1),
+            _element(s, r.data["element"]),
+        )
+        if kind in ("taunt", "shield", "dodge") and skill.at(MAX_SKILL_LEVEL) > 80:
+            s.fail("減傷與閃避升到滿級不能超過 80%")
+        skills.append(skill)
+    return tuple(skills)
 
 
 def load_catalog(folder: Path = CONTENT) -> Catalog:
@@ -478,15 +548,27 @@ def load_catalog(folder: Path = CONTENT) -> Catalog:
         raise CatalogError("jobs.toml 的工作最多 25 種")
     if len(areas) > 5:
         raise CatalogError("animals.toml 的打獵地區最多 5 個")
-    monsters, shop = {}, {}
+    monsters, hunters, shop = {}, {}, {}
     for r in each("monsters", "怪物"):
+        skill, kind = r.text("skill", "", 30), r.text("skill_type", "")
+        if (kind not in MONSTER_SKILLS) if skill else kind:
+            r.fail(f"skill 與 skill_type 要一起填，skill_type 必須是 {'、'.join(MONSTER_SKILLS)} 其中之一")
+        if (weak := r.text("weak", "")) and weak not in ELEMENTS:
+            r.fail(f"weak 必須是 {'、'.join(ELEMENTS)} 其中之一")
         monster = Monster(
             r.id(), r.text("name", limit=40), r.text("emoji", "👾"), r.number("hp", 1), r.number("reward", 1), r.number("minutes", 1),
-            r.number("weight", 0, whole=False), r.image(),
+            r.number("weight", 0, whole=False), r.image(), r.number("attack", 0, default=0), weak, skill, kind,
         )
         collect(monsters, monster.id, monster, r)
     if not any(m.weight for m in monsters.values()):
         raise CatalogError("monsters.toml 沒有任何會出現的怪物，請檢查 weight")
+    for r in each("hunters", "職業"):
+        job = HunterJob(
+            r.id(), r.text("name", limit=20), r.text("emoji", "⚔️"), _element(r), r.number("hp", 1), r.number("attack", 1), r.text("text", "", 80), _skills(r)
+        )
+        collect(hunters, job.id, job, r)
+    if len(hunters) > 25:
+        raise CatalogError("hunters.toml 的職業最多 25 種")
     for r in each("shop", "商品"):
         kind, extra = r.text("type"), {}
         if kind not in GOOD_TYPES:
@@ -511,7 +593,7 @@ def load_catalog(folder: Path = CONTENT) -> Catalog:
         collect(shop, good.id, good, r)
     if len(shop) > 25:
         raise CatalogError("shop.toml 的商品最多 25 種")
-    return Catalog(price, rarities, cards, pets, foods, loot, areas, jobs, monsters, shop, equipment, properties, illnesses, treatments, niches)
+    return Catalog(price, rarities, cards, pets, foods, loot, areas, jobs, monsters, hunters, shop, equipment, properties, illnesses, treatments, niches)
 
 
 @lru_cache(1)

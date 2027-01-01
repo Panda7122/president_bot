@@ -44,7 +44,7 @@ def click(user=2, **extra):
 @pytest.fixture
 def plain(monkeypatch):
     """固定傷害 10，不爆擊。"""
-    monkeypatch.setattr(m, "rng", NS(randint=lambda a, b: 10, random=lambda: 0.5, choices=lambda x, w: x[:1]))
+    monkeypatch.setattr(m, "rng", NS(randint=lambda a, b: 10, random=lambda: 0.5, choice=lambda x: x[0], choices=lambda x, w: x[:1]))
 
 
 def test_attack_bonus_and_cooldown(wallet, plain):
@@ -79,7 +79,8 @@ def test_reward_split(wallet, plain):
 def test_prices_do_not_print_money():
     data = catalog()
     total = sum(x.weight for x in data.monsters.values())
-    assert sum(x.weight * x.reward for x in data.monsters.values()) / total < GOODS["summon_scroll"].price
+    elite = 1 + m.ELITE_CHANCE * (m.ELITE_REWARD - 100) / 100
+    assert elite * sum(x.weight * x.reward for x in data.monsters.values()) / total < GOODS["summon_scroll"].price
     assert all((g.low + g.high) / 2 < g.price for g in GOODS.values() if g.type == "money")
 
 

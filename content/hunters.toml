@@ -1,0 +1,293 @@
+# 打怪的職業清單。改完存檔後重新啟動機器人就會生效。
+# id 是存檔用的代號，有人使用之後就不要再改。技能的學習紀錄依照順序保存，所以也不要調換技能的順序。
+# element 是攻擊屬性：物理、火焰、冰霜、雷電、神聖、劇毒。打中怪物的弱點時傷害 +30%
+# hp 是打怪時的血量，每升一級 +5。attack 是普通攻擊的強度（%），沒有職業的人是 100
+#
+# 每個職業要有剛好 3 個主動技能，以及 1 個放在最後的被動技能
+# power 是 1 級時的效果，每升一級增加 growth，最高 5 級。level 是職業幾級才能學
+# cooldown 是冷卻秒數，seconds 是效果持續秒數，hits 是攻擊次數
+# type 是技能的效果：
+#   hit     造成普通攻擊 power% 的傷害
+#   poison  攻擊一次，之後每 5 秒造成 power% 的傷害
+#   stun    造成 power% 的傷害並暈眩怪物，可以打斷大招
+#   break   攻擊一次，之後怪物受到的傷害 +power%
+#   taunt   攻擊一次，之後怪物只會攻擊自己，而且受到的傷害減少 power%
+#   shield  全隊受到的傷害減少 power%
+#   heal    恢復受傷最重的隊友 power 點血，倒下的會站起來
+#   boost   全隊傷害 +power%
+# 被動技能：
+#   damage 傷害 +power%、crit 爆擊率 +power%、dodge 閃避率 +power%、tough 血量 +power%、healing 治療量 +power%
+
+[[hunters]]
+id = "swordsman"
+name = "劍士"
+emoji = "⚔️"
+element = "物理"
+hp = 120
+attack = 110
+text = "攻守平衡，能破壞怪物的防禦。"
+
+[[hunters.skills]]
+name = "重擊"
+emoji = "💥"
+type = "hit"
+power = 180
+growth = 20
+level = 1
+cooldown = 30
+
+[[hunters.skills]]
+name = "破甲斬"
+emoji = "🪓"
+type = "break"
+power = 15
+growth = 5
+level = 3
+cooldown = 60
+seconds = 30
+
+[[hunters.skills]]
+name = "劍刃風暴"
+emoji = "🌪️"
+type = "hit"
+power = 90
+growth = 10
+level = 6
+cooldown = 60
+hits = 3
+
+[[hunters.skills]]
+name = "鬥志"
+emoji = "🔥"
+type = "damage"
+power = 5
+growth = 4
+level = 1
+
+[[hunters]]
+id = "archer"
+name = "弓箭手"
+emoji = "🏹"
+element = "物理"
+hp = 95
+attack = 110
+text = "爆擊很高，冰凍箭可以打斷大招。"
+
+[[hunters.skills]]
+name = "連射"
+emoji = "🎯"
+type = "hit"
+power = 90
+growth = 10
+level = 1
+cooldown = 30
+hits = 2
+
+[[hunters.skills]]
+name = "冰凍箭"
+emoji = "❄️"
+type = "stun"
+power = 100
+growth = 15
+level = 3
+cooldown = 50
+element = "冰霜"
+
+[[hunters.skills]]
+name = "鷹眼狙擊"
+emoji = "🦅"
+type = "hit"
+power = 320
+growth = 30
+level = 6
+cooldown = 75
+
+[[hunters.skills]]
+name = "銳利目光"
+emoji = "👁️"
+type = "crit"
+power = 6
+growth = 4
+level = 1
+
+[[hunters]]
+id = "mage"
+name = "法師"
+emoji = "🔮"
+element = "火焰"
+hp = 80
+attack = 120
+text = "傷害最高，但是很脆弱。"
+
+[[hunters.skills]]
+name = "火球術"
+emoji = "🔥"
+type = "hit"
+power = 200
+growth = 25
+level = 1
+cooldown = 35
+
+[[hunters.skills]]
+name = "雷擊"
+emoji = "⚡"
+type = "stun"
+power = 110
+growth = 15
+level = 3
+cooldown = 50
+element = "雷電"
+
+[[hunters.skills]]
+name = "隕石術"
+emoji = "☄️"
+type = "hit"
+power = 380
+growth = 40
+level = 6
+cooldown = 90
+
+[[hunters.skills]]
+name = "魔力湧動"
+emoji = "🌀"
+type = "damage"
+power = 6
+growth = 4
+level = 1
+
+[[hunters]]
+id = "assassin"
+name = "刺客"
+emoji = "🗡️"
+element = "劇毒"
+hp = 90
+attack = 115
+text = "讓怪物中毒，還會閃避攻擊。"
+
+[[hunters.skills]]
+name = "毒刃"
+emoji = "🧪"
+type = "poison"
+power = 35
+growth = 5
+level = 1
+cooldown = 35
+seconds = 20
+
+[[hunters.skills]]
+name = "影襲"
+emoji = "🌑"
+type = "hit"
+power = 220
+growth = 25
+level = 3
+cooldown = 40
+
+[[hunters.skills]]
+name = "千刃亂舞"
+emoji = "🔪"
+type = "hit"
+power = 70
+growth = 8
+level = 6
+cooldown = 75
+hits = 5
+
+[[hunters.skills]]
+name = "殘影"
+emoji = "💨"
+type = "dodge"
+power = 10
+growth = 5
+level = 1
+
+[[hunters]]
+id = "guardian"
+name = "守衛"
+emoji = "🛡️"
+element = "物理"
+hp = 160
+attack = 85
+text = "替隊友擋下攻擊的坦克。"
+
+[[hunters.skills]]
+name = "嘲諷"
+emoji = "😤"
+type = "taunt"
+power = 40
+growth = 5
+level = 1
+cooldown = 45
+seconds = 30
+
+[[hunters.skills]]
+name = "盾擊"
+emoji = "🔨"
+type = "stun"
+power = 130
+growth = 15
+level = 3
+cooldown = 45
+
+[[hunters.skills]]
+name = "鋼鐵壁壘"
+emoji = "🏰"
+type = "shield"
+power = 25
+growth = 5
+level = 6
+cooldown = 75
+seconds = 30
+
+[[hunters.skills]]
+name = "強健體魄"
+emoji = "💪"
+type = "tough"
+power = 15
+growth = 10
+level = 1
+
+[[hunters]]
+id = "priest"
+name = "祭司"
+emoji = "✨"
+element = "神聖"
+hp = 100
+attack = 90
+text = "治療與救起隊友，還能強化全隊。"
+
+[[hunters.skills]]
+name = "治療術"
+emoji = "💚"
+type = "heal"
+power = 35
+growth = 8
+level = 1
+cooldown = 20
+
+[[hunters.skills]]
+name = "聖光彈"
+emoji = "🌟"
+type = "hit"
+power = 170
+growth = 20
+level = 3
+cooldown = 30
+
+[[hunters.skills]]
+name = "神聖祝福"
+emoji = "🎶"
+type = "boost"
+power = 15
+growth = 4
+level = 6
+cooldown = 75
+seconds = 30
+
+[[hunters.skills]]
+name = "虔誠"
+emoji = "🙏"
+type = "healing"
+power = 10
+growth = 10
+level = 1
