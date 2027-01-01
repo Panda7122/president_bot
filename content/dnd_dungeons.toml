@@ -1,0 +1,140 @@
+# DND 的地下城與事件清單。改完存檔後重新啟動機器人就會生效。
+
+# ---------- 地下城 ----------
+# level 是建議等級，rooms 是首領前有幾個房間（事件與戰鬥輪流出現）
+# budget 是每場戰鬥每位隊員對上幾點的怪物，dc 是事件難度增加多少，hurt 是檢定失敗受到的傷害
+# gold 和 exp 是通關時每個人得到的錢與經驗
+[[dungeons]]
+id = "goblin_cave"
+name = "哥布林洞穴"
+emoji = "🕳️"
+level = 1
+monsters = ["goblin", "wolf", "slime"]
+boss = "goblin_king"
+rooms = 4
+budget = 1
+dc = 0
+hurt = "1d6"
+gold = 300
+exp = 100
+text = "村民的雞又不見了，腳印一路通往洞穴。"
+
+[[dungeons]]
+id = "graveyard"
+name = "亡靈墓園"
+emoji = "⚰️"
+level = 3
+monsters = ["skeleton", "zombie", "wraith"]
+boss = "lich"
+rooms = 4
+budget = 2.5
+dc = 1
+hurt = "2d6"
+gold = 600
+exp = 200
+text = "墓園的燈火半夜自己亮了起來。"
+
+[[dungeons]]
+id = "fortress"
+name = "牛頭人要塞"
+emoji = "🏰"
+level = 6
+monsters = ["cultist", "ogre", "golem"]
+boss = "minotaur"
+rooms = 4
+budget = 5
+dc = 3
+hurt = "3d6"
+gold = 1200
+exp = 400
+text = "邪教徒在要塞深處舉行儀式。"
+
+[[dungeons]]
+id = "dragon_lair"
+name = "紅龍巢穴"
+emoji = "🌋"
+level = 9
+monsters = ["cultist", "golem", "fire"]
+boss = "red_dragon"
+rooms = 4
+budget = 7
+dc = 5
+hurt = "4d6"
+gold = 2500
+exp = 800
+text = "金幣堆得像山一樣高，山還會呼吸。"
+
+# ---------- 事件 ----------
+# reward 是檢定成功的獎勵：gold 錢增加 25%，heal 全隊恢復三成生命，bless 下一場戰鬥全隊攻擊有優勢
+# options 要有三個做法，dc 是難度（d20 加上屬性調整值要達到的數字）
+[[events]]
+text = "岔路口飄來一陣冷風，地上有一條細線。"
+reward = "gold"
+options = [
+  { text = "仔細檢查機關", ability = "感知", dc = 12, win = "找到了機關，還撿到前人掉的錢袋", lose = "沒看到第二條線，飛鏢射了過來" },
+  { text = "小心拆除", ability = "敏捷", dc = 13, win = "拆下的零件可以賣錢", lose = "手一滑，機關啟動了" },
+  { text = "直接衝過去", ability = "力量", dc = 14, win = "跑得比機關還快，撞開了一間密室", lose = "跑得不夠快" },
+]
+
+[[events]]
+text = "一扇刻滿符文的石門擋住去路。"
+reward = "gold"
+options = [
+  { text = "解讀符文", ability = "智力", dc = 12, win = "門上寫著「推」，門後是藏寶室", lose = "唸錯了一個字，門打了一道雷" },
+  { text = "找隱藏開關", ability = "感知", dc = 13, win = "按下磚頭，門滑開了", lose = "按到的是陷阱的開關" },
+  { text = "用肩膀撞開", ability = "力量", dc = 14, win = "門倒了，後面全是金幣", lose = "門沒事，肩膀有事" },
+]
+
+[[events]]
+text = "一名受傷的旅人靠在牆邊求救。"
+reward = "heal"
+options = [
+  { text = "幫他包紮", ability = "感知", dc = 11, win = "他是一位牧師，為全隊施了治療術", lose = "他是強盜假扮的，捅了你一刀" },
+  { text = "問他發生什麼事", ability = "魅力", dc = 12, win = "他感激地分給大家治療藥水", lose = "他覺得你在嘲笑他，放狗咬人" },
+  { text = "檢查他的傷口是不是假的", ability = "智力", dc = 13, win = "識破騙局，沒收了他的藥水", lose = "傷口是真的，還會傳染" },
+]
+
+[[events]]
+text = "水晶球裡浮現一張臉，說要和你們打賭。"
+reward = "bless"
+options = [
+  { text = "跟它猜謎", ability = "智力", dc = 13, win = "答案是「影子」，它給了全隊祝福", lose = "答案不是「你媽」，它生氣了" },
+  { text = "用話術騙它", ability = "魅力", dc = 13, win = "它輸得心服口服，祝福了全隊", lose = "它看穿了你的謊言" },
+  { text = "盯著它看，看誰先眨眼", ability = "體質", dc = 12, win = "它沒有眼皮，但是它認輸了", lose = "盯太久，頭開始劇痛" },
+]
+
+[[events]]
+text = "地下河擋住去路，水流很急。"
+reward = "heal"
+options = [
+  { text = "游過去接繩子", ability = "力量", dc = 12, win = "大家順利過河，還在對岸找到溫泉", lose = "被水沖去撞石頭" },
+  { text = "踩著石頭跳過去", ability = "敏捷", dc = 12, win = "輕鬆抵達，發現可以恢復體力的泉水", lose = "石頭是一隻烏龜" },
+  { text = "憋氣潛水找出口", ability = "體質", dc = 13, win = "找到一條捷徑，大家休息了一下", lose = "水比想像中深很多" },
+]
+
+[[events]]
+text = "寶箱孤零零地放在房間正中央。"
+reward = "gold"
+options = [
+  { text = "檢查是不是寶箱怪", ability = "智力", dc = 12, win = "是真的寶箱，裡面裝滿了錢", lose = "它張開嘴咬了你" },
+  { text = "撬開鎖頭", ability = "敏捷", dc = 13, win = "喀一聲打開，金光閃閃", lose = "毒針刺中了手指" },
+  { text = "用武器遠遠地敲它", ability = "力量", dc = 12, win = "寶箱怪被打昏，吐出一堆錢", lose = "它跳起來咬住你的武器，和你的手" },
+]
+
+[[events]]
+text = "一群蝙蝠突然從黑暗中飛出來。"
+reward = "bless"
+options = [
+  { text = "趴下不動", ability = "體質", dc = 11, win = "蝙蝠飛走了，留下一件閃亮的護符", lose = "被當成休息的地方" },
+  { text = "用叫聲安撫牠們", ability = "魅力", dc = 13, win = "蝙蝠成了朋友，幫你們探路", lose = "叫聲激怒了牠們" },
+  { text = "點火把驅趕", ability = "敏捷", dc = 12, win = "火光照出牆上的戰神祝福", lose = "燒到自己的袖子" },
+]
+
+[[events]]
+text = "祭壇上放著一杯發光的液體。"
+reward = "heal"
+options = [
+  { text = "分析成分", ability = "智力", dc = 13, win = "是高級治療藥水，大家各喝一口", lose = "聞了一下就頭暈" },
+  { text = "向神明祈禱", ability = "感知", dc = 12, win = "溫暖的光芒治癒了所有人", lose = "回應你的不是神明" },
+  { text = "一口喝掉", ability = "體質", dc = 14, win = "味道像珍珠奶茶，還治好了全隊", lose = "味道像臭掉的襪子，而且有毒" },
+]

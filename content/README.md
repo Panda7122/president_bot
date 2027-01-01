@@ -15,6 +15,9 @@
 | `jobs.toml` | 工作與它訓練的能力 | 無 |
 | `monsters.toml` | 怪物 | `images/monsters/` |
 | `shop.toml` | 商品與身份組 | `images/shop/` |
+| `dnd_classes.toml` | DND 的種族與職業 | 無 |
+| `dnd_monsters.toml` | DND 的怪物與首領 | `images/dnd/` |
+| `dnd_dungeons.toml` | DND 的地下城與事件 | 無 |
 
 圖片支援 PNG、JPG、WebP 與 GIF，每張不要超過 8 MB。
 

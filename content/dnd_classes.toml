@@ -1,0 +1,182 @@
+# DND 的種族與職業清單。改完存檔後重新啟動機器人就會生效。
+# id 是存檔用的代號，只能用英文、數字和底線。有人使用之後就不要再改；其他欄位都可以隨時改。
+# 六種屬性：力量、敏捷、體質、智力、感知、魅力
+
+# ---------- 種族 ----------
+# bonus 是屬性加成
+[[races]]
+id = "human"
+name = "人類"
+emoji = "🧑"
+bonus = { "力量" = 1, "敏捷" = 1, "體質" = 1, "智力" = 1, "感知" = 1, "魅力" = 1 }
+text = "樣樣都會一點。"
+
+[[races]]
+id = "elf"
+name = "精靈"
+emoji = "🧝"
+bonus = { "敏捷" = 2, "智力" = 1 }
+text = "優雅、長壽，而且很會射箭。"
+
+[[races]]
+id = "dwarf"
+name = "矮人"
+emoji = "🧔"
+bonus = { "體質" = 2, "力量" = 1 }
+text = "耐打、愛喝酒。"
+
+[[races]]
+id = "halfling"
+name = "半身人"
+emoji = "🧒"
+bonus = { "敏捷" = 2, "魅力" = 1 }
+text = "個子小，運氣好。"
+
+[[races]]
+id = "half_orc"
+name = "半獸人"
+emoji = "👹"
+bonus = { "力量" = 2, "體質" = 1 }
+text = "用拳頭講道理。"
+
+[[races]]
+id = "dragonborn"
+name = "龍裔"
+emoji = "🐲"
+bonus = { "力量" = 2, "魅力" = 1 }
+text = "身上流著龍的血。"
+
+[[races]]
+id = "gnome"
+name = "地精"
+emoji = "🧙"
+bonus = { "智力" = 2, "感知" = 1 }
+text = "發明了很多會爆炸的東西。"
+
+# ---------- 職業 ----------
+# main 是攻擊與技能使用的屬性，order 是擲出的數字由高到低分配給哪些屬性
+# hit_die 是生命骰，armor 是基本護甲，dex_cap 是敏捷最多能加多少護甲
+# dice 是普通攻擊的傷害，5 級與 11 級時骰子數量會增加
+# trained 是擅長的屬性，檢定時可以加上熟練加值
+# skill 是職業技能，每次冒險能用 2 次，每 4 級多 1 次。skill_type 決定效果：
+#   double   連續攻擊兩次
+#   sneak    優勢攻擊，命中時額外造成 skill_dice 傷害
+#   blast    對所有敵人造成 skill_dice 傷害，敵人豁免成功則減半
+#   volley   對所有敵人各攻擊一次
+#   heal     治療受傷最重的隊友 skill_dice，倒下的隊友會站起來
+#   rage     這場戰鬥傷害增加，受到的傷害減少三成
+#   inspire  這場戰鬥全隊攻擊時多擲 1d4
+[[classes]]
+id = "fighter"
+name = "戰士"
+emoji = "⚔️"
+main = "力量"
+order = ["力量", "體質", "敏捷", "感知", "魅力", "智力"]
+hit_die = 10
+armor = 16
+dex_cap = 0
+weapon = "長劍"
+dice = "1d10"
+trained = ["力量", "體質"]
+skill = "動作如潮"
+skill_type = "double"
+text = "穩定可靠的前排，能連續攻擊。"
+
+[[classes]]
+id = "barbarian"
+name = "野蠻人"
+emoji = "🪓"
+main = "力量"
+order = ["力量", "體質", "敏捷", "感知", "魅力", "智力"]
+hit_die = 12
+armor = 13
+dex_cap = 2
+weapon = "巨斧"
+dice = "1d12"
+trained = ["力量", "體質"]
+skill = "狂暴"
+skill_type = "rage"
+text = "血量最多，生氣時特別耐打。"
+
+[[classes]]
+id = "rogue"
+name = "盜賊"
+emoji = "🗡️"
+main = "敏捷"
+order = ["敏捷", "體質", "智力", "魅力", "感知", "力量"]
+hit_die = 8
+armor = 12
+dex_cap = 5
+weapon = "匕首"
+dice = "1d8"
+trained = ["敏捷", "智力"]
+skill = "偷襲"
+skill_type = "sneak"
+skill_dice = "3d6"
+text = "擅長開鎖、潛行和從背後捅一刀。"
+
+[[classes]]
+id = "ranger"
+name = "遊俠"
+emoji = "🏹"
+main = "敏捷"
+order = ["敏捷", "感知", "體質", "力量", "智力", "魅力"]
+hit_die = 10
+armor = 13
+dex_cap = 3
+weapon = "長弓"
+dice = "1d8"
+trained = ["敏捷", "感知"]
+skill = "箭雨"
+skill_type = "volley"
+text = "熟悉野外，能同時射擊所有敵人。"
+
+[[classes]]
+id = "wizard"
+name = "法師"
+emoji = "🔮"
+main = "智力"
+order = ["智力", "體質", "敏捷", "感知", "魅力", "力量"]
+hit_die = 6
+armor = 12
+dex_cap = 3
+weapon = "火焰箭"
+dice = "1d10"
+trained = ["智力", "感知"]
+skill = "火球術"
+skill_type = "blast"
+skill_dice = "3d6"
+text = "很脆弱，但是火球很大。"
+
+[[classes]]
+id = "cleric"
+name = "牧師"
+emoji = "✨"
+main = "感知"
+order = ["感知", "體質", "力量", "魅力", "敏捷", "智力"]
+hit_die = 8
+armor = 16
+dex_cap = 0
+weapon = "神聖火焰"
+dice = "1d8"
+trained = ["感知", "魅力"]
+skill = "治療術"
+skill_type = "heal"
+skill_dice = "2d8"
+text = "隊伍的生命線，能讓倒下的隊友站起來。"
+
+[[classes]]
+id = "bard"
+name = "吟遊詩人"
+emoji = "🎻"
+main = "魅力"
+order = ["魅力", "敏捷", "體質", "智力", "感知", "力量"]
+hit_die = 8
+armor = 13
+dex_cap = 3
+weapon = "惡毒嘲笑"
+dice = "1d8"
+trained = ["魅力", "敏捷"]
+skill = "激勵之歌"
+skill_type = "inspire"
+text = "用唱歌的方式打怪，讓全隊更容易命中。"

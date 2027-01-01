@@ -3,6 +3,7 @@ import io
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
+import discord
 import pytest
 from PIL import Image
 
@@ -256,5 +257,29 @@ def test_draw_and_go_scoring(cog):
         await match.press_agree(click(1))
         await match.press_agree(click(2))
         assert match.game.result[0] == 0 and match.over
+
+    asyncio.run(run())
+
+
+def test_chess_group_is_bound_in_both_languages():
+    async def run():
+        from discord import app_commands
+        from discord.ext import commands
+
+        from president_bot.aliases import add_english
+
+        bot = commands.Bot("!", intents=discord.Intents.none())
+        bot.wallet = Wallet(":memory:")
+        cog = cog_boards.Boards(bot)
+        await bot.add_cog(cog)
+        add_english(bot.tree)
+        for group, names in (("下棋", {"西洋棋", "象棋", "圍棋", "暗棋"}), ("boardgame", {"chess", "xiangqi", "go", "banqi"})):
+            found = bot.tree.get_command(group)
+            assert isinstance(found, app_commands.Group) and {c.name for c in found.commands} == names
+            for command in found.commands:
+                it = click(1)
+                await command._do_call(it, {})
+                assert "徵求對手" in it.response.send_message.await_args.kwargs["embed"].description
+        bot.wallet.close()
 
     asyncio.run(run())

@@ -1,0 +1,170 @@
+# DND 的怪物清單。改完存檔後重新啟動機器人就會生效。
+# hp 是血量，armor 是護甲（攻擊要擲到多少才會命中），attack 是攻擊加值，dice 是傷害，save 是豁免加值
+# points 是強度，每場戰鬥會依隊伍人數湊滿點數。首領不看 points，血量和攻擊次數會隨人數增加
+[[monsters]]
+id = "goblin"
+name = "哥布林"
+emoji = "👺"
+hp = 9
+armor = 13
+attack = 3
+dice = "1d6"
+points = 1
+save = 1
+image = "dnd/goblin.png"
+
+[[monsters]]
+id = "wolf"
+name = "惡狼"
+emoji = "🐺"
+hp = 11
+armor = 12
+attack = 4
+dice = "1d6"
+points = 1
+save = 1
+image = "dnd/wolf.png"
+
+[[monsters]]
+id = "slime"
+name = "酸液史萊姆"
+emoji = "🦠"
+hp = 18
+armor = 8
+attack = 3
+dice = "1d6"
+points = 1
+save = 0
+image = "dnd/slime.png"
+
+[[monsters]]
+id = "skeleton"
+name = "骷髏兵"
+emoji = "💀"
+hp = 16
+armor = 13
+attack = 4
+dice = "1d6+1"
+points = 2
+save = 1
+image = "dnd/skeleton.png"
+
+[[monsters]]
+id = "zombie"
+name = "殭屍"
+emoji = "🧟"
+hp = 24
+armor = 9
+attack = 3
+dice = "1d6+2"
+points = 2
+save = 0
+image = "dnd/zombie.png"
+
+[[monsters]]
+id = "wraith"
+name = "怨靈"
+emoji = "👻"
+hp = 24
+armor = 13
+attack = 4
+dice = "1d8+2"
+points = 3
+save = 2
+image = "dnd/wraith.png"
+
+[[monsters]]
+id = "cultist"
+name = "邪教徒"
+emoji = "🧙"
+hp = 32
+armor = 13
+attack = 6
+dice = "2d6+2"
+points = 4
+save = 2
+image = "dnd/cultist.png"
+
+[[monsters]]
+id = "ogre"
+name = "食人魔"
+emoji = "👹"
+hp = 50
+armor = 12
+attack = 6
+dice = "2d8+3"
+points = 5
+save = 1
+image = "dnd/ogre.png"
+
+[[monsters]]
+id = "golem"
+name = "石像魔像"
+emoji = "🗿"
+hp = 60
+armor = 15
+attack = 7
+dice = "2d8+4"
+points = 6
+save = 3
+image = "dnd/golem.png"
+
+[[monsters]]
+id = "fire"
+name = "火元素"
+emoji = "🔥"
+hp = 70
+armor = 14
+attack = 8
+dice = "3d6+3"
+points = 7
+save = 3
+image = "dnd/fire.png"
+
+[[monsters]]
+id = "goblin_king"
+name = "哥布林王"
+emoji = "🤴"
+hp = 32
+armor = 14
+attack = 4
+dice = "1d8+2"
+points = 0
+save = 2
+image = "dnd/goblin_king.png"
+
+[[monsters]]
+id = "lich"
+name = "巫妖"
+emoji = "☠️"
+hp = 60
+armor = 14
+attack = 5
+dice = "2d8"
+points = 0
+save = 4
+image = "dnd/lich.png"
+
+[[monsters]]
+id = "minotaur"
+name = "牛頭人首領"
+emoji = "🐂"
+hp = 105
+armor = 15
+attack = 8
+dice = "2d10+4"
+points = 0
+save = 4
+image = "dnd/minotaur.png"
+
+[[monsters]]
+id = "red_dragon"
+name = "紅龍"
+emoji = "🐉"
+hp = 170
+armor = 17
+attack = 10
+dice = "3d10+5"
+points = 0
+save = 6
+image = "dnd/red_dragon.png"

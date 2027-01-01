@@ -39,7 +39,7 @@ def test_bundled_catalog_is_complete():
     used = {x.image for x in data.cards.values()} | {s.image for pet in data.pets.values() for s in pet.stages}
     used |= {x.image for x in data.loot.values()}
     used |= {x.image for x in [*data.monsters.values(), *data.shop.values(), *data.properties.values()]}
-    assert used == set((cat.CONTENT / "images").rglob("*.*"))
+    assert used == {p for p in (cat.CONTENT / "images").rglob("*.*") if p.parent.name != "dnd"}  # DND 的圖片在 test_dnd.py 檢查
     total = sum(r.weight for r in data.rarities.values())
     assert sum(r.weight * r.refund for r in data.rarities.values()) / total < data.draw_price  # 分解不能賺錢
 

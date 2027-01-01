@@ -309,6 +309,8 @@ class Invite(discord.ui.View):
 
 @app_commands.guild_only()
 class Boards(commands.Cog):
+    chess = app_commands.Group(name="下棋", description="和其他成員下西洋棋、象棋、圍棋或暗棋", guild_only=True)
+
     def __init__(self, bot):
         self.records = Records(bot.wallet)
         self.tasks: set[asyncio.Task] = set()
@@ -339,25 +341,25 @@ class Boards(commands.Cog):
             allowed_mentions=discord.AllowedMentions(users=[opponent] if opponent else False),
         )
 
-    @app_commands.command(name="西洋棋", description="和其他成員下西洋棋")
+    @chess.command(name="西洋棋", description="和其他成員下西洋棋")
     @app_commands.rename(opponent="對手")
     @app_commands.describe(opponent="不填則任何人都能接受")
     async def western(self, interaction: discord.Interaction, opponent: discord.Member | None = None):
         await self.invite(interaction, WesternChess(), opponent)
 
-    @app_commands.command(name="象棋", description="和其他成員下象棋")
+    @chess.command(name="象棋", description="和其他成員下象棋")
     @app_commands.rename(opponent="對手")
     @app_commands.describe(opponent="不填則任何人都能接受")
     async def xiangqi(self, interaction: discord.Interaction, opponent: discord.Member | None = None):
         await self.invite(interaction, Xiangqi(), opponent)
 
-    @app_commands.command(name="圍棋", description="和其他成員下圍棋")
+    @chess.command(name="圍棋", description="和其他成員下圍棋")
     @app_commands.rename(opponent="對手", size="路數")
     @app_commands.describe(opponent="不填則任何人都能接受", size="預設 19 路")
     async def go(self, interaction: discord.Interaction, opponent: discord.Member | None = None, size: Literal[9, 13, 19] = 19):
         await self.invite(interaction, Go(size), opponent)
 
-    @app_commands.command(name="暗棋", description="和其他成員下暗棋")
+    @chess.command(name="暗棋", description="和其他成員下暗棋")
     @app_commands.rename(opponent="對手")
     @app_commands.describe(opponent="不填則任何人都能接受")
     async def banqi(self, interaction: discord.Interaction, opponent: discord.Member | None = None):
