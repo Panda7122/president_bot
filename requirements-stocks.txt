@@ -1,0 +1,5 @@
+# 聊天頻道股票的情緒分析模型，只有 STOCKS_ENABLED=1 時需要
+-r requirements.txt
+transformers>=5
+torch>=2.6
+sentencepiece>=0.2

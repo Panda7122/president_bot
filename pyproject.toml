@@ -1,0 +1,26 @@
+[project]
+name = "president-bot"
+version = "0.1.0"
+description = "中華民國 DC 群機器人"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "discord.py[voice]>=2.7.1,<3",
+    # 0.2 與 discord.py 2.7.1 不相容，會有綠框但沒有聲音
+    "davey>=0.1.6,<0.2",
+    "python-dotenv>=1.0",
+    "yt-dlp[default]>=2026.12.12",
+    "chess>=1.11",
+    "mahjong>=2.3,<3",
+    "pillow>=11",
+]
+
+[project.optional-dependencies]
+stocks = ["transformers>=5", "torch>=2.6", "sentencepiece>=0.2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
