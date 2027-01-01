@@ -1,6 +1,5 @@
 """農場與城市建設。資料都存在資料庫，重新啟動不受影響。"""
 
-import logging
 import time
 
 import discord
@@ -8,56 +7,18 @@ from discord import app_commands
 from discord.ext import commands
 
 from .. import town
-from ..wallet import InsufficientFunds
 from .boards import whisper
 from .casino import PLAYING
+from .panel import Panel
 
-log = logging.getLogger(__name__)
 Style = discord.ButtonStyle
 MAX_DONATION = 10_000_000
 
 
-class Panel(discord.ui.View):
-    """操作後更新同一則訊息，並顯示這次的結果。"""
-
+class TownPanel(Panel):
     def __init__(self, cog: "TownCog", interaction: discord.Interaction):
-        super().__init__(timeout=300)
+        super().__init__(cog.wallet, interaction)
         self.town = cog.town
-        self.wallet = cog.wallet
-        self.latest = interaction
-        self.guild = interaction.guild_id
-        self.note = ""
-
-    def embed(self) -> discord.Embed:
-        raise NotImplementedError
-
-    def build(self) -> None:
-        raise NotImplementedError
-
-    async def perform(self, interaction: discord.Interaction, action) -> None:
-        """action 回傳結果文字。"""
-        try:
-            self.note = action()
-        except (town.TownError, InsufficientFunds) as error:
-            await whisper(interaction, str(error))
-            return
-        await self.show(interaction)
-
-    async def show(self, interaction: discord.Interaction) -> None:
-        self.latest = interaction
-        self.build()
-        await interaction.response.edit_message(embed=self.embed(), view=self)
-
-    def button(self, label: str, style: Style, emoji: str, callback, row: int) -> None:
-        item = discord.ui.Button(label=label, style=style, emoji=emoji, row=row)
-        item.callback = callback
-        self.add_item(item)
-
-    async def on_timeout(self) -> None:
-        try:
-            await self.latest.edit_original_response(view=None)
-        except discord.HTTPException:
-            log.debug("面板逾時後無法更新")
 
 
 def farm_embed(name: str, farm: town.FarmState, note: str, balance: int | None = None) -> discord.Embed:
@@ -81,7 +42,7 @@ def farm_embed(name: str, farm: town.FarmState, note: str, balance: int | None =
     return embed
 
 
-class FarmPanel(Panel):
+class FarmPanel(TownPanel):
     def __init__(self, cog, interaction):
         super().__init__(cog, interaction)
         self.user = interaction.user.id
@@ -172,7 +133,7 @@ class DonateModal(discord.ui.Modal):
         await self.panel.perform(interaction, action)
 
 
-class CityPanel(Panel):
+class CityPanel(TownPanel):
     """任何人都能操作，大家一起把同一座城市蓋起來。"""
 
     def __init__(self, cog, interaction):

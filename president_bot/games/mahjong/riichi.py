@@ -69,6 +69,8 @@ class Riichi(Round):
 
     def on_discard(self, seat: int, riichi: bool) -> None:
         self.ippatsu[seat] = riichi
+        if not self.riichi[seat]:
+            self.missed[seat] = False
         if riichi:
             self.riichi[seat] = 2 if self.untouched(seat) else 1
             self.pending = seat

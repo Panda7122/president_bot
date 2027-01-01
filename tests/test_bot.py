@@ -5,9 +5,11 @@ from unittest.mock import AsyncMock, MagicMock
 
 import discord
 import pytest
+from discord import app_commands
 
 from president_bot.aliases import NAMES
 from president_bot.bot import PresidentBot
+from president_bot.cogs.economy import Economy
 from president_bot.cogs import casino
 from president_bot.config import Config
 from president_bot.wallet import STARTING_BALANCE, Wallet
@@ -227,5 +229,57 @@ def test_elevator_animation_blocks_input_then_reenables(wallet, monkeypatch):
         await view.up.callback(it)
         assert view.finished and all(b.disabled for b in view.children)
         assert wallet.balance(1, 2) == STARTING_BALANCE - 100
+
+    asyncio.run(run())
+
+
+def test_transfer_command(wallet):
+    async def run():
+        cog = Economy(SimpleNamespace(wallet=wallet))
+        people = {i: SimpleNamespace(id=i, bot=i == 9, mention=f"<@{i}>") for i in (2, 3, 9)}
+        for target, ok in ((2, False), (9, False), (3, True)):
+            it = fake_interaction()
+            it.user = people[2]
+            await cog.transfer.callback(cog, it, people[target], 250)
+            sent = it.response.send_message.await_args.kwargs
+            assert sent.get("ephemeral", False) != ok
+        assert sent["allowed_mentions"].users == [people[3]]
+
+    asyncio.run(run())
+    assert (wallet.balance(1, 2), wallet.balance(1, 3)) == (737, 1250)
+
+
+@pytest.mark.parametrize("command", ["貸款", "loan"])
+def test_user_error_replies_once(tmp_path, command):
+    """cog 與 bot 的錯誤處理都會被呼叫，確認使用者只會收到一則說明。"""
+    async def run():
+        bot = PresidentBot(Config("x", None, Path(tmp_path / "bot.db")))
+        await bot.load_all()
+        repay = bot.tree.get_command(command).get_command("還款" if command == "貸款" else "repay")
+        it = fake_interaction()
+        it.response.is_done = lambda: False
+        with pytest.raises(app_commands.CommandInvokeError) as caught:
+            await repay._do_call(it, {"amount": None})
+        await repay._invoke_error_handlers(it, caught.value)
+        await bot.tree.on_error(it, caught.value)
+        it.response.send_message.assert_awaited_once()
+        assert "沒有貸款" in it.response.send_message.await_args.args[0]
+        await bot.close()
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("group,command,option", [("卡牌", "交換", "對方的卡牌"), ("card", "trade", "theirs")])
+def test_card_autocomplete_in_both_languages(tmp_path, group, command, option):
+    async def run():
+        bot = PresidentBot(Config("x", None, Path(tmp_path / "bot.db")))
+        await bot.load_all()
+        trade = bot.tree.get_command(group).get_command(command)
+        assert option in [o["name"] for o in trade.to_dict(bot.tree)["options"]]
+        it = fake_interaction()
+        it.response.is_done = lambda: False
+        await trade._invoke_autocomplete(it, option, SimpleNamespace(**{option: "黑熊"}))
+        assert [c.value for c in it.response.autocomplete.await_args.args[0]] == ["black_bear"]
+        await bot.close()
 
     asyncio.run(run())

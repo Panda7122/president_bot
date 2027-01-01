@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from .wallet import Wallet
+from .wallet import UserError, Wallet
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS farms (
@@ -32,8 +32,8 @@ CREATE TABLE IF NOT EXISTS cooldowns (
 """
 
 
-class TownError(Exception):
-    """可以直接顯示給使用者的錯誤。"""
+class TownError(UserError):
+    pass
 
 
 # ---------- 農場 ----------

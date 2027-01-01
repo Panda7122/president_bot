@@ -7,19 +7,24 @@ from discord.utils import MISSING
 
 # 中文名稱: 英文名稱，或 (英文名稱, {程式中的參數名稱: 英文選項名稱})
 NAMES: dict[str, str | tuple[str, dict[str, str]]] = {
-    "錢包": "wallet", "簽到": "daily", "排行榜": "leaderboard",
+    "錢包": "wallet", "轉帳": "pay", "簽到": "daily", "排行榜": "leaderboard",
+    "貸款": "loan", "貸款 借款": "borrow", "貸款 還款": "repay", "貸款 查詢": "status",
     "擲硬幣": "coinflip", "拉霸": "slots", "彈珠台": "plinko", "幸運轉盤": "wheel", "百家樂": "baccarat",
     "採地雷": ("mines", {"mine_count": "mines"}), "電梯": "elevator", "21點": "blackjack",
     "火箭飛天": "rocket", "賽馬": "horserace", "輪盤": "roulette", "吹牛": "liarsdice", "射龍門": ("dragongate", {"bet": "ante"}),
     "刮刮樂": ("scratch", {"name": "edition"}), "刮刮樂資訊": "scratchinfo",
     "彩票": "lottery", "彩票 購買": ("buy", {"name": "game", "text": "numbers"}), "彩票 我的": "mine",
     "彩票 開獎結果": ("results", {"name": "game"}), "彩票 設定頻道": "channel",
-    "西洋棋": "chess", "象棋": "xiangqi", "圍棋": "go", "暗棋": "banqi", "大老二": "bigtwo", "戰績": "record",
+    "西洋棋": "chess", "象棋": "xiangqi", "圍棋": "go", "暗棋": "banqi", "大老二": "bigtwo", "麻將": "mahjong", "戰績": "record",
     "農場": "farm", "城市": "city", "搶劫": ("heist", {"name": "target"}),
+    "卡牌": "card", "卡牌 抽卡": "draw", "卡牌 圖鑑": "album", "卡牌 查看": "view", "卡牌 分解": "recycle", "卡牌 交換": "trade",
+    "寵物": "pet", "寵物 領養": "adopt", "寵物 查看": "view", "寵物 放生": "release",
     "點歌": ("play", {"text": "song", "amount": "bid"}), "加價": "boost", "佇列": "queue", "播放器": "player",
     "暫停": "pause", "跳過": "skip", "移除歌曲": "remove", "離開語音": "leave",
     "股票": "stock", "股票 列表": "list", "股票 走勢": "chart", "股票 買進": "buy", "股票 賣出": "sell",
-    "股票 持股": "portfolio", "股票 上市": "add", "股票 下市": "remove",
+    "股票 持股": "portfolio", "股票 定期定額": "dca", "股票 到價賣出": ("autosell", {"price": "target"}),
+    "股票 到價買進": ("autobuy", {"price": "target"}),
+    "股票 做多": "long", "股票 做空": "short", "股票 倉位": "positions", "股票 平倉": "close", "股票 委託": "orders", "股票 取消委託": "cancel", "股票 上市": "add", "股票 下市": "remove",
 }
 
 

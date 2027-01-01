@@ -6,7 +6,6 @@ import threading
 log = logging.getLogger(__name__)
 DEFAULT_MODEL = "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
 CONFIDENCE = 0.6  # 信心低於此值一律視為無意義
-KINDS = ("positive", "negative", "neutral")
 
 
 def to_kind(label: str, score: float) -> str:
@@ -31,13 +30,12 @@ class SentimentModel:
             raise ValueError(f"模型 {self.name} 的標籤必須包含 positive 與 negative")
         log.info("情緒分析模型已載入：%s", self.name)
 
-    def count(self, texts: list[str]) -> dict[str, int]:
-        """統計三類訊息的數量。在背景執行緒執行。"""
-        counts = dict.fromkeys(KINDS, 0)
-        if texts:
-            with self._lock:
-                if self._pipeline is None:
-                    self.load()
-                for result in self._pipeline([t[:300] for t in texts], batch_size=16):
-                    counts[to_kind(result["label"], result["score"])] += 1
-        return counts
+    def classify(self, texts: list[str]) -> list[str]:
+        """逐則分類為 positive、negative 或 neutral。在背景執行緒執行。"""
+        if not texts:
+            return []
+        with self._lock:
+            if self._pipeline is None:
+                self.load()
+            results = self._pipeline([t[:300] for t in texts], batch_size=16)
+            return [to_kind(r["label"], r["score"]) for r in results]

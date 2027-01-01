@@ -49,3 +49,14 @@ def test_restart_refunds_open_bets(tmp_path):
     assert second.refund_open_bets() == 1
     assert second.balance(1, 2) == STARTING_BALANCE
     second.close()
+
+
+def test_transfer(wallet):
+    assert wallet.transfer(1, 2, 3, 400) == 20
+    assert (wallet.balance(1, 2), wallet.balance(1, 3)) == (STARTING_BALANCE - 420, STARTING_BALANCE + 400)
+    with pytest.raises(InsufficientFunds):
+        wallet.transfer(1, 2, 3, 560)  # 只夠付本金，不夠付手續費
+    for receiver, amount in ((2, 10), (3, 0), (3, -50)):
+        with pytest.raises(ValueError):
+            wallet.transfer(1, 2, receiver, amount)
+    assert (wallet.balance(1, 2), wallet.balance(1, 3)) == (STARTING_BALANCE - 420, STARTING_BALANCE + 400)

@@ -39,7 +39,19 @@ CREATE TABLE IF NOT EXISTS ledger (
 """
 
 
-class InsufficientFunds(Exception):
+FEE_PERCENT = 5  # 轉帳與買進股票的手續費
+
+
+def fee_for(amount: int) -> int:
+    """手續費，不足 1 元以 1 元計，所以拆成多筆不會比較便宜。"""
+    return -(-amount * FEE_PERCENT // 100)
+
+
+class UserError(Exception):
+    """可以直接顯示給使用者的錯誤，由 bot.py 統一回覆。"""
+
+
+class InsufficientFunds(UserError):
     def __init__(self, balance: int):
         super().__init__(f"餘額不足，目前只有 {balance:,} 元。")
         self.balance = balance
@@ -106,6 +118,18 @@ class Wallet:
             "ORDER BY balance DESC, user_id LIMIT ?",
             (guild, limit),
         ).fetchall()
+
+    def transfer(self, guild: int, sender: int, receiver: int, amount: int) -> int:
+        """轉帳並回傳手續費。對方收到全額，手續費由付款人另外負擔。兩邊的變動在同一筆交易內，不會只扣款或只入帳。"""
+        if amount <= 0:
+            raise ValueError("金額必須大於 0")
+        if sender == receiver:
+            raise ValueError("不能轉帳給自己")
+        fee = fee_for(amount)
+        with self.db:
+            self._change(guild, sender, -amount - fee, f"轉帳給 {receiver}（含手續費 {fee}）")
+            self._change(guild, receiver, amount, f"收到 {sender} 的轉帳")
+        return fee
 
     def place_bet(self, guild: int, user: int, amount: int, game: str) -> int:
         if amount <= 0:

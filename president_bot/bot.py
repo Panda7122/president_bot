@@ -6,12 +6,12 @@ from discord.ext import commands
 
 from .aliases import add_english
 from .config import Config
-from .wallet import InsufficientFunds, Wallet
+from .wallet import UserError, Wallet
 
 log = logging.getLogger(__name__)
 
 EXTENSIONS = tuple(
-    f"president_bot.cogs.{name}" for name in ("economy", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "town", "heist")
+    f"president_bot.cogs.{name}" for name in ("economy", "loans", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "mahjong", "town", "heist", "cards", "pets")
 )
 
 
@@ -83,7 +83,7 @@ class PresidentBot(commands.Bot):
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
     ) -> None:
         original = getattr(error, "original", error)
-        if isinstance(original, InsufficientFunds):
+        if isinstance(original, UserError):
             text = str(original)
         else:
             log.error("指令執行失敗", exc_info=original)
