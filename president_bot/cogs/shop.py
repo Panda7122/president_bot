@@ -51,11 +51,18 @@ def find_role(guild: discord.Guild, good: Good) -> discord.Role:
     role = role or discord.utils.get(guild.roles, name=good.role)
     if role is None or role.is_default() or role.managed:
         raise ShopError(f"伺服器沒有「{good.role}」這個可以販賣的身份組，請通知管理員。")
+    check_role(guild, role)
+    return role
+
+
+def check_role(guild: discord.Guild, role: discord.Role) -> None:
+    """機器人能不能安全地發放這個身份組。"""
+    if role.is_default() or role.managed:
+        raise ShopError("這個身份組不能由機器人給予。")
     if role.permissions.value & DANGEROUS.value:
-        raise ShopError("這個身份組帶有管理權限，不能販賣。請通知管理員。")
+        raise ShopError("這個身份組帶有管理權限，不能使用。請通知管理員。")
     if not guild.me.guild_permissions.manage_roles or role >= guild.me.top_role:
         raise ShopError("機器人沒有權限給予這個身份組：需要「管理身份組」權限，而且機器人的身份組要排在它上面。請通知管理員。")
-    return role
 
 
 class ShopPanel(OwnPanel):

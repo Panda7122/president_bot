@@ -5,14 +5,22 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
+from president_bot import stock_list as sl
 from president_bot import stock_market as sm
 from president_bot.cogs import stocks
 from president_bot.sentiment import to_kind
 from president_bot.wallet import STARTING_BALANCE as START
-from president_bot.wallet import TAIPEI, Wallet
+from president_bot.catalog import CatalogError
+from president_bot.wallet import TAIPEI, GameResult, Wallet
 
-NONE = []
+SHARED = sl.load_stocks()  # 專案內附的清單也要能讀取
+CHAT = sl.StockEntry("a", "閒聊", "💬", sl.CHAT, "閒聊", "語音", frozenset(), 100, SHARED["chat_main"].rules)
+SLOTS = sl.StockEntry("s", "拉霸", "🎰", sl.CASINO, "77", "", frozenset({"🎰 拉霸"}), 100, SHARED["slots"].rules | {"full_profit": 10_000})
 GOOD, BAD = [["positive"]] * 5, [["negative"]] * 5
+
+
+def talk(chat, people=7, streams=0):
+    return sm.ChatReport(chat, people, streams)
 
 
 def at(day, hour, minute=0):
@@ -23,7 +31,7 @@ def at(day, hour, minute=0):
 def market():
     w = Wallet(":memory:")
     m = sm.StockMarket(w)
-    m.list_stock(1, 50, 60, 10_000, at(4, 12))
+    m.list_stock(CHAT, 1, at(4, 12))
     yield m
     w.close()
 
@@ -35,47 +43,52 @@ def test_hours_and_trading_day():
 
 def test_scores():
     good, bad, none = ["positive"], ["negative"], ["neutral"]
-    assert sm.sentiment_score([]) == sm.sentiment_score([good * 5]) == 0  # 一個人洗頻道沒有用
-    assert [sm.sentiment_score([good] * n) for n in (2, 3, 4, 5, 9)] == [0.25, 0.5, 0.75, 1, 1]
-    assert sm.sentiment_score([good * 5, bad, bad, none, none]) == pytest.approx(-0.2)  # 每個人只算一份
-    assert sm.sentiment_score([good + bad, none, none, none, none]) == 0
-    assert [sm.voice_score(*v) for v in ((0, 0), (7, 0), (14, 0), (30, 5))] == [-1, 0, 1, 1]
-    assert sm.voice_score(3, 3) < 0 < sm.voice_score(7, 1)
+    assert sm.sentiment_score([], 5) == sm.sentiment_score([good * 5], 5) == 0  # 一個人洗頻道沒有用
+    assert [sm.sentiment_score([good] * n, 5) for n in (2, 3, 4, 5, 9)] == [0.25, 0.5, 0.75, 1, 1]
+    assert sm.sentiment_score([good * 5, bad, bad, none, none], 5) == pytest.approx(-0.2)  # 每個人只算一份
+    assert sm.sentiment_score([good + bad, none, none, none, none], 5) == 0
+    assert [sm.crowd_score(*v) for v in ((0, 7), (7, 7), (14, 7), (30, 7, 10))] == [-1, 0, 1, 1]
+    assert sm.crowd_score(3, 7, 6) < 0 < sm.crowd_score(7, 7, 2)
 
 
 def test_daily_limit_and_new_day_base(market):
     good = GOOD
     for i in range(20):
-        s = market.update(50, at(4, 13, i), good, 7, 0, noise=0.01)
+        s = market.update("a", at(4, 13, i), talk(good), noise=1)
     assert s.price == 15_000 and s.base == 10_000
-    assert market.update(50, at(5, 0, 0), NONE, 7, 0, noise=-0.01).base == 10_000  # 收市前最後一期仍屬前一日
-    s = market.update(50, at(5, 12, 10), good, 7, 0, noise=0.01)
+    assert market.update("a", at(5, 0, 0), talk([]), noise=-1).base == 10_000  # 收市前最後一期仍屬前一日
+    s = market.update("a", at(5, 12, 10), talk(good), noise=1)
     assert s.base == 14_850 and s.price > 15_000
     for i in range(40):
-        s = market.update(50, at(5, 13, i), BAD, 0, 0, noise=-0.01)
+        s = market.update("a", at(5, 13, i), talk(BAD, 0), noise=-1)
     assert s.price == 7_425
 
 
 def test_min_price():
-    assert sm.next_price(100, 100, -1, -1, -0.01) == 100
+    assert sm.next_price(100, 100, -0.06) == 100
 
 
 def test_trade(market):
     now = at(4, 12)
     market.db.execute("UPDATE stocks SET price = 3333")
-    assert market.buy(1, 2, 50, 3, now) == (105, 5)  # 99.99 進位成 100，再加 5% 手續費
+    assert market.buy(1, 2, "a", 3, now) == (105, 5)  # 99.99 進位成 100，再加 5% 手續費
     assert market.wallet.balance(1, 2) == START - 105
     with pytest.raises(sm.MarketError, match="持股不足"):
-        market.sell(1, 2, 50, 4, now)
+        market.sell(1, 2, "a", 4, now)
     with pytest.raises(sm.MarketError, match="休市"):
-        market.sell(1, 2, 50, 1, at(5, 6))
-    assert market.sell(1, 2, 50, 3, now) == (99, -6)
+        market.sell(1, 2, "a", 1, at(5, 6))
+    assert market.sell(1, 2, "a", 3, now) == (99, -6)
     assert market.holdings(1, 2) == []
 
 
 def test_delist_pays_owners(market):
-    market.buy(1, 2, 50, 5, at(4, 12))
-    assert market.delist(50) == 1
+    market.buy(1, 2, "a", 5, at(4, 12))
+    with pytest.raises(sm.MarketError, match="還在"):
+        market.delist("a")
+    market.live.clear()  # 從清單移除後重新啟動
+    with pytest.raises(sm.MarketError, match="暫停交易"):
+        market.sell(1, 2, "a", 1, at(4, 12))
+    assert market.delist("a") == 1
     assert market.wallet.balance(1, 2) == START - 25 and market.all() == []
 
 
@@ -106,7 +119,9 @@ def test_step_collects_and_updates(market):
         bot.get_channel.return_value.members = [
             member(), member(self_mute=True, stream=True), member(deaf=True), member(bot=True),
         ]
-        cog = stocks.Stocks(bot, model)
+        cog = stocks.Stocks(bot, model, {})
+        cog.market = market
+        cog.listings["a"] = stocks.Listing(CHAT, 50, 60)
         cog.slot = cog.slot_of(at(4, 12, 0))
         say = lambda user, text, **k: NS(channel=NS(id=k.get("ch", 50)), author=NS(id=user, bot=k.get("bot", False)), created_at=at(4, k.get("h", 12)), content=text)
         for m in (say(1, "讚"), say(2, "好"), say(3, "機器人", bot=True), say(4, "別的頻道", ch=51), say(5, "休市", h=6)):
@@ -115,14 +130,14 @@ def test_step_collects_and_updates(market):
         assert not model.classify.called
         await cog.step(at(4, 12, 10))
         model.classify.assert_called_once_with(["讚", "好"])
-        row = market.history(50)[-1]
-        assert row[0] == int(at(4, 12, 10).timestamp()) and row[2:] == (2, 0, 0, 2, 1.0, 1.0)
+        row = market.history("a")[-1]
+        assert row[0] == int(at(4, 12, 10).timestamp()) and tuple(row[2].values()) == (2, 0, 0, 2, 1.0, 1.0)
         # 休市期間不更新
         cog.slot = cog.slot_of(at(5, 5, 0))
         await cog.step(at(5, 5, 10))
-        assert len(market.history(50)) == 1
+        assert len(market.history("a")) == 1
 
-        for command, args in ((cog.show_all, ()), (cog.trend, (NS(id=50, name="閒聊"),)), (cog.portfolio, ())):
+        for command, args in ((cog.show_all, ()), (cog.trend, ("閒聊",)), (cog.portfolio, ())):
             it = NS(guild_id=1, user=NS(id=2), response=AsyncMock())
             await command.callback(cog, it, *args)
             it.response.send_message.assert_awaited_once()
@@ -146,7 +161,7 @@ def test_affordable_is_the_maximum(price):
 
 
 def test_plan_buys_once_per_day(market):
-    assert market.add_plan(1, 2, 50, 250, 1, at(4, 12)) == "2027-01-05"
+    assert market.add_plan(1, 2, "a", 250, 1, at(4, 12)) == "2027-01-05"
     assert market.run_plans(at(4, 13)) == [] == market.run_plans(at(5, 11, 59))
     notice, = market.run_plans(at(5, 12))
     assert notice.user_id == 2 and "**2** 股" in notice.text
@@ -156,46 +171,47 @@ def test_plan_buys_once_per_day(market):
 
 
 def test_plan_skips_and_replaces(market):
-    market.add_plan(1, 2, 50, 50, 1, at(4, 12))
-    market.add_plan(1, 2, 50, 5_000, 7, at(4, 12))
+    market.add_plan(1, 2, "a", 50, 1, at(4, 12))
+    market.add_plan(1, 2, "a", 5_000, 7, at(4, 12))
     assert len(market.orders(1, 2)) == 1
     notice, = market.run_plans(at(5, 12))
     assert "餘額不足" in notice.text and market.wallet.balance(1, 2) == START and market.holdings(1, 2) == []
     assert market.orders(1, 2)[0].next_day == "2027-01-12"
-    market.add_plan(1, 2, 50, 104, 1, at(5, 12))
+    market.add_plan(1, 2, "a", 104, 1, at(5, 12))
     assert "不夠買 1 股" in market.run_plans(at(6, 12))[0].text
 
 
 def test_targets(market):
     with pytest.raises(sm.MarketError, match="持股不足"):
-        market.add_target(1, 2, 50, 12_000, None)
-    market.buy(1, 2, 50, 5, at(4, 12))  # 花 525
+        market.add_target(1, 2, "a", 12_000, None)
+    market.buy(1, 2, "a", 5, at(4, 12))  # 花 525
     with pytest.raises(sm.MarketError, match="相同"):
-        market.add_target(1, 2, 50, 10_000, None)
-    assert market.add_target(1, 2, 50, 12_000, 2) and not market.add_target(1, 2, 50, 9_000, None)
+        market.add_target(1, 2, "a", 10_000, None)
+    assert market.add_target(1, 2, "a", 12_000, 2) and not market.add_target(1, 2, "a", 9_000, None)
     for price in (11_999, 9_001):
         set_price(market, price)
-        assert market.run_targets(50) == []
+        assert market.run_targets("a") == []
     set_price(market, 12_500)
-    notice, = market.run_targets(50)
-    assert "停利" in notice.text and "**250** 元（損益 +40）" in notice.text and market.run_targets(50) == []
+    notice, = market.run_targets("a")
+    assert "停利" in notice.text and "**250** 元（損益 +40）" in notice.text and market.run_targets("a") == []
     set_price(market, 8_000)
-    assert "停損賣出 **3** 股" in market.run_targets(50)[0].text
+    assert "停損賣出 **3** 股" in market.run_targets("a")[0].text
     assert market.holdings(1, 2) == [] == market.orders(1, 2) and market.wallet.balance(1, 2) == START - 525 + 250 + 240
 
 
 def test_target_without_shares_and_cancel(market):
-    market.buy(1, 2, 50, 1, at(4, 12))
-    market.add_target(1, 2, 50, 12_000, None), market.add_target(1, 2, 50, 9_000, None)
+    market.buy(1, 2, "a", 1, at(4, 12))
+    market.add_target(1, 2, "a", 12_000, None), market.add_target(1, 2, "a", 9_000, None)
     first, second = market.orders(1, 2)
     with pytest.raises(sm.MarketError, match="沒有這筆"):
         market.cancel(1, 3, first.id)  # 不能取消別人的
     market.cancel(1, 2, second.id)
-    market.sell(1, 2, 50, 1, at(4, 12))
+    market.sell(1, 2, "a", 1, at(4, 12))
     set_price(market, 13_000)
-    assert "沒有持股" in market.run_targets(50)[0].text and market.orders(1, 2) == []
-    market.add_plan(1, 2, 50, 100, 1, at(4, 12))
-    market.delist(50)
+    assert "沒有持股" in market.run_targets("a")[0].text and market.orders(1, 2) == []
+    market.add_plan(1, 2, "a", 100, 1, at(4, 12))
+    market.live.clear()
+    market.delist("a")
     assert market.orders(1, 2) == []
 
 
@@ -207,18 +223,20 @@ def test_step_runs_orders_and_sends_dm(market):
         bot = MagicMock(wallet=market.wallet)
         bot.get_user.return_value = user
         bot.get_channel.return_value.members = []
-        cog = stocks.Stocks(bot, model)
+        cog = stocks.Stocks(bot, model, {})
+        cog.market = market
+        cog.listings["a"] = stocks.Listing(CHAT, 50, 60)
         cog.slot = cog.slot_of(at(5, 11, 59))
-        market.add_plan(1, 2, 50, 250, 1, at(4, 12))
+        market.add_plan(1, 2, "a", 250, 1, at(4, 12))
         await cog.step(at(5, 12, 0))
         assert "定期定額買進" in user.send.await_args.args[0]
-        market.add_target(1, 2, 50, 10_100, None)
+        market.add_target(1, 2, "a", 10_100, None)
         cog.slot = cog.slot_of(at(5, 23, 50))  # 收市前最後一次更新也要成交
         for i in range(5):  # 五個人都說一樣的話，仍算五個人
             await cog.on_message(NS(channel=NS(id=50), author=NS(id=i, bot=False), created_at=at(5, 23, 52), content="讚"))
         await cog.step(at(6, 0, 0))
         assert "停利賣出" in user.send.await_args.args[0] and user.send.await_count == 2
-        for command, args in ((cog.plan, (NS(id=50, mention=""), 100)), (cog.show_orders, ()), (cog.cancel_order, (3,))):
+        for command, args in ((cog.plan, ("閒聊", 100)), (cog.show_orders, ()), (cog.cancel_order, (3,))):
             it = NS(guild_id=1, user=NS(id=2), response=AsyncMock())
             await command.callback(cog, it, *args)
             it.response.send_message.assert_awaited_once()
@@ -227,20 +245,20 @@ def test_step_runs_orders_and_sends_dm(market):
 
 
 def test_buy_targets(market):
-    assert not market.add_target(1, 2, 50, 9_000, 3, buying=True) and market.add_target(1, 3, 50, 11_000, 99, buying=True)
-    assert market.wallet.balance(1, 2) == START and market.run_targets(50) == []
+    assert not market.add_target(1, 2, "a", 9_000, 3, buying=True) and market.add_target(1, 3, "a", 11_000, 99, buying=True)
+    assert market.wallet.balance(1, 2) == START and market.run_targets("a") == []
     set_price(market, 8_900)
-    notice, = market.run_targets(50)
+    notice, = market.run_targets("a")
     assert "到價買進 **3** 股" in notice.text and market.wallet.balance(1, 2) == START - 281  # 267 加手續費 14
     set_price(market, 11_000)
-    assert "餘額不足" in market.run_targets(50)[0].text
+    assert "餘額不足" in market.run_targets("a")[0].text
     assert market.orders(1, 3) == [] == market.holdings(1, 3) and market.wallet.balance(1, 3) == START
 
 
 @pytest.mark.parametrize("side,leverage,price,profit", [(1, 5, 11_000, 250), (1, 2, 9_000, -100), (-1, 3, 9_000, 150), (-1, 1, 11_000, -50)])
 def test_position_profit(market, side, leverage, price, profit):
     now = at(4, 12)
-    position, fee = market.open_position(1, 2, 50, side, 500, leverage, now)
+    position, fee = market.open_position(1, 2, "a", side, 500, leverage, now)
     assert fee == 25 and market.wallet.balance(1, 2) == START - 525
     set_price(market, price)
     with pytest.raises(sm.MarketError, match="沒有這個倉位"):
@@ -254,35 +272,36 @@ def test_position_profit(market, side, leverage, price, profit):
 @pytest.mark.parametrize("side", [1, -1])
 @pytest.mark.parametrize("leverage", range(1, sm.MAX_LEVERAGE + 1))
 def test_liquidation(market, side, leverage):
-    position, _ = market.open_position(1, 2, 50, side, 500, leverage, at(4, 12))
+    position, _ = market.open_position(1, 2, "a", side, 500, leverage, at(4, 12))
     line = position.liquidation_price
     set_price(market, line + side * 20)
-    assert market.run_liquidations(50) == []
+    assert market.run_liquidations("a") == []
     set_price(market, line - side)
-    notice, = market.run_liquidations(50)
+    notice, = market.run_liquidations("a")
     assert notice.user_id == 2 and "強制平倉" in notice.text and market.positions(1, 2) == []
     assert 95 <= market.wallet.balance(1, 2) - (START - 525) <= 100
 
 
 def test_loss_never_exceeds_margin_and_limits(market, monkeypatch):
-    market.open_position(1, 2, 50, -1, 500, 5, at(4, 12))
+    market.open_position(1, 2, "a", -1, 500, 5, at(4, 12))
     set_price(market, 20_000)
-    assert "拿回 **0** 元（損益 -500）" in market.run_liquidations(50)[0].text
+    assert "拿回 **0** 元（損益 -500）" in market.run_liquidations("a")[0].text
     assert market.wallet.balance(1, 2) == START - 525
     monkeypatch.setattr(sm, "MAX_MARGIN", 300)
-    market.open_position(1, 2, 50, 1, 200, 1, at(4, 12))
+    market.open_position(1, 2, "a", 1, 200, 1, at(4, 12))
     with pytest.raises(sm.MarketError, match="還能投入 100"):
-        market.open_position(1, 2, 50, 1, 101, 1, at(4, 12))
+        market.open_position(1, 2, "a", 1, 101, 1, at(4, 12))
     set_price(market, 30_000)
-    market.delist(50)
+    market.live.clear()
+    market.delist("a")
     assert market.positions(1, 2) == [] and market.wallet.balance(1, 2) == START - 525 - 210 + 300
 
 
 def test_position_commands(market):
     async def run():
-        cog = stocks.Stocks(MagicMock(wallet=market.wallet), MagicMock())
-        market.list_stock(1, 50, None, 1, at(4, 12))
-        channel, texts = NS(id=50, mention="<#50>"), []
+        cog = stocks.Stocks(MagicMock(wallet=market.wallet), MagicMock(), {})
+        cog.market = market
+        channel, texts = "a", []
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr(sm, "is_open", lambda now: True)
             for command, args in (
@@ -300,5 +319,100 @@ def test_position_commands(market):
 
 
 def test_plan_before_opening_starts_today(market):
-    assert market.add_plan(1, 2, 50, 250, 1, at(5, 10)) == "2027-01-05"
+    assert market.add_plan(1, 2, "a", 250, 1, at(5, 10)) == "2027-01-05"
     assert market.run_plans(at(5, 11, 59)) == [] and len(market.run_plans(at(5, 12))) == 1
+
+
+# ---------- 賭場股 ----------
+def won(user, stake, payout, game="🎰 拉霸", channel=77):
+    return GameResult(channel, user, game, stake, payout)
+
+
+def test_casino_price_follows_players(market):
+    def change(*results):
+        report = sm.CasinoReport()
+        for x in results:
+            report.add(x)
+        return report.change(SLOTS)
+
+    assert change() == pytest.approx(-0.2)  # 沒人玩就跌
+    assert change(won(1, 100, 100)) == pytest.approx(-0.2)  # 退款不算
+    assert -0.2 < change(won(1, 100, 200), won(2, 100, 0)) < 0
+    assert change(*(won(i, 1_000, 2_000, "🪙 擲硬幣") for i in range(3))) == pytest.approx(0.9)
+    assert change(*(won(i, 1_000, 960) for i in range(3))) == pytest.approx(0)  # 剛好輸掉莊家優勢，不漲不跌
+    assert change(*(won(i, 10**6, 9 * 10**6) for i in range(9))) == pytest.approx(3.2)  # 有上限
+    assert change(*(won(i, 5_000, 0) for i in range(3))) == pytest.approx(-3)
+    # 玩家提早知道結果，也不能穩賺：漲到底仍低於手續費
+    assert (SLOTS.rules["profit"] + SLOTS.rules["activity"]) * SLOTS.rules["leverage"] < 5
+    market.list_stock(SLOTS, 1, at(4, 12))
+    with pytest.raises(sm.MarketError, match="最高只能開 1 倍"):
+        market.open_position(1, 2, "s", 1, 100, 2, at(4, 12))
+
+
+def test_bets_reach_the_right_stock(market):
+    wallet = market.wallet
+    other = sl.StockEntry("all", "全部", "🎲", sl.CASINO, "77", "", frozenset(), 100, SLOTS.rules)
+
+    async def run():
+        cog = stocks.Stocks(MagicMock(wallet=wallet), MagicMock(), {})
+        cog.market = market
+        for entry in (SLOTS, other):
+            market.list_stock(entry, 1, at(4, 12))
+            cog.listings[entry.id] = stocks.Listing(entry, 77)
+        wallet.watchers += [MagicMock(side_effect=RuntimeError), lambda result: cog.on_result(result, at(4, 12, 5))]
+        for game, channel in (("🎰 拉霸", 77), ("🎰 拉霸", 78), ("🎯 輪盤", 77), ("🦹 搶劫行動", 77), ("🎰 拉霸", None)):
+            bet = wallet.place_bet(1, 2, 100, game, channel)
+            assert wallet.settle(bet, 300) and not wallet.settle(bet, 300)
+        assert (cog.casino["s"].bets, cog.casino["all"].bets, cog.casino["all"].profit) == (1, 2, 400)
+        cog.on_result(won(5, 1, 0), at(5, 6))  # 休市
+        assert cog.casino["s"].bets == 1 and wallet._channels == {}
+        cog.slot = cog.slot_of(at(4, 12, 0))
+        await cog.step(at(4, 12, 10))
+        assert cog.casino == {} and market.history("s")[0][2] == {"players": 1, "bets": 1, "stake": 100, "profit": 200, "expected": 4}
+        for command, args in ((cog.trend, ("拉霸",)), (cog.show_all, ())):
+            it = NS(guild_id=1, user=NS(id=2), response=AsyncMock())
+            await command.callback(cog, it, *args)
+        text = it.response.send_message.await_args.kwargs["embed"].description
+        assert "賭場股" in text and "<#77>" in text and "暫停交易" in text  # 閒聊沒有找到頻道
+
+    asyncio.run(run())
+
+
+def test_connect_finds_channels(market, caplog):
+    def make(number, name):
+        return NS(id=number, name=name)
+
+    def entry(key, channel, kind=sl.CASINO, voice=""):
+        return sl.StockEntry(key, key, "📈", kind, channel, voice, frozenset(), 100, (CHAT if kind == sl.CHAT else SLOTS).rules)
+
+    guild = NS(id=1, text_channels=[make(7, "拉霸"), make(8, "重複"), make(9, "重複")], voice_channels=[make(60, "語音")])
+    guild.get_channel = lambda number: make(number, "x") if number == 77 else None
+    rows = [entry("by_id", "77"), entry("by_name", "拉霸"), entry("twice", "重複"), entry("lost", "不存在"), entry("empty", ""), entry("talk", "拉霸", sl.CHAT, "語音")]
+    for enabled in (False, True):
+        bot = MagicMock(wallet=market.wallet, guilds=[guild], config=NS(guild_id=None, stocks_enabled=enabled, sentiment_model="x"))
+        cog = stocks.Stocks(bot, MagicMock(), {e.id: e for e in rows})
+        cog.connect(at(4, 12))
+        assert {k: (x.channel, x.voice) for k, x in cog.listings.items()} == {"by_id": (77, None), "by_name": (7, None)} | ({"talk": (7, 60)} if enabled else {})
+    assert "2 個頻道" in caplog.text and "找不到頻道「不存在」" in caplog.text and "STOCKS_ENABLED" in caplog.text
+
+
+def test_stock_file_rules(tmp_path):
+    good = (sl.CONTENT / sl.FILE).read_text(encoding="utf-8")
+    extra = good + '\n[[stocks]]\nid = "x"\nname = "測試"\ntype = "casino"\nchannel = "#賭場"\nprofit = 1.5\n'
+    (tmp_path / sl.FILE).write_text(extra, encoding="utf-8")
+    entry = sl.load_stocks(tmp_path)["x"]
+    assert entry.rules == SHARED["slots"].rules | {"profit": 1.5} and entry.channel == "賭場" and entry.counts("刮刮樂") and not entry.counts("🦹 搶劫行動")
+    for bad, text in (
+        (extra + 'sentiment = 1\n', "不認得 sentiment"), (extra + 'games = ["麻將"]\n', "games 只能填"), (extra + 'leverage = 9\n', "不能超過 5"),
+        (extra.replace('"測試"', '"拉霸娛樂"'), "重複"), (good.replace("profit = 3 ", "# "), "profit"),
+    ):
+        (tmp_path / sl.FILE).write_text(bad, encoding="utf-8")
+        with pytest.raises(CatalogError, match=text):
+            sl.load_stocks(tmp_path)
+
+
+def test_game_names_match_the_games():
+    from president_bot.cogs import casino, party, tables
+    source = "".join(open(m.__file__, encoding="utf-8").read() for m in (casino, party, tables))
+    for name, title in sl.GAMES.items():
+        assert f'"{title}"' in source or name == "刮刮樂"

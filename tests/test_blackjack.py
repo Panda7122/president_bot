@@ -15,7 +15,7 @@ def cards(text):
 
 
 def click():
-    return SimpleNamespace(guild_id=1, user=SimpleNamespace(id=2), response=AsyncMock(), edit_original_response=AsyncMock())
+    return SimpleNamespace(guild_id=1, channel_id=50, user=SimpleNamespace(id=2), response=AsyncMock(), edit_original_response=AsyncMock())
 
 
 @pytest.fixture

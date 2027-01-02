@@ -8,6 +8,7 @@ import discord
 from ..catalog import Property
 from ..estate import SELL_PERCENT
 from ..pets import MAX_PETS, Pet, Pets, climate, wan
+from ..wallet import UserError
 from ..weather import LIVE
 from .casino import PLAYING
 from .panel import OwnPanel, Style
@@ -66,7 +67,7 @@ class EstatePanel(OwnPanel):
         degree, damp = climate(now, p)
         lines = [
             f"{p.emoji} **{p.name}**　{p.region}・{p.place}", f"*{p.text}*" if p.text else "",
-            f"**{prices(p)}**｜可以養 {p.pets} 隻",
+            f"**{prices(p)}**｜可以養 {p.pets} 隻" + (f"｜私人頻道可以邀請 {p.guests} 人" if p.price or p.rent else ""),
             f"{LIVE.describe(p, now) or '🌤️ 模擬天氣'}　現在 {degree:.1f}°C，濕度 {damp:.0f}%",
             f"通常冬天比台北室外 {signed(p.winter, '°C')}，夏天 {signed(p.summer, '°C')}｜室內隨天氣變化 {p.swing:g}%",
         ]
@@ -83,6 +84,17 @@ class EstatePanel(OwnPanel):
 
     def build(self) -> None:
         self.clear_items()
+        self.build_homes()
+        if any(h.place.price or h.place.rent for h in self.estate.holdings(self.guild, self.user).values()):
+            self.button("私人頻道", Style.secondary, "🏠", self.open_room, 3)
+
+    async def open_room(self, interaction: discord.Interaction):
+        try:
+            await interaction.client.get_cog("RoomCog").open(interaction)
+        except UserError as error:
+            await interaction.followup.send(str(error), ephemeral=True)
+
+    def build_homes(self) -> None:
         regions = list(dict.fromkeys(p.region for p in self.places.values()))
 
         def go(region: str) -> str:

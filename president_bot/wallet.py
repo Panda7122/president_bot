@@ -5,10 +5,14 @@
 若機器人中途當掉，下次啟動會把未結算的賭注退回。
 """
 
+import logging
 import sqlite3
+from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+log = logging.getLogger(__name__)
 TAIPEI = timezone(timedelta(hours=8))
 STARTING_BALANCE = 1_000
 DAILY_REWARD = 500
@@ -57,12 +61,25 @@ class InsufficientFunds(UserError):
         self.balance = balance
 
 
+@dataclass(frozen=True)
+class GameResult:
+    """一筆賭注的結果，賭場股票用來計算股價。"""
+
+    channel: int
+    user: int
+    game: str
+    stake: int
+    payout: int
+
+
 class Wallet:
     def __init__(self, path: Path | str):
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.executescript(SCHEMA)
+        self.watchers: list[Callable[[GameResult], None]] = []
+        self._channels: dict[int, int] = {}  # 賭注在哪個頻道下的。重新啟動會全部退款，不用存檔
 
     def close(self) -> None:
         self.db.close()
@@ -131,15 +148,19 @@ class Wallet:
             self._change(guild, receiver, amount, f"收到 {sender} 的轉帳")
         return fee
 
-    def place_bet(self, guild: int, user: int, amount: int, game: str) -> int:
+    def place_bet(self, guild: int, user: int, amount: int, game: str, channel: int | None = None) -> int:
+        """channel 是賭博遊戲所在的頻道，結算時會通知 watchers。"""
         if amount <= 0:
             raise ValueError("賭注必須大於 0")
         with self.db:
             self._change(guild, user, -amount, f"{game}：下注")
-            return self.db.execute(
+            bet_id = self.db.execute(
                 "INSERT INTO open_bets (guild_id, user_id, amount, game) VALUES (?, ?, ?, ?)",
                 (guild, user, amount, game),
             ).lastrowid
+        if channel:
+            self._channels[bet_id] = channel
+        return bet_id
 
     def settle(self, bet_id: int, payout: int) -> bool:
         """結算賭注，payout 含本金。同一筆只會結算一次，重複呼叫回傳 False。"""
@@ -147,14 +168,24 @@ class Wallet:
             raise ValueError("派彩不能是負數")
         with self.db:
             row = self.db.execute(
-                "DELETE FROM open_bets WHERE id = ? RETURNING guild_id, user_id, game", (bet_id,)
+                "DELETE FROM open_bets WHERE id = ? RETURNING guild_id, user_id, game, amount", (bet_id,)
             ).fetchone()
             if row is None:
                 return False
-            guild, user, game = row
+            guild, user, game, amount = row
             if payout:
                 self._change(guild, user, payout, f"{game}：派彩")
+        if channel := self._channels.pop(bet_id, None):
+            self.report(GameResult(channel, user, game, amount, payout))
         return True
+
+    def report(self, result: GameResult) -> None:
+        """通知賭博結果。統計出錯不能影響已經完成的結算。"""
+        for watcher in self.watchers:
+            try:
+                watcher(result)
+            except Exception:
+                log.exception("無法統計賭博結果")
 
     def refund_open_bets(self) -> int:
         """退回所有未結算的賭注，只在啟動時呼叫。"""

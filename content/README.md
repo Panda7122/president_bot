@@ -16,6 +16,7 @@
 | `monsters.toml` | 怪物 | `images/monsters/` |
 | `hunters.toml` | 打怪的職業與技能 | 無 |
 | `shop.toml` | 商品與身份組 | `images/shop/` |
+| `stocks.toml` | 聊天股與賭場股，以及它們的參數 | 無 |
 | `dnd_classes.toml` | DND 的種族與職業 | 無 |
 | `dnd_monsters.toml` | DND 的怪物與首領 | `images/dnd/` |
 | `dnd_dungeons.toml` | DND 的地下城與事件 | 無 |

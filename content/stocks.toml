@@ -1,0 +1,84 @@
+# 股票清單。改完存檔後重新啟動機器人就會生效。
+#
+# 股票有兩種：
+#   chat    聊天股：依頻道訊息的情緒與語音人數漲跌。需要在 .env 設定 STOCKS_ENABLED=1
+#   casino  賭場股：大家在頻道裡賭博賺越多就漲越多，賠越多就跌越多，沒什麼人玩也會跌。
+#           賺賠是和該遊戲的平均結果比，例如拉霸平均輸 4%，所以只輸 2% 也算運氣好
+#
+# [chat] 和 [casino] 是這一類共用的參數，影響的單位都是「每 10 分鐘最多漲跌幾 %」。
+# 想讓某一檔不一樣，在那檔股票底下寫同名的參數就會蓋過去。
+
+[chat]
+sentiment = 5        # 訊息情緒的影響（%）
+chatters = 5         # 幾個人聊天時情緒才有完整的影響，只有 1 人時完全沒有
+voice_impact = 0.1   # 語音的影響（%）
+voice_people = 7     # 語音少於幾人會跌，超過會漲
+noise = 1            # 隨機波動（%）
+leverage = 5         # 最高槓桿（1 到 5）
+
+[casino]
+profit = 3           # 輸贏的影響（%）
+full_profit = 30000  # 全部玩家合計比平均多賺（或多賠）多少元時，影響到最大
+activity = 0.2       # 熱門程度的影響（%）
+players = 3          # 少於幾人玩會跌，超過會漲
+noise = 0.5          # 隨機波動（%）
+leverage = 1         # 最高槓桿（1 到 5）。玩家會比股價更早知道自己的輸贏，
+                     # 所以 (profit + activity) × leverage 最好小於 5% 的手續費，不然會有穩賺的方法
+
+# ---------- 股票 ----------
+# id      存檔用的代號，只能用英文、數字和底線。有人買了之後就不要再改
+# name    股票名稱，可以隨時改
+# type    chat 或 casino
+# channel 頻道的名稱或 ID。留空代表還沒上市。在 Discord 開啟開發者模式後，對頻道按右鍵可以複製 ID
+# voice   聊天股對應的語音頻道，名稱或 ID，省略代表不看語音
+# games   賭場股只看哪些遊戲，省略代表頻道裡的所有賭場遊戲。可以填：
+#         擲硬幣、拉霸、彈珠台、幸運轉盤、百家樂、採地雷、電梯、21點、火箭飛天、賽馬、輪盤、吹牛、射龍門、刮刮樂
+# price   上市價（元），預設 100。上市之後再改不會影響股價
+
+[[stocks]]
+id = "chat_main"
+name = "聊天大廳"
+emoji = "💬"
+type = "chat"
+channel = ""
+voice = ""
+
+[[stocks]]
+id = "slots"
+name = "拉霸娛樂"
+emoji = "🎰"
+type = "casino"
+channel = ""
+games = ["拉霸", "彈珠台", "幸運轉盤"]
+
+[[stocks]]
+id = "cards"
+name = "撲克控股"
+emoji = "🃏"
+type = "casino"
+channel = ""
+games = ["21點", "百家樂", "射龍門"]
+
+[[stocks]]
+id = "mines"
+name = "地雷礦業"
+emoji = "💣"
+type = "casino"
+channel = ""
+games = ["採地雷", "電梯"]
+
+[[stocks]]
+id = "racing"
+name = "賽馬火箭"
+emoji = "🏇"
+type = "casino"
+channel = ""
+games = ["賽馬", "火箭飛天"]
+
+[[stocks]]
+id = "roulette"
+name = "輪盤集團"
+emoji = "🎯"
+type = "casino"
+channel = ""
+games = ["輪盤"]

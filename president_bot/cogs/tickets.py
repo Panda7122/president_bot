@@ -10,7 +10,7 @@ from discord.ext import commands, tasks
 
 from ..games import lottery, scratch
 from ..stores import LotteryStore, ScratchStore, Settings
-from ..wallet import TAIPEI
+from ..wallet import TAIPEI, GameResult
 from .casino import LOSE, PLAYING, WIN
 from .party import listing
 
@@ -107,6 +107,7 @@ class Tickets(commands.Cog):
         edition = scratch.EDITIONS[name]
         guild, user = interaction.guild_id, interaction.user.id
         prize = self.scratch.buy(guild, user, edition)
+        self.scratch.wallet.report(GameResult(interaction.channel_id, user, "刮刮樂", edition.price, prize))
         view = ScratchView(interaction, edition, prize, self.wallet.balance(guild, user))
         await interaction.response.send_message(embed=view.embed(), view=view)
 

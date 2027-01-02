@@ -307,7 +307,7 @@ class GateRound(LiarRound):
             self.pot -= bet
         else:
             lost = -outcome * bet
-            self.tickets.append(Ticket(user, lost, self.wallet.place_bet(self.guild_id, user, lost, self.title)))
+            self.tickets.append(Ticket(user, lost, self.wallet.place_bet(self.guild_id, user, lost, self.title, self.channel_id)))
             self.pot += lost
         self.shot = (bet, direction)
         return None

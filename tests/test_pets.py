@@ -534,9 +534,9 @@ def test_estate_panel(pets, monkeypatch):
         assert "⚠️ 會太冷" in cog_e.suitability(pets.of(1, 2, WINTER)[0], HOMES["yangming"])
         assert [b.label for b in panel.children[2:]] == ["買（60 萬元）", "租（4,500 元／天）"]
         await panel.children[3].callback(click())
-        assert "租下" in panel.note and [b.label for b in panel.children[2:]] == ["買（60 萬元）", "退租"]
+        assert "租下" in panel.note and [b.label for b in panel.children[2:]] == ["買（60 萬元）", "退租", "私人頻道"]
         await panel.children[2].callback(click())
-        assert [b.label for b in panel.children[2:]] == ["賣掉（48 萬元）"]
+        assert [b.label for b in panel.children[2:]] == ["賣掉（48 萬元）", "私人頻道"]
         await panel.children[2].callback(click())
         assert pets.estate.holdings(1, 2) == {}
         panel.children[1]._values = ["live_central_park"]

@@ -69,7 +69,7 @@ class Round(discord.ui.View):
         super().__init__(timeout=None)
         self.wallet = wallet
         self.origin = interaction
-        self.guild_id = interaction.guild_id
+        self.guild_id, self.channel_id = interaction.guild_id, interaction.channel_id
         self.host_id = interaction.user.id
         self.tickets: list[Ticket] = []
         self.open = True
@@ -82,7 +82,7 @@ class Round(discord.ui.View):
         if not self.open:
             return "來不及了，這局已經停止下注。"
         try:
-            bet_id = self.wallet.place_bet(self.guild_id, user_id, bet, self.title)
+            bet_id = self.wallet.place_bet(self.guild_id, user_id, bet, self.title, self.channel_id)
         except InsufficientFunds as error:
             return str(error)
         self.tickets.append(Ticket(user_id, bet, bet_id, pick))

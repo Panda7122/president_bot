@@ -11,7 +11,7 @@ from .wallet import UserError, Wallet
 log = logging.getLogger(__name__)
 
 EXTENSIONS = tuple(
-    f"president_bot.cogs.{name}" for name in ("economy", "loans", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "mahjong", "town", "heist", "dnd", "cards", "pets", "lobby", "outdoors", "monsters", "shop", "abilities")
+    f"president_bot.cogs.{name}" for name in ("economy", "loans", "casino", "party", "tables", "tickets", "music", "boards", "bigtwo", "mahjong", "town", "heist", "dnd", "cards", "pets", "lobby", "outdoors", "monsters", "shop", "abilities", "family", "rooms", "stocks")
 )
 
 
@@ -32,8 +32,6 @@ class PresidentBot(commands.Bot):
     async def load_all(self) -> None:
         for name in EXTENSIONS:
             await self.load_extension(name)
-        if self.config.stocks_enabled:
-            await self.load_extension("president_bot.cogs.stocks")
         add_english(self.tree)
 
     async def setup_hook(self) -> None:
@@ -54,7 +52,8 @@ class PresidentBot(commands.Bot):
     def missing_access_help(self) -> str:
         permissions = discord.Permissions(
             view_channel=True, send_messages=True, embed_links=True, attach_files=True, connect=True, speak=True,
-            manage_roles=True,  # 商店販賣身份組用
+            manage_roles=True,  # 商店販賣身份組、設定私人頻道的權限用
+            manage_channels=True,  # 開設私人頻道用
         )
         url = discord.utils.oauth_url(
             self.application_id, permissions=permissions, scopes=("bot", "applications.commands")

@@ -129,6 +129,7 @@ class Property:
     humid: float
     mood: float
     spot: tuple[float, float] | None = None  # 緯度與經度
+    guests: int = 5  # 私人頻道可以邀請幾人
 
 
 @dataclass(frozen=True)
@@ -503,11 +504,14 @@ def load_catalog(folder: Path = CONTENT) -> Catalog:
                 ("winter", -30, 0), ("summer", -30, 0), ("swing", 0, 100), ("humid", -100, 0), ("mood", -100, 0),
             )},
             spot=(r.number("lat", -90, whole=False), r.number("lon", -180, whole=False)) if {"lat", "lon"} & set(r.data) else None,
+            guests=r.number("guests", 1, default=5),
         )
         if home.spot and not (abs(home.spot[0]) <= 90 and abs(home.spot[1]) <= 180):
             r.fail("lat 或 lon 超出範圍")
         if home.pets > 10:
             r.fail("pets 不能超過 10")
+        if home.guests > 25:
+            r.fail("guests 不能超過 25")
         if home.mood > 90:
             r.fail("mood 不能超過 90")
         collect(properties, home.id, home, r)

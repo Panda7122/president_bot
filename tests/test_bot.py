@@ -23,7 +23,7 @@ def no_animation_delay(monkeypatch):
 
 def fake_interaction(user_id=2):
     return SimpleNamespace(
-        guild_id=1, user=SimpleNamespace(id=user_id), response=AsyncMock(), edit_original_response=AsyncMock()
+        guild_id=1, channel_id=50, user=SimpleNamespace(id=user_id), response=AsyncMock(), edit_original_response=AsyncMock()
     )
 
 

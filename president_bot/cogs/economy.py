@@ -2,6 +2,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from ..family import Family
 from ..loans import Loans
 from ..town import Town
 from ..wallet import DAILY_REWARD, FEE_PERCENT
@@ -13,6 +14,7 @@ class Economy(commands.Cog):
         self.wallet = bot.wallet
         self.town = Town(bot.wallet)
         self.loans = Loans(bot.wallet)
+        self.family = Family(bot.wallet)
 
     @app_commands.command(name="錢包", description="查看自己或其他成員的餘額")
     @app_commands.rename(member="成員")
@@ -48,10 +50,12 @@ class Economy(commands.Cog):
     @app_commands.command(name="簽到", description="領取每日獎勵，台灣時間 00:00 換日")
     async def daily(self, interaction: discord.Interaction):
         bonus = self.town.bonus(interaction.guild_id, "銀行")
+        married = self.family.daily_bonus(interaction.guild_id, interaction.user.id, DAILY_REWARD + bonus)
+        bonus += married
         if self.wallet.claim_daily(interaction.guild_id, interaction.user.id, bonus=bonus):
             money = self.wallet.balance(interaction.guild_id, interaction.user.id)
             await interaction.response.send_message(
-                f"📅 簽到成功，獲得 **{DAILY_REWARD + bonus:,}** 元，目前有 **{money:,}** 元"
+                f"📅 簽到成功，獲得 **{DAILY_REWARD + bonus:,}** 元{f'（含已婚加成 {married:,}）' if married else ''}，目前有 **{money:,}** 元"
             )
         else:
             await interaction.response.send_message("今天已經簽到過了，明天再來。", ephemeral=True)

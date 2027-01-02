@@ -50,7 +50,8 @@ class BetView(discord.ui.View):
         self.latest = interaction
         self.finished = False
         # 加倍時會多一筆同額的賭注
-        self.bet_ids = [wallet.place_bet(self.guild_id, self.user_id, bet, self.title)]
+        self.channel_id = interaction.channel_id
+        self.bet_ids = [wallet.place_bet(self.guild_id, self.user_id, bet, self.title, self.channel_id)]
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.user_id:
@@ -312,7 +313,7 @@ class BlackjackView(BetView):
             await interaction.response.defer()
             return
         try:
-            self.bet_ids.append(self.wallet.place_bet(self.guild_id, self.user_id, self.bet, self.title))
+            self.bet_ids.append(self.wallet.place_bet(self.guild_id, self.user_id, self.bet, self.title, self.channel_id))
         except InsufficientFunds as error:
             await interaction.response.send_message(f"無法加倍：{error}", ephemeral=True)
             return
@@ -336,7 +337,7 @@ class Casino(commands.Cog):
         播動畫前就先結算，動畫中斷也不影響輸贏。
         """
         guild, user = interaction.guild_id, interaction.user.id
-        bet_id = self.wallet.place_bet(guild, user, bet, title)
+        bet_id = self.wallet.place_bet(guild, user, bet, title, interaction.channel_id)
         try:
             paid, body, frames = play()
         except Exception:
@@ -395,7 +396,7 @@ class Casino(commands.Cog):
     @app_commands.rename(bet="賭注")
     async def wheel(self, interaction: discord.Interaction, bet: Bet):
         title, guild, user = "🎡 幸運轉盤", interaction.guild_id, interaction.user.id
-        bet_id = self.wallet.place_bet(guild, user, bet, title)
+        bet_id = self.wallet.place_bet(guild, user, bet, title, interaction.channel_id)
         m = rules.spin_wheel()
         paid = rules.payout(bet, m)
         self.wallet.settle(bet_id, paid)

@@ -21,13 +21,15 @@ NAMES: dict[str, str | tuple[str, dict[str, str]]] = {
     "釣魚": "fish", "打獵": "hunt", "工作": "work", "背包": "bag", "水族箱": "aquarium",
     "商店": "shop", "道具": "items", "怪物": "monster", "怪物 設定頻道": "channel", "怪物 召喚": "summon", "怪物 職業": "class",
     "卡牌": "card", "卡牌 抽卡": "draw", "卡牌 圖鑑": "album", "卡牌 查看": "view", "卡牌 分解": "recycle", "卡牌 交換": "trade", "卡牌 掉落": "drop",
+    "家族": "family", "家族 資料": "profile", "家族 家譜": "tree", "家族 求婚": "marry", "家族 離婚": "divorce", "家族 領養": "adopt",
+    "家族 斷絕關係": "disown", "家族 離家": "runaway", "家族 封鎖": "block", "家族 解除封鎖": "unblock", "家族 設定": "settings",
     "寵物": "pet", "寵物 領養": "adopt", "寵物 查看": "view", "寵物 放生": "release", "寵物 房地產": "estate", "寵物 獸醫": "vet", "寵物 靈骨塔": "columbarium", "寵物 設定大廳": "lobby", "寵物 拍賣": "auction",
     "點歌": ("play", {"text": "song", "amount": "bid"}), "加價": "boost", "佇列": "queue", "播放器": "player",
     "暫停": "pause", "跳過": "skip", "移除歌曲": "remove", "離開語音": "leave",
     "股票": "stock", "股票 列表": "list", "股票 走勢": "chart", "股票 買進": "buy", "股票 賣出": "sell",
     "股票 持股": "portfolio", "股票 定期定額": "dca", "股票 到價賣出": ("autosell", {"price": "target"}),
     "股票 到價買進": ("autobuy", {"price": "target"}),
-    "股票 做多": "long", "股票 做空": "short", "股票 倉位": "positions", "股票 平倉": "close", "股票 委託": "orders", "股票 取消委託": "cancel", "股票 上市": "add", "股票 下市": "remove",
+    "股票 做多": "long", "股票 做空": "short", "股票 倉位": "positions", "股票 平倉": "close", "股票 委託": "orders", "股票 取消委託": "cancel", "股票 下市": "remove",
 }
 
 
