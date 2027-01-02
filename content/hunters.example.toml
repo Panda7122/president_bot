@@ -20,15 +20,15 @@
 
 [[hunters]]
 id = "swordsman"
-name = "劍士"
+name = "等快遞的二刀流劍士"
 emoji = "⚔️"
 element = "物理"
 hp = 120
 attack = 110
-text = "攻守平衡，能破壞怪物的防禦。"
+text = "攻守平衡，能破壞怪物的防禦。每招都要先喊名字。"
 
 [[hunters.skills]]
-name = "重擊"
+name = "認真一拳重擊"
 emoji = "💥"
 type = "hit"
 power = 180
@@ -37,7 +37,7 @@ level = 1
 cooldown = 30
 
 [[hunters.skills]]
-name = "破甲斬"
+name = "拆快遞破甲斬"
 emoji = "🪓"
 type = "break"
 power = 15
@@ -47,7 +47,7 @@ cooldown = 60
 seconds = 30
 
 [[hunters.skills]]
-name = "劍刃風暴"
+name = "星爆劍刃風暴"
 emoji = "🌪️"
 type = "hit"
 power = 90
@@ -57,7 +57,7 @@ cooldown = 60
 hits = 3
 
 [[hunters.skills]]
-name = "鬥志"
+name = "幫我撐十秒的鬥志"
 emoji = "🔥"
 type = "damage"
 power = 5
@@ -66,15 +66,15 @@ level = 1
 
 [[hunters]]
 id = "archer"
-name = "弓箭手"
+name = "膝蓋中過箭的弓箭手"
 emoji = "🏹"
 element = "物理"
 hp = 95
 attack = 110
-text = "爆擊很高，冰凍箭可以打斷大招。"
+text = "爆擊很高，冰凍箭可以打斷大招。以前也是冒險者。"
 
 [[hunters.skills]]
-name = "連射"
+name = "買一送一連射"
 emoji = "🎯"
 type = "hit"
 power = 90
@@ -84,7 +84,7 @@ cooldown = 30
 hits = 2
 
 [[hunters.skills]]
-name = "冰凍箭"
+name = "急凍鳥冰凍箭"
 emoji = "❄️"
 type = "stun"
 power = 100
@@ -94,7 +94,7 @@ cooldown = 50
 element = "冰霜"
 
 [[hunters.skills]]
-name = "鷹眼狙擊"
+name = "復仇者鷹眼狙擊"
 emoji = "🦅"
 type = "hit"
 power = 320
@@ -103,7 +103,7 @@ level = 6
 cooldown = 75
 
 [[hunters.skills]]
-name = "銳利目光"
+name = "找特價的銳利目光"
 emoji = "👁️"
 type = "crit"
 power = 6
@@ -112,15 +112,15 @@ level = 1
 
 [[hunters]]
 id = "mage"
-name = "法師"
+name = "沒收到入學信的法師"
 emoji = "🔮"
 element = "火焰"
 hp = 80
 attack = 120
-text = "傷害最高，但是很脆弱。"
+text = "傷害最高，但是很脆弱。貓頭鷹可能迷路了。"
 
 [[hunters.skills]]
-name = "火球術"
+name = "大火快炒火球術"
 emoji = "🔥"
 type = "hit"
 power = 200
@@ -129,7 +129,7 @@ level = 1
 cooldown = 35
 
 [[hunters.skills]]
-name = "雷擊"
+name = "十萬伏特雷擊"
 emoji = "⚡"
 type = "stun"
 power = 110
@@ -139,7 +139,7 @@ cooldown = 50
 element = "雷電"
 
 [[hunters.skills]]
-name = "隕石術"
+name = "恐龍不推隕石術"
 emoji = "☄️"
 type = "hit"
 power = 380
@@ -148,7 +148,7 @@ level = 6
 cooldown = 90
 
 [[hunters.skills]]
-name = "魔力湧動"
+name = "三杯咖啡魔力湧動"
 emoji = "🌀"
 type = "damage"
 power = 6
@@ -157,15 +157,15 @@ level = 1
 
 [[hunters]]
 id = "assassin"
-name = "刺客"
+name = "太高調的刺客"
 emoji = "🗡️"
 element = "劇毒"
 hp = 90
 attack = 115
-text = "讓怪物中毒，還會閃避攻擊。"
+text = "讓怪物中毒，還會閃避攻擊。從高處跳下來會先找稻草堆。"
 
 [[hunters.skills]]
-name = "毒刃"
+name = "過期牛奶毒刃"
 emoji = "🧪"
 type = "poison"
 power = 35
@@ -175,7 +175,7 @@ cooldown = 35
 seconds = 20
 
 [[hunters.skills]]
-name = "影襲"
+name = "準時下班影襲"
 emoji = "🌑"
 type = "hit"
 power = 220
@@ -184,7 +184,7 @@ level = 3
 cooldown = 40
 
 [[hunters.skills]]
-name = "千刃亂舞"
+name = "水果忍者千刃亂舞"
 emoji = "🔪"
 type = "hit"
 power = 70
@@ -194,7 +194,7 @@ cooldown = 75
 hits = 5
 
 [[hunters.skills]]
-name = "殘影"
+name = "老闆找人時的殘影"
 emoji = "💨"
 type = "dodge"
 power = 10
@@ -203,15 +203,15 @@ level = 1
 
 [[hunters]]
 id = "guardian"
-name = "守衛"
+name = "你不可以通過的守衛"
 emoji = "🛡️"
 element = "物理"
 hp = 160
 attack = 85
-text = "替隊友擋下攻擊的坦克。"
+text = "替隊友擋下攻擊的坦克。連外送員都不放行。"
 
 [[hunters.skills]]
-name = "嘲諷"
+name = "已讀不回嘲諷"
 emoji = "😤"
 type = "taunt"
 power = 40
@@ -221,7 +221,7 @@ cooldown = 45
 seconds = 30
 
 [[hunters.skills]]
-name = "盾擊"
+name = "美國隊長盾擊"
 emoji = "🔨"
 type = "stun"
 power = 130
@@ -230,7 +230,7 @@ level = 3
 cooldown = 45
 
 [[hunters.skills]]
-name = "鋼鐵壁壘"
+name = "瑪利亞鋼鐵壁壘"
 emoji = "🏰"
 type = "shield"
 power = 25
@@ -240,7 +240,7 @@ cooldown = 75
 seconds = 30
 
 [[hunters.skills]]
-name = "強健體魄"
+name = "深蹲一百下強健體魄"
 emoji = "💪"
 type = "tough"
 power = 15
@@ -249,15 +249,15 @@ level = 1
 
 [[hunters]]
 id = "priest"
-name = "祭司"
+name = "永遠先補自己的祭司"
 emoji = "✨"
 element = "神聖"
 hp = 100
 attack = 90
-text = "治療與救起隊友，還能強化全隊。"
+text = "治療與救起隊友，還能強化全隊。你倒下時，他正在按別人。"
 
 [[hunters.skills]]
-name = "治療術"
+name = "多喝熱水治療術"
 emoji = "💚"
 type = "heal"
 power = 35
@@ -266,7 +266,7 @@ level = 1
 cooldown = 20
 
 [[hunters.skills]]
-name = "聖光彈"
+name = "聖光與你同在聖光彈"
 emoji = "🌟"
 type = "hit"
 power = 170
@@ -275,7 +275,7 @@ level = 3
 cooldown = 30
 
 [[hunters.skills]]
-name = "神聖祝福"
+name = "考前猜題神聖祝福"
 emoji = "🎶"
 type = "boost"
 power = 15
@@ -285,7 +285,7 @@ cooldown = 75
 seconds = 30
 
 [[hunters.skills]]
-name = "虔誠"
+name = "功德加一的虔誠"
 emoji = "🙏"
 type = "healing"
 power = 10

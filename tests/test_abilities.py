@@ -103,7 +103,7 @@ def test_activities_train(skills, monkeypatch):
     assert "耐心經驗 +3" in world.catch(1, 2)[1]
     note = world.hunt(1, 2, world.catalog.areas["草原"], 1_000)[2]
     assert "力量經驗 +6" in note and "潛行經驗 +6" in note
-    assert "耐心經驗 +10" in world.work(1, 2, world.catalog.jobs["洗碗工"], 1_000)[1]
+    assert "耐心經驗 +10" in world.work(1, 2, world.catalog.jobs["米其林餐廳洗碗工"], 1_000)[1]
     boards.Records(skills.wallet).add(1, "圍棋", [2, 3], 0)
     assert skills.exp(1, 2) == {"力量": 6, "潛行": 6, "技術": 8, "駕駛": 0, "耐心": 13} and skills.exp(1, 3)["技術"] == 8
     assert {j.train for j in world.catalog.jobs.values()} == set(a.ABILITIES)  # 每項能力都有工作可以訓練

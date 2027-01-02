@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
+from president_bot.catalog import example
 from president_bot.catalog import CatalogError
 from president_bot.cogs import dnd as cog_dnd
 from president_bot.dnd import adventure as adv
@@ -205,7 +206,7 @@ def test_dead_hero_gets_half():
     ('order = ["力量", ', 'order = ["敏捷", ', "order"), ('ability = "感知"', 'ability = "運氣"', "選項.*ability"), ("rooms = 4", "rooms = 40", "rooms"), ("bonus = {", "bonus = [] #", "bonus"),
 ])
 def test_mistakes_are_explained(tmp_path, old, new, message):
-    texts = {name: (content.CONTENT / name).read_text() for name in content.FILES}
+    texts = {name: example(content.CONTENT / name).read_text() for name in content.FILES}
     target = next(name for name, text in texts.items() if old in text)
     for name, text in texts.items():
         (tmp_path / name).write_text(text.replace(old, new, 1) if name == target else text)

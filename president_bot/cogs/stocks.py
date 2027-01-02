@@ -226,6 +226,8 @@ class Stocks(commands.GroupCog, group_name="股票", group_description="買賣�
         found = self.market.find(interaction.guild_id, stock)
         listing, rows = self.listings.get(found.stock_id), self.market.history(found.stock_id)
         state = f"{KINDS[listing.entry.kind]}　<#{listing.channel}>" if listing else "⏸️ 暫停交易"
+        if listing and listing.entry.text:
+            state += f"\n*{listing.entry.text}*"
         embed = discord.Embed(
             title=f"📈 {found.title}", description=f"{state}\n# {money(found.price)} 元\n今日 {arrow(found.change)}", color=COLOR
         )

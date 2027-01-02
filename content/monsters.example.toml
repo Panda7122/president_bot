@@ -7,7 +7,7 @@
 # skill 是大招的名稱，可以省略。skill_type 是效果：smash 重傷所有人、stun 傷害並暈眩所有人、heal 傷害並恢復自己的血量
 [[monsters]]
 id = "slime"
-name = "迷路的外星人"
+name = "想打電話回家的外星人"
 emoji = "👾"
 hp = 120
 reward = 150
@@ -21,7 +21,7 @@ image = "monsters/slime.png"
 
 [[monsters]]
 id = "ghost"
-name = "夜市幽靈"
+name = "說好只逛一圈的夜市幽靈"
 emoji = "👻"
 hp = 200
 reward = 250
@@ -35,7 +35,7 @@ image = "monsters/ghost.png"
 
 [[monsters]]
 id = "spider"
-name = "巨大蜘蛛"
+name = "沒簽到電影約的巨大蜘蛛"
 emoji = "🕷️"
 hp = 300
 reward = 400
@@ -49,7 +49,7 @@ image = "monsters/spider.png"
 
 [[monsters]]
 id = "zombie"
-name = "熬夜殭屍"
+name = "明天要交報告的熬夜殭屍"
 emoji = "🧟"
 hp = 450
 reward = 600
@@ -63,7 +63,7 @@ image = "monsters/zombie.png"
 
 [[monsters]]
 id = "ogre"
-name = "赤鬼"
+name = "排牛排排到生氣的赤鬼"
 emoji = "👹"
 hp = 700
 reward = 1000
@@ -77,7 +77,7 @@ image = "monsters/ogre.png"
 
 [[monsters]]
 id = "robot"
-name = "失控機器人"
+name = "失控的掃地機器人"
 emoji = "🤖"
 hp = 1000
 reward = 1600
@@ -91,7 +91,7 @@ image = "monsters/robot.png"
 
 [[monsters]]
 id = "trex"
-name = "暴龍"
+name = "侏羅紀公園逃票的暴龍"
 emoji = "🦖"
 hp = 1800
 reward = 3000

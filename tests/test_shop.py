@@ -161,7 +161,7 @@ def test_items_stack_and_run_out(items):
     items.buy(1, 2, drink), items.buy(1, 2, drink)
     assert items.owned(1, 2) == {drink: 2} and items.wallet.balance(1, 2) == START - 400
     items.spend(1, 2, drink), items.spend(1, 2, drink)
-    with pytest.raises(s.ShopError, match="沒有提神飲料"):
+    with pytest.raises(s.ShopError, match="沒有.*提神飲料"):
         items.spend(1, 2, drink)
     items.wallet._change(1, 2, -500, "測試")
     with pytest.raises(InsufficientFunds):

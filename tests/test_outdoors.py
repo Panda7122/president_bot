@@ -58,13 +58,13 @@ def test_hunting(world, monkeypatch):
 def test_work(world):
     jobs = world.catalog.jobs
     with pytest.raises(o.OutdoorError, match="10 次"):
-        world.work(1, 2, jobs["外送員"], 0)
-    wages = [world.work(1, 2, jobs["洗碗工"], i * 3_600)[0] for i in range(1, 11)]
+        world.work(1, 2, jobs["雨天加成外送員"], 0)
+    wages = [world.work(1, 2, jobs["米其林餐廳洗碗工"], i * 3_600)[0] for i in range(1, 11)]
     assert all(90 <= w <= 110 for w in wages) and world.wallet.balance(1, 2) == START + sum(wages)
     with pytest.raises(o.OutdoorError, match="下班"):
-        world.work(1, 2, jobs["外送員"], 10 * 3_600 + 5)
+        world.work(1, 2, jobs["雨天加成外送員"], 10 * 3_600 + 5)
     assert world.worked(1, 2) == 10
-    assert 126 <= world.work(1, 2, jobs["外送員"], 20 * 3_600)[0] <= 154
+    assert 126 <= world.work(1, 2, jobs["雨天加成外送員"], 20 * 3_600)[0] <= 154
 
 
 def test_sell(world):
@@ -193,7 +193,7 @@ def test_panels(world, monkeypatch):
         it = click()
         await menu.callback(it)
         shown = it.response.edit_message.await_args.kwargs
-        assert "放進 5 隻鯊魚" in shown["embed"].description and shown["attachments"][0].filename == "aquarium.gif"
+        assert "放進 5 隻" in shown["embed"].description and shown["attachments"][0].filename == "aquarium.gif"
         it = click(3)
         await cog.aquarium.callback(cog, it, NS(id=2, display_name="小明"))
         assert "可領" not in it.response.send_message.await_args.kwargs["embed"].description

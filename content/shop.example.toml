@@ -27,113 +27,113 @@
 
 [[shop]]
 id = "wooden_sword"
-name = "木劍"
+name = "夜市套圈圈的木劍"
 emoji = "🗡️"
 price = 150
 type = "weapon"
 power = 5
 uses = 30
-text = "打怪時每次攻擊傷害 +5。"
+text = "打怪時每次攻擊傷害 +5。老闆說這支要套中三次才給你。"
 image = "shop/wooden_sword.png"
 
 [[shop]]
 id = "hero_sword"
-name = "勇者之劍"
+name = "從石頭裡拔出來的勇者之劍"
 emoji = "⚔️"
 price = 500
 type = "weapon"
 power = 12
 uses = 50
-text = "打怪時每次攻擊傷害 +12。"
+text = "打怪時每次攻擊傷害 +12。排隊的第一位試了，第二位就是你。"
 image = "shop/hero_sword.png"
 
 [[shop]]
 id = "bait"
-name = "高級魚餌"
+name = "無菜單料理高級魚餌"
 emoji = "🪱"
 price = 250
 type = "bait"
 power = 2
 uses = 10
-text = "釣魚時更容易釣到值錢的魚。"
+text = "釣魚時更容易釣到值錢的魚。魚吃之前會先拍照。"
 image = "shop/bait.png"
 
 [[shop]]
 id = "master_key"
-name = "萬能鑰匙"
+name = "鎖匠阿伯的萬能鑰匙"
 emoji = "🗝️"
 price = 350
 type = "heist_chance"
 power = 10
 uses = 1
-text = "搶劫時全隊每關的成功率 +10%。"
+text = "搶劫時全隊每關的成功率 +10%。連前任的心都打得開，警察局的除外。"
 image = "shop/master_key.png"
 
 [[shop]]
 id = "smoke_bomb"
-name = "煙霧彈"
+name = "忍者用品店煙霧彈"
 emoji = "💨"
 price = 450
 type = "heist_alarm"
 uses = 1
-text = "搶劫時全隊第一次失敗不會觸發警報。"
+text = "搶劫時全隊第一次失敗不會觸發警報。丟下去記得自己也要跑。"
 image = "shop/smoke_bomb.png"
 
 [[shop]]
 id = "big_bag"
-name = "大背包"
+name = "聖誕老人二手大背包"
 emoji = "🎒"
 price = 250
 type = "heist_loot"
 power = 30
 uses = 1
-text = "搶劫成功時自己的收穫 +30%。"
+text = "搶劫成功時自己的收穫 +30%。每年只用一天，九成九新。"
 image = "shop/big_bag.png"
 
 [[shop]]
 id = "license"
-name = "考駕照"
+name = "監理站考駕照"
 emoji = "🪪"
 price = 10000
 type = "license"
 power = 40
-text = "通過後永久擁有駕照，搶劫當車手時逃脫成功率 +15%。"
+text = "通過後永久擁有駕照，搶劫當車手時逃脫成功率 +15%。S 型彎道壓線，是大家共同的回憶。"
 image = "shop/license.png"
 
 [[shop]]
 id = "energy_drink"
-name = "提神飲料"
+name = "你累了嗎提神飲料"
 emoji = "🥤"
 price = 200
 type = "refresh"
-text = "釣魚和打獵立刻可以再來一次。"
+text = "釣魚和打獵立刻可以再來一次。喝完記得還是要睡覺。"
 image = "shop/energy_drink.png"
 
 [[shop]]
 id = "summon_scroll"
-name = "怪物召喚書"
+name = "七月限定怪物召喚書"
 emoji = "📜"
 price = 600
 type = "summon"
-text = "在目前的頻道召喚一隻隨機怪物，大家一起打。"
+text = "在目前的頻道召喚一隻隨機怪物，大家一起打。封面寫著：看到有人叫你不要回頭。"
 image = "shop/summon_scroll.png"
 
 [[shop]]
 id = "megaphone"
-name = "大聲公"
+name = "里長伯的大聲公"
 emoji = "📣"
 price = 100
 type = "announce"
-text = "在目前的頻道發布一則醒目的公告。"
+text = "在目前的頻道發布一則醒目的公告。垃圾車來囉！"
 image = "shop/megaphone.png"
 
 [[shop]]
 id = "lucky_bag"
-name = "福袋"
+name = "百貨公司排隊福袋"
 emoji = "🧧"
 price = 200
 type = "money"
 low = 20
 high = 340
-text = "打開隨機得到一筆錢。"
+text = "打開隨機得到一筆錢。大家都說抽得到汽車，但沒人認識得主。"
 image = "shop/lucky_bag.png"

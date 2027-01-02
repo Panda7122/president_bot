@@ -26,6 +26,8 @@ leverage = 1         # 最高槓桿（1 到 5）。玩家會比股價更早知�
                      # 所以 (profit + activity) × leverage 最好小於 5% 的手續費，不然會有穩賺的方法
 
 # ---------- 股票 ----------
+# 名稱只是玩梗，和現實中的公司與機構無關。
+#
 # id      存檔用的代號，只能用英文、數字和底線。有人買了之後就不要再改
 # name    股票名稱，可以隨時改
 # type    chat 或 casino
@@ -33,52 +35,119 @@ leverage = 1         # 最高槓桿（1 到 5）。玩家會比股價更早知�
 # voice   聊天股對應的語音頻道，名稱或 ID，省略代表不看語音
 # games   賭場股只看哪些遊戲，省略代表頻道裡的所有賭場遊戲。可以填：
 #         擲硬幣、拉霸、彈珠台、幸運轉盤、百家樂、採地雷、電梯、21點、火箭飛天、賽馬、輪盤、吹牛、射龍門、刮刮樂
+# text    一句介紹，顯示在 /股票 走勢，可以省略
 # price   上市價（元），預設 100。上市之後再改不會影響股價
 
+# 聊天大廳
 [[stocks]]
 id = "chat_main"
-name = "聊天大廳"
-emoji = "💬"
+name = "永慶房屋"
+emoji = "🏠"
 type = "chat"
 channel = ""
 voice = ""
+text = "坪數不大，但永遠住滿了人。"
 
+# 管理層頻道
 [[stocks]]
-id = "slots"
-name = "拉霸娛樂"
-emoji = "🎰"
+id = "central_bank"
+name = "中央銀行"
+emoji = "🏦"
+type = "chat"
+channel = ""
+voice = ""
+text = "本行今日決議：升息半碼，禁言一碼。"
+sentiment = 2      # 央行要穩，漲跌比較小
+noise = 0.3
+
+# 火箭飛天
+[[stocks]]
+id = "tesla"
+name = "特斯拉火箭"
+emoji = "🚀"
 type = "casino"
 channel = ""
-games = ["拉霸", "彈珠台", "幸運轉盤"]
+games = ["火箭飛天"]
+text = "馬斯克說明年一定會到火星。"
+profit = 4         # 老闆發文就會暴漲暴跌
+noise = 1
 
+# 賽馬
 [[stocks]]
-id = "cards"
-name = "撲克控股"
-emoji = "🃏"
-type = "casino"
-channel = ""
-games = ["21點", "百家樂", "射龍門"]
-
-[[stocks]]
-id = "mines"
-name = "地雷礦業"
-emoji = "💣"
-type = "casino"
-channel = ""
-games = ["採地雷", "電梯"]
-
-[[stocks]]
-id = "racing"
-name = "賽馬火箭"
+id = "ferrari"
+name = "法拉利"
 emoji = "🏇"
 type = "casino"
 channel = ""
-games = ["賽馬", "火箭飛天"]
+games = ["賽馬"]
+text = "標誌是馬，所以真的派馬去跑。"
 
+# 輪盤
 [[stocks]]
-id = "roulette"
-name = "輪盤集團"
+id = "michelin"
+name = "米其林"
 emoji = "🎯"
 type = "casino"
 channel = ""
 games = ["輪盤"]
+text = "輪胎和輪盤都是圓的，差別是這個沒有星星。"
+
+# 21點、百家樂、射龍門
+[[stocks]]
+id = "nintendo"
+name = "任天堂"
+emoji = "🃏"
+type = "casino"
+channel = ""
+games = ["21點", "百家樂", "射龍門"]
+text = "本業其實是賣紙牌的，真的。"
+
+# 拉霸、彈珠台、幸運轉盤
+[[stocks]]
+id = "tomsworld"
+name = "湯姆熊"
+emoji = "🎰"
+type = "casino"
+channel = ""
+games = ["拉霸", "彈珠台", "幸運轉盤"]
+text = "代幣不能換錢，但可以換成眼淚。"
+
+# 採地雷、電梯
+[[stocks]]
+id = "cpc"
+name = "台灣中油"
+emoji = "💣"
+type = "casino"
+channel = ""
+games = ["採地雷", "電梯"]
+text = "往下挖不一定有油，週一通常會漲。"
+
+# 擲硬幣
+[[stocks]]
+id = "mint"
+name = "中央造幣廠"
+emoji = "🪙"
+type = "casino"
+channel = ""
+games = ["擲硬幣"]
+text = "我們只負責做硬幣，不負責哪一面朝上。"
+
+# 吹牛
+[[stocks]]
+id = "ptt"
+name = "批踢踢八卦版"
+emoji = "🎲"
+type = "casino"
+channel = ""
+games = ["吹牛"]
+text = "有沒有大家都在唬爛的八卦？"
+
+# 刮刮樂
+[[stocks]]
+id = "lottery"
+name = "台灣彩券"
+emoji = "🎫"
+type = "casino"
+channel = ""
+games = ["刮刮樂"]
+text = "上一張沒中，代表下一張也不會中。"

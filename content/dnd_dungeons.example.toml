@@ -6,7 +6,7 @@
 # gold 和 exp 是通關時每個人得到的錢與經驗
 [[dungeons]]
 id = "goblin_cave"
-name = "哥布林洞穴"
+name = "慣老闆哥布林洞穴"
 emoji = "🕳️"
 level = 1
 monsters = ["goblin", "wolf", "slime"]
@@ -17,11 +17,11 @@ dc = 0
 hurt = "1d6"
 gold = 300
 exp = 100
-text = "村民的雞又不見了，腳印一路通往洞穴。"
+text = "村民的雞又不見了，腳印一路通往洞穴，洞口還有炸雞的味道。"
 
 [[dungeons]]
 id = "graveyard"
-name = "亡靈墓園"
+name = "二十四小時亡靈墓園"
 emoji = "⚰️"
 level = 3
 monsters = ["skeleton", "zombie", "wraith"]
@@ -32,11 +32,11 @@ dc = 1
 hurt = "2d6"
 gold = 600
 exp = 200
-text = "墓園的燈火半夜自己亮了起來。"
+text = "墓園的燈火半夜自己亮了起來，門口貼著「徵大夜班」。"
 
 [[dungeons]]
 id = "fortress"
-name = "牛頭人要塞"
+name = "排隊名店牛頭人要塞"
 emoji = "🏰"
 level = 6
 monsters = ["cultist", "ogre", "golem"]
@@ -47,11 +47,11 @@ dc = 3
 hurt = "3d6"
 gold = 1200
 exp = 400
-text = "邪教徒在要塞深處舉行儀式。"
+text = "邪教徒在要塞深處舉行儀式，入場前要先拉兩個下線。"
 
 [[dungeons]]
 id = "dragon_lair"
-name = "紅龍巢穴"
+name = "頂級豪宅紅龍巢穴"
 emoji = "🌋"
 level = 9
 monsters = ["cultist", "golem", "fire"]
@@ -62,7 +62,7 @@ dc = 5
 hurt = "4d6"
 gold = 2500
 exp = 800
-text = "金幣堆得像山一樣高，山還會呼吸。"
+text = "金幣堆得像山一樣高，山還會呼吸。管委會說寵物不得超過十公斤。"
 
 # ---------- 事件 ----------
 # reward 是檢定成功的獎勵：gold 錢增加 25%，heal 全隊恢復三成生命，bless 下一場戰鬥全隊攻擊有優勢
@@ -137,4 +137,31 @@ options = [
   { text = "分析成分", ability = "智力", dc = 13, win = "是高級治療藥水，大家各喝一口", lose = "聞了一下就頭暈" },
   { text = "向神明祈禱", ability = "感知", dc = 12, win = "溫暖的光芒治癒了所有人", lose = "回應你的不是神明" },
   { text = "一口喝掉", ability = "體質", dc = 14, win = "味道像珍珠奶茶，還治好了全隊", lose = "味道像臭掉的襪子，而且有毒" },
+]
+
+[[events]]
+text = "一台自動販賣機立在走廊中間，旁邊寫著「故障請洽魔王」。"
+reward = "gold"
+options = [
+  { text = "拍它一下", ability = "力量", dc = 12, win = "掉出一整年份的零錢", lose = "它拍回來了" },
+  { text = "研究按鈕的規律", ability = "智力", dc = 13, win = "按了上上下下左右左右，錢全部吐出來", lose = "按錯一個，從頭噴到腳" },
+  { text = "把手伸進取物口", ability = "敏捷", dc = 13, win = "摸到上一個人忘記拿的錢袋", lose = "手卡住了，還被夾了一下" },
+]
+
+[[events]]
+text = "橋頭的老人要你們回答三個問題才能過橋。"
+reward = "bless"
+options = [
+  { text = "認真回答", ability = "智力", dc = 13, win = "三題全對，老人祝福了全隊", lose = "你最喜歡的顏色答錯了" },
+  { text = "反問他一題", ability = "魅力", dc = 13, win = "他答不出來，把祝福送給你們", lose = "他答得出來，而且很生氣" },
+  { text = "觀察他的表情猜答案", ability = "感知", dc = 12, win = "他一直偷看正確答案，輕鬆過關", lose = "他只是眼睛癢" },
+]
+
+[[events]]
+text = "路邊的攤子飄出香味，招牌寫著「地下城第一家，沒有分店」。"
+reward = "heal"
+options = [
+  { text = "每一種都吃", ability = "體質", dc = 12, win = "吃飽喝足，全隊精神百倍", lose = "肚子開始演奏交響樂" },
+  { text = "叫老闆算便宜一點", ability = "魅力", dc = 12, win = "老闆叫你帥哥，還招待全隊熱湯", lose = "老闆拿起了鍋鏟" },
+  { text = "先聞聞看新不新鮮", ability = "感知", dc = 11, win = "挑到今天現煮的，吃完傷口都好了", lose = "聞到的是隔壁的史萊姆" },
 ]

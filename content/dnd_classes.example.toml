@@ -9,49 +9,49 @@ id = "human"
 name = "人類"
 emoji = "🧑"
 bonus = { "力量" = 1, "敏捷" = 1, "體質" = 1, "智力" = 1, "感知" = 1, "魅力" = 1 }
-text = "樣樣都會一點。"
+text = "樣樣都會一點，履歷寫精通。"
 
 [[races]]
 id = "elf"
 name = "精靈"
 emoji = "🧝"
 bonus = { "敏捷" = 2, "智力" = 1 }
-text = "優雅、長壽，而且很會射箭。"
+text = "優雅、長壽，而且很會射箭。看起來二十歲，其實領過老人年金。"
 
 [[races]]
 id = "dwarf"
 name = "矮人"
 emoji = "🧔"
 bonus = { "體質" = 2, "力量" = 1 }
-text = "耐打、愛喝酒。"
+text = "耐打、愛喝酒。最討厭別人問他身高。"
 
 [[races]]
 id = "halfling"
 name = "半身人"
 emoji = "🧒"
 bonus = { "敏捷" = 2, "魅力" = 1 }
-text = "個子小，運氣好。"
+text = "個子小，運氣好。一天吃七餐，還可以順便去丟戒指。"
 
 [[races]]
 id = "half_orc"
 name = "半獸人"
 emoji = "👹"
 bonus = { "力量" = 2, "體質" = 1 }
-text = "用拳頭講道理。"
+text = "用拳頭講道理。道理通常很短。"
 
 [[races]]
 id = "dragonborn"
 name = "龍裔"
 emoji = "🐲"
 bonus = { "力量" = 2, "魅力" = 1 }
-text = "身上流著龍的血。"
+text = "身上流著龍的血。吃麻辣鍋從來不用點小辣。"
 
 [[races]]
 id = "gnome"
 name = "地精"
 emoji = "🧙"
 bonus = { "智力" = 2, "感知" = 1 }
-text = "發明了很多會爆炸的東西。"
+text = "發明了很多會爆炸的東西，說明書也會。"
 
 # ---------- 職業 ----------
 # main 是攻擊與技能使用的屬性，order 是擲出的數字由高到低分配給哪些屬性
@@ -75,12 +75,12 @@ order = ["力量", "體質", "敏捷", "感知", "魅力", "智力"]
 hit_die = 10
 armor = 16
 dex_cap = 0
-weapon = "長劍"
+weapon = "蝦皮免運長劍"
 dice = "1d10"
 trained = ["力量", "體質"]
 skill = "動作如潮"
 skill_type = "double"
-text = "穩定可靠的前排，能連續攻擊。"
+text = "穩定可靠的前排，能連續攻擊。口頭禪是「我先上」。"
 
 [[classes]]
 id = "barbarian"
@@ -91,12 +91,12 @@ order = ["力量", "體質", "敏捷", "感知", "魅力", "智力"]
 hit_die = 12
 armor = 13
 dex_cap = 2
-weapon = "巨斧"
+weapon = "好市多大包裝巨斧"
 dice = "1d12"
 trained = ["力量", "體質"]
 skill = "狂暴"
 skill_type = "rage"
-text = "血量最多，生氣時特別耐打。"
+text = "血量最多，生氣時特別耐打。請不要跟他說冷靜。"
 
 [[classes]]
 id = "rogue"
@@ -107,13 +107,13 @@ order = ["敏捷", "體質", "智力", "魅力", "感知", "力量"]
 hit_die = 8
 armor = 12
 dex_cap = 5
-weapon = "匕首"
+weapon = "拆信用的匕首"
 dice = "1d8"
 trained = ["敏捷", "智力"]
 skill = "偷襲"
 skill_type = "sneak"
 skill_dice = "3d6"
-text = "擅長開鎖、潛行和從背後捅一刀。"
+text = "擅長開鎖、潛行和從背後捅一刀。你的錢包他先幫你保管。"
 
 [[classes]]
 id = "ranger"
@@ -124,12 +124,12 @@ order = ["敏捷", "感知", "體質", "力量", "智力", "魅力"]
 hit_die = 10
 armor = 13
 dex_cap = 3
-weapon = "長弓"
+weapon = "夜市射氣球長弓"
 dice = "1d8"
 trained = ["敏捷", "感知"]
 skill = "箭雨"
 skill_type = "volley"
-text = "熟悉野外，能同時射擊所有敵人。"
+text = "熟悉野外，能同時射擊所有敵人。但在百貨公司會迷路。"
 
 [[classes]]
 id = "wizard"
@@ -140,13 +140,13 @@ order = ["智力", "體質", "敏捷", "感知", "魅力", "力量"]
 hit_die = 6
 armor = 12
 dex_cap = 3
-weapon = "火焰箭"
+weapon = "打火機火焰箭"
 dice = "1d10"
 trained = ["智力", "感知"]
 skill = "火球術"
 skill_type = "blast"
 skill_dice = "3d6"
-text = "很脆弱，但是火球很大。"
+text = "很脆弱，但是火球很大。放之前不一定會通知隊友。"
 
 [[classes]]
 id = "cleric"
@@ -157,13 +157,13 @@ order = ["感知", "體質", "力量", "魅力", "敏捷", "智力"]
 hit_die = 8
 armor = 16
 dex_cap = 0
-weapon = "神聖火焰"
+weapon = "手電筒神聖火焰"
 dice = "1d8"
 trained = ["感知", "魅力"]
 skill = "治療術"
 skill_type = "heal"
 skill_dice = "2d8"
-text = "隊伍的生命線，能讓倒下的隊友站起來。"
+text = "隊伍的生命線，能讓倒下的隊友站起來。會順便問你有沒有空聊信仰。"
 
 [[classes]]
 id = "bard"
@@ -174,9 +174,9 @@ order = ["魅力", "敏捷", "體質", "智力", "感知", "力量"]
 hit_die = 8
 armor = 13
 dex_cap = 3
-weapon = "惡毒嘲笑"
+weapon = "惡毒嘲笑（附註解）"
 dice = "1d8"
 trained = ["魅力", "敏捷"]
 skill = "激勵之歌"
 skill_type = "inspire"
-text = "用唱歌的方式打怪，讓全隊更容易命中。"
+text = "用唱歌的方式打怪，讓全隊更容易命中。KTV 麥克風不離手。"

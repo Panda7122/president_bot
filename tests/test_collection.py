@@ -61,7 +61,7 @@ def test_bundled_catalog_is_complete():
     ("low = 20", "low = 999", "low 不能大於"), ("hp = 120", "hp = 0", "外星人.*hp"), ('color = "#42a5f5"', 'color = "blue"', "color"),
 ])
 def test_mistakes_are_explained(tmp_path, old, new, message):
-    texts = {name: (cat.CONTENT / name).read_text() for name in cat.FILES}
+    texts = {name: cat.example(cat.CONTENT / name).read_text() for name in cat.FILES}
     target = next(name for name, text in texts.items() if old in text)
     for name, text in texts.items():
         (tmp_path / name).write_text(text.replace(old, new, 1) if name == target else text)
@@ -71,7 +71,7 @@ def test_mistakes_are_explained(tmp_path, old, new, message):
 
 def test_missing_or_broken_images_still_work(tmp_path):
     for name in cat.FILES:
-        shutil.copy(cat.CONTENT / name, tmp_path)
+        shutil.copy(cat.example(cat.CONTENT / name), tmp_path / name)
     folder = tmp_path / "images/cards"
     folder.mkdir(parents=True)
     (folder / "mango.png").write_text("不是圖片")
@@ -152,3 +152,20 @@ def test_card_commands(cards):
         assert [x.value for x in choices] == ["mango"]
 
     asyncio.run(run())
+
+
+def test_example_is_used_until_own_list_exists(tmp_path, monkeypatch):
+    monkeypatch.setattr(cat, "EXAMPLES_ONLY", False)
+    path = tmp_path / "shop.toml"
+    with pytest.raises(cat.CatalogError, match="找不到"):
+        cat.read_file(path)
+    cat.example(path).write_text("a = 1")
+    assert cat.read_file(path) == {"a": 1}
+    path.write_text("a = 2")
+    assert cat.read_file(path) == {"a": 2}
+
+
+def test_every_list_has_an_example():
+    from president_bot.dnd import content
+    from president_bot.stock_list import FILE
+    assert {p.name for p in cat.CONTENT.glob("*.example.toml")} == {cat.example(cat.CONTENT / x).name for x in (*cat.FILES, *content.FILES, FILE)}

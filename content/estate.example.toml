@@ -30,7 +30,7 @@ summer = 1
 swing = 70
 humid = -3
 mood = -40
-text = "睡在大廳的黑白格子地板上，有屋頂遮雨，但人來人往非常吵。"
+text = "睡在大廳的黑白格子地板上，有屋頂遮雨，但人來人往非常吵。約人永遠找不到彼此。"
 image = "estate/live_taipei_station.png"
 
 [[properties]]
@@ -48,7 +48,7 @@ summer = -1
 swing = 100
 humid = 5
 mood = 10
-text = "睡在樹下的長椅，空氣很好，冬天很冷。"
+text = "睡在樹下的長椅，空氣很好，冬天很冷。鄰居是黑冠麻鷺，站著不動不是雕像。"
 image = "estate/live_daan_park.png"
 
 [[properties]]
@@ -66,7 +66,7 @@ summer = 1
 swing = 70
 humid = -3
 mood = -40
-text = "睡在車站的天棚底下，冬天溫暖，但一樣很吵。"
+text = "睡在車站的天棚底下，冬天溫暖，但一樣很吵。這座車站自己搬過家，比你有經驗。"
 image = "estate/live_kaohsiung_station.png"
 
 [[properties]]
@@ -84,7 +84,7 @@ summer = 0
 swing = 100
 humid = 0
 mood = 10
-text = "高雄的中央公園，捷運站旁邊就有大草地，蚊子很多。"
+text = "高雄的中央公園，沒有紐約那麼大，但蚊子不會輸。捷運站旁邊就有大草地。"
 image = "estate/live_central_park.png"
 
 # ---------- 房子 ----------
@@ -105,7 +105,7 @@ summer = 2
 swing = 60
 humid = -3
 mood = -20
-text = "出門就是車站，方便但很吵。"
+text = "出門就是車站，方便但很吵。房仲說的「走路三分鐘」不含在地下街迷路的時間。"
 image = "estate/taipei_station.png"
 
 [[properties]]
@@ -125,7 +125,7 @@ summer = 0
 swing = 90
 humid = -10
 mood = -15
-text = "風很大，所以比較乾燥。"
+text = "風很大，所以比較乾燥。推開門，貢丸湯和工程師一起飛過去。"
 image = "estate/hsinchu_station.png"
 
 [[properties]]
@@ -145,7 +145,7 @@ summer = 0
 swing = 80
 humid = 3
 mood = 40
-text = "每天都能帶寵物散步，北部最搶手的地段。"
+text = "每天都能帶寵物散步，北部最搶手的地段。買下去，下輩子的貸款也繳好了。"
 image = "estate/daan_park.png"
 
 [[properties]]
@@ -165,7 +165,7 @@ summer = 0
 swing = 100
 humid = 2
 mood = 30
-text = "空間大，附近有大片草地。"
+text = "空間大，附近有大片草地。飛機每三分鐘跟你打一次招呼。"
 image = "estate/taoyuan_park.png"
 
 [[properties]]
@@ -185,7 +185,7 @@ summer = -1
 swing = 70
 humid = 8
 mood = 20
-text = "夕陽很美，冬天的海風很冷。"
+text = "夕陽很美，冬天的海風很冷。情侶一起來會分手，但房貸不會離開你。"
 image = "estate/tamsui.png"
 
 [[properties]]
@@ -205,7 +205,7 @@ summer = -5
 swing = 90
 humid = 10
 mood = 50
-text = "夏天涼爽，冬天又濕又冷。"
+text = "夏天涼爽，冬天又濕又冷。花季時，你家門口就是停車場。"
 image = "estate/yangming.png"
 
 [[properties]]
@@ -225,7 +225,7 @@ summer = -1
 swing = 70
 humid = 13
 mood = 0
-text = "便宜，但一年有兩百天在下雨。"
+text = "便宜，但一年有兩百天在下雨。剩下的日子在陰天。"
 image = "estate/keelung.png"
 
 [[properties]]
@@ -245,7 +245,7 @@ summer = 1
 swing = 70
 humid = -6
 mood = -15
-text = "氣候宜人，不冷不熱。"
+text = "氣候宜人，不冷不熱。離慶記之都只有一條大道的距離。"
 image = "estate/taichung_station.png"
 
 [[properties]]
@@ -265,7 +265,7 @@ summer = -4
 swing = 100
 humid = 6
 mood = 45
-text = "安靜涼爽，適合怕熱的動物。"
+text = "安靜涼爽，適合怕熱的動物。早餐是排隊兩小時的茶葉蛋。"
 image = "estate/sun_moon_lake.png"
 
 [[properties]]
@@ -285,7 +285,7 @@ summer = 1
 swing = 80
 humid = -5
 mood = -15
-text = "冬天溫暖，樓下就有牛肉湯。"
+text = "冬天溫暖，樓下就有牛肉湯。連空氣都是甜的，因為真的有加糖。"
 image = "estate/tainan_station.png"
 
 [[properties]]
@@ -305,7 +305,7 @@ summer = 1
 swing = 60
 humid = -4
 mood = -20
-text = "冬天也很溫暖，交通方便。"
+text = "冬天也很溫暖，交通方便。這裡沒有冬天，只有比較不熱的夏天。"
 image = "estate/kaohsiung_station.png"
 
 [[properties]]
@@ -325,7 +325,7 @@ summer = 1
 swing = 90
 humid = -2
 mood = 35
-text = "老樹很多，鄰居會餵流浪貓。"
+text = "老樹很多，鄰居會餵流浪貓。挖個地基就挖到古蹟，所以一直沒改建。"
 image = "estate/tainan_park.png"
 
 [[properties]]
@@ -345,7 +345,7 @@ summer = 1
 swing = 80
 humid = -2
 mood = 40
-text = "公園裡有大草皮，冬天溫暖。"
+text = "公園裡有大草皮，冬天溫暖。晚上散步，旁邊就在演歌劇。"
 image = "estate/weiwuying.png"
 
 [[properties]]
@@ -365,7 +365,7 @@ summer = -1
 swing = 50
 humid = 2
 mood = 35
-text = "全年溫暖，日夜溫差小，爬蟲類的天堂。"
+text = "全年溫暖，日夜溫差小，爬蟲類的天堂。滷味一份多少，問之前先深呼吸。"
 image = "estate/kenting.png"
 
 [[properties]]
@@ -385,7 +385,7 @@ summer = 2
 swing = 110
 humid = 0
 mood = 15
-text = "便宜又大間，夏天很熱。"
+text = "便宜又大間，夏天很熱。黑鮪魚比鄰居還多。"
 image = "estate/pingtung.png"
 
 [[properties]]
@@ -405,7 +405,7 @@ summer = -1
 swing = 70
 humid = 4
 mood = -5
-text = "看得到山，火車票很難買。"
+text = "看得到山，火車票很難買。住進來，就不用再搶返鄉車票了。"
 image = "estate/hualien_station.png"
 
 [[properties]]
@@ -425,5 +425,5 @@ summer = 0
 swing = 70
 humid = 1
 mood = 40
-text = "空氣很好，走路就能到海邊。"
+text = "空氣很好，走路就能到海邊。連熱氣球都捨不得離開。"
 image = "estate/taitung_forest.png"

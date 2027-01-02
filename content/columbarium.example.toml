@@ -6,25 +6,25 @@ id = "standard"
 name = "一般塔位"
 emoji = "🪦"
 price = 5000
-text = "乾淨整齊，有專人打掃。"
+text = "乾淨整齊，有專人打掃，隔壁鄰居很安靜。"
 
 [[niches]]
 id = "garden"
 name = "花園樹葬區"
 emoji = "🌳"
 price = 20000
-text = "長眠在大樹底下。"
+text = "長眠在大樹底下，從此不怕被剪指甲。"
 
 [[niches]]
 id = "mountain"
 name = "山海景觀塔位"
 emoji = "⛰️"
 price = 60000
-text = "背山面海，視野很好。"
+text = "背山面海，這輩子買不起的景觀，下輩子先住。"
 
 [[niches]]
 id = "palace"
 name = "帝王龍穴"
 emoji = "🏯"
 price = 300000
-text = "風水師認證，據說會保佑飼主。"
+text = "風水師認證，據說會保佑飼主抽到 SSR。"

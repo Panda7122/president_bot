@@ -13,9 +13,12 @@ from president_bot.wallet import STARTING_BALANCE as START
 from president_bot.catalog import CatalogError
 from president_bot.wallet import TAIPEI, GameResult, Wallet
 
-SHARED = sl.load_stocks()  # 專案內附的清單也要能讀取
-CHAT = sl.StockEntry("a", "閒聊", "💬", sl.CHAT, "閒聊", "語音", frozenset(), 100, SHARED["chat_main"].rules)
-SLOTS = sl.StockEntry("s", "拉霸", "🎰", sl.CASINO, "77", "", frozenset({"🎰 拉霸"}), 100, SHARED["slots"].rules | {"full_profit": 10_000})
+RULES = {
+    sl.CHAT: {"sentiment": 5, "chatters": 5, "voice_impact": 0.1, "voice_people": 7, "noise": 1, "leverage": 5},
+    sl.CASINO: {"profit": 3, "full_profit": 10_000, "activity": 0.2, "players": 3, "noise": 0.5, "leverage": 1},
+}
+CHAT = sl.StockEntry("a", "閒聊", "💬", sl.CHAT, "閒聊", "語音", frozenset(), 100, RULES[sl.CHAT])
+SLOTS = sl.StockEntry("s", "拉霸", "🎰", sl.CASINO, "77", "", frozenset({"🎰 拉霸"}), 100, RULES[sl.CASINO], "代幣不能換錢")
 GOOD, BAD = [["positive"]] * 5, [["negative"]] * 5
 
 
@@ -369,10 +372,13 @@ def test_bets_reach_the_right_stock(market):
         cog.slot = cog.slot_of(at(4, 12, 0))
         await cog.step(at(4, 12, 10))
         assert cog.casino == {} and market.history("s")[0][2] == {"players": 1, "bets": 1, "stake": 100, "profit": 200, "expected": 4}
+        shown = ""
         for command, args in ((cog.trend, ("拉霸",)), (cog.show_all, ())):
             it = NS(guild_id=1, user=NS(id=2), response=AsyncMock())
             await command.callback(cog, it, *args)
+            shown += it.response.send_message.await_args.kwargs["embed"].description
         text = it.response.send_message.await_args.kwargs["embed"].description
+        assert "代幣不能換錢" in shown
         assert "賭場股" in text and "<#77>" in text and "暫停交易" in text  # 閒聊沒有找到頻道
 
     asyncio.run(run())
@@ -397,14 +403,18 @@ def test_connect_finds_channels(market, caplog):
 
 
 def test_stock_file_rules(tmp_path):
-    good = (sl.CONTENT / sl.FILE).read_text(encoding="utf-8")
+    for entry in sl.load_stocks().values():  # 專案內附的清單
+        if entry.kind == sl.CASINO:  # 玩家提早知道結果，也不能穩賺
+            assert (entry.rules["profit"] + entry.rules["activity"]) * entry.rules["leverage"] < 5
+    good = "".join(f"[{kind}]\n" + "".join(f"{k} = {v}\n" for k, v in rules.items()) for kind, rules in RULES.items())
+    good += '[[stocks]]\nid = "y"\nname = "拉霸娛樂"\ntype = "casino"\n'
     extra = good + '\n[[stocks]]\nid = "x"\nname = "測試"\ntype = "casino"\nchannel = "#賭場"\nprofit = 1.5\n'
     (tmp_path / sl.FILE).write_text(extra, encoding="utf-8")
     entry = sl.load_stocks(tmp_path)["x"]
-    assert entry.rules == SHARED["slots"].rules | {"profit": 1.5} and entry.channel == "賭場" and entry.counts("刮刮樂") and not entry.counts("🦹 搶劫行動")
+    assert entry.rules == RULES[sl.CASINO] | {"profit": 1.5} and entry.channel == "賭場" and entry.counts("刮刮樂") and not entry.counts("🦹 搶劫行動")
     for bad, text in (
         (extra + 'sentiment = 1\n', "不認得 sentiment"), (extra + 'games = ["麻將"]\n', "games 只能填"), (extra + 'leverage = 9\n', "不能超過 5"),
-        (extra.replace('"測試"', '"拉霸娛樂"'), "重複"), (good.replace("profit = 3 ", "# "), "profit"),
+        (extra.replace('"測試"', '"拉霸娛樂"'), "重複"), (good.replace("\nprofit = 3", ""), "profit"),
     ):
         (tmp_path / sl.FILE).write_text(bad, encoding="utf-8")
         with pytest.raises(CatalogError, match=text):

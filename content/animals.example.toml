@@ -22,7 +22,7 @@ injury = 60
 
 [[animals]]
 id = "rabbit"
-name = "野兔"
+name = "一直說遲到了的野兔"
 emoji = "🐇"
 area = "草原"
 weight = 50
@@ -31,7 +31,7 @@ image = "animals/rabbit.png"
 
 [[animals]]
 id = "turkey"
-name = "火雞"
+name = "準備變成嘉義雞肉飯的火雞"
 emoji = "🦃"
 area = "草原"
 weight = 35
@@ -40,7 +40,7 @@ image = "animals/turkey.png"
 
 [[animals]]
 id = "fox"
-name = "狐狸"
+name = "嫌葡萄很酸的狐狸"
 emoji = "🦊"
 area = "草原"
 weight = 15
@@ -49,7 +49,7 @@ image = "animals/fox.png"
 
 [[animals]]
 id = "boar"
-name = "野豬"
+name = "走錯交流道的野豬"
 emoji = "🐗"
 area = "森林"
 weight = 50
@@ -58,7 +58,7 @@ image = "animals/boar.png"
 
 [[animals]]
 id = "deer"
-name = "野鹿"
+name = "奈良逃家的野鹿"
 emoji = "🦌"
 area = "森林"
 weight = 35
@@ -67,7 +67,7 @@ image = "animals/deer.png"
 
 [[animals]]
 id = "wolf"
-name = "野狼"
+name = "騎著 125 的野狼"
 emoji = "🐺"
 area = "森林"
 weight = 15
@@ -76,7 +76,7 @@ image = "animals/wolf.png"
 
 [[animals]]
 id = "bear"
-name = "棕熊"
+name = "在找蜂蜜的棕熊"
 emoji = "🐻"
 area = "深山"
 weight = 70
@@ -85,7 +85,7 @@ image = "animals/bear.png"
 
 [[animals]]
 id = "tiger"
-name = "猛虎"
+name = "武松沒打到的猛虎"
 emoji = "🐅"
 area = "深山"
 weight = 25
@@ -94,7 +94,7 @@ image = "animals/tiger.png"
 
 [[animals]]
 id = "dragon"
-name = "山中古龍"
+name = "退休寫武俠的山中古龍"
 emoji = "🐲"
 area = "深山"
 weight = 5

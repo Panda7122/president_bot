@@ -14,7 +14,7 @@
 
 [[equipment]]
 id = "heat_lamp"
-name = "保溫燈"
+name = "滷味攤退役保溫燈"
 emoji = "💡"
 price = 3000
 type = "heat"
@@ -23,7 +23,7 @@ days = 30
 
 [[equipment]]
 id = "ceramic_heater"
-name = "陶瓷加熱器"
+name = "鶯歌陶瓷加熱器"
 emoji = "🔥"
 price = 8000
 type = "heat"
@@ -32,7 +32,7 @@ days = 60
 
 [[equipment]]
 id = "air_conditioner"
-name = "冷氣"
+name = "電費看了會冷的冷氣"
 emoji = "🧊"
 price = 6000
 type = "cool"
@@ -41,7 +41,7 @@ days = 60
 
 [[equipment]]
 id = "mister"
-name = "噴霧器"
+name = "阿嬤澆蘭花的噴霧器"
 emoji = "💦"
 price = 2000
 type = "humid"
@@ -50,7 +50,7 @@ days = 30
 
 [[equipment]]
 id = "dehumidifier"
-name = "除濕機"
+name = "梅雨季救星除濕機"
 emoji = "🌬️"
 price = 4000
 type = "dry"
@@ -59,7 +59,7 @@ days = 60
 
 [[equipment]]
 id = "terrarium"
-name = "保溫飼養箱"
+name = "保麗龍升級版保溫飼養箱"
 emoji = "📦"
 price = 5000
 type = "box"
@@ -68,7 +68,7 @@ days = 180
 
 [[equipment]]
 id = "controller"
-name = "恆溫恆濕控制器"
+name = "比男友貼心的恆溫恆濕控制器"
 emoji = "🎛️"
 price = 30000
 type = "controller"
@@ -76,7 +76,7 @@ days = 30
 
 [[equipment]]
 id = "wheel"
-name = "滾輪"
+name = "倉鼠健身房年費滾輪"
 emoji = "🎡"
 price = 1500
 type = "toy"
@@ -86,7 +86,7 @@ pets = ["hamster"]
 
 [[equipment]]
 id = "cat_tree"
-name = "貓跳台"
+name = "貓咪 101 貓跳台"
 emoji = "🪜"
 price = 3000
 type = "toy"
@@ -96,7 +96,7 @@ pets = ["cat"]
 
 [[equipment]]
 id = "chew_toy"
-name = "潔牙骨玩具"
+name = "啃到畢業的潔牙骨玩具"
 emoji = "🦴"
 price = 1500
 type = "toy"
@@ -106,7 +106,7 @@ pets = ["dog", "rabbit"]
 
 [[equipment]]
 id = "perch"
-name = "棲木與鏡子"
+name = "魔鏡啊魔鏡棲木與鏡子"
 emoji = "🪞"
 price = 2500
 type = "toy"

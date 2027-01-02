@@ -11,6 +11,7 @@ from .abilities import ABILITIES
 
 log = logging.getLogger(__name__)
 CONTENT = Path(__file__).parents[1] / "content"
+EXAMPLES_ONLY = False  # 測試時打開，不受自己改過的清單影響
 IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 MAX_IMAGE_BYTES = 8_000_000
 # 每個檔案裡有哪些設定
@@ -362,13 +363,23 @@ class Reader:
         return path
 
 
+def example(path: Path) -> Path:
+    """shop.toml 的範例是 shop.example.toml。"""
+    return path.with_suffix(".example.toml")
+
+
 def read_file(path: Path) -> dict:
+    """讀取清單，還沒建立自己的版本時使用範例。"""
+    source = path
+    if (EXAMPLES_ONLY or not path.exists()) and example(path).exists():
+        source = example(path)
+        log.info("使用範例清單 %s", source.name)
     try:
-        return tomllib.loads(path.read_text(encoding="utf-8"))
+        return tomllib.loads(source.read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise CatalogError(f"找不到 {path}") from None
     except (tomllib.TOMLDecodeError, UnicodeDecodeError) as error:
-        raise CatalogError(f"{path.name} 格式錯誤：{error}") from None
+        raise CatalogError(f"{source.name} 格式錯誤：{error}") from None
 
 
 def _element(r: Reader, default: str | None = None) -> str:

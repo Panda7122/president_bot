@@ -6,7 +6,7 @@
 
 [[fish]]
 id = "boot"
-name = "舊靴子"
+name = "阿公找很久的舊靴子"
 emoji = "🥾"
 weight = 12
 price = 1
@@ -15,7 +15,7 @@ image = "fish/boot.png"
 
 [[fish]]
 id = "seaweed"
-name = "水草"
+name = "鳳梨屋旁邊的水草"
 emoji = "🌿"
 weight = 10
 price = 2
@@ -24,23 +24,23 @@ image = "fish/seaweed.png"
 
 [[fish]]
 id = "small_fish"
-name = "小魚"
+name = "比奇堡居民納德"
 emoji = "🐟"
-weight = 30
+weight = 26
 price = 15
 image = "fish/small_fish.png"
 
 [[fish]]
 id = "tropical_fish"
-name = "熱帶魚"
+name = "又走失的尼莫"
 emoji = "🐠"
-weight = 18
+weight = 12
 price = 30
 image = "fish/tropical_fish.png"
 
 [[fish]]
 id = "shrimp"
-name = "蝦子"
+name = "有潔癖的蝦子賈克"
 emoji = "🦐"
 weight = 10
 price = 25
@@ -48,7 +48,7 @@ image = "fish/shrimp.png"
 
 [[fish]]
 id = "pufferfish"
-name = "河豚"
+name = "駕訓班的泡芙老師"
 emoji = "🐡"
 weight = 9
 price = 45
@@ -56,16 +56,16 @@ image = "fish/pufferfish.png"
 
 [[fish]]
 id = "crab"
-name = "螃蟹"
+name = "一毛都不想給的蟹老闆"
 emoji = "🦀"
-weight = 5
+weight = 4
 price = 60
 floor = true
 image = "fish/crab.png"
 
 [[fish]]
 id = "squid"
-name = "烏賊"
+name = "今天也不想上班的章魚哥"
 emoji = "🦑"
 weight = 4
 price = 80
@@ -73,7 +73,7 @@ image = "fish/squid.png"
 
 [[fish]]
 id = "octopus"
-name = "章魚"
+name = "很會躲貓貓的章魚漢克"
 emoji = "🐙"
 weight = 3
 price = 100
@@ -81,7 +81,7 @@ image = "fish/octopus.png"
 
 [[fish]]
 id = "lobster"
-name = "龍蝦"
+name = "練完胸的龍蝦賴瑞"
 emoji = "🦞"
 weight = 2
 price = 180
@@ -90,16 +90,49 @@ image = "fish/lobster.png"
 
 [[fish]]
 id = "shark"
-name = "鯊魚"
+name = "說魚是朋友的鯊魚布魯斯"
 emoji = "🦈"
-weight = 0.8
+weight = 0.5
 price = 500
 image = "fish/shark.png"
 
 [[fish]]
 id = "golden_fish"
-name = "黃金魚"
+name = "聽得懂三個願望的黃金魚"
 emoji = "🐟"
-weight = 0.2
+weight = 0.1
 price = 2000
 image = "fish/golden_fish.png"
+
+[[fish]]
+id = "dory"
+name = "剛剛說到哪的多莉"
+emoji = "🐟"
+weight = 9
+price = 30
+image = "fish/dory.png"
+
+[[fish]]
+id = "patrick"
+name = "住在石頭底下的派大星"
+emoji = "⭐"
+weight = 3
+price = 50
+floor = true
+image = "fish/patrick.png"
+
+[[fish]]
+id = "pearl"
+name = "蟹老闆的女兒珍珍"
+emoji = "🐳"
+weight = 0.4
+price = 400
+image = "fish/pearl.png"
+
+[[fish]]
+id = "mermaid"
+name = "珍珠美人魚露西亞"
+emoji = "🧜"
+weight = 0.15
+price = 1000
+image = "fish/mermaid.png"

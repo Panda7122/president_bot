@@ -10,7 +10,7 @@ name = "感冒"
 emoji = "🤧"
 hours = 72
 weight = 30
-text = "一直打噴嚏，沒什麼精神。"
+text = "一直打噴嚏，沒什麼精神。已經叫牠多喝熱水了。"
 
 [[illnesses]]
 id = "parasite"
@@ -18,7 +18,7 @@ name = "寄生蟲"
 emoji = "🪱"
 hours = 96
 weight = 20
-text = "吃很多卻越來越瘦。"
+text = "吃很多卻越來越瘦。先不要羨慕。"
 
 [[illnesses]]
 id = "pneumonia"
@@ -26,7 +26,7 @@ name = "肺炎"
 emoji = "🫁"
 hours = 36
 weight = 12
-text = "呼吸很喘，需要住院。"
+text = "呼吸很喘，需要住院。不是因為剛爬完樓梯。"
 
 [[illnesses]]
 id = "bad_shed"
@@ -35,7 +35,7 @@ emoji = "🩹"
 hours = 96
 weight = 25
 pets = ["snake", "gecko", "turtle", "crocodile"]
-text = "舊皮卡在身上脫不下來。"
+text = "舊皮卡在身上脫不下來。跟你脫緊身牛仔褲一樣。"
 
 [[illnesses]]
 id = "fracture"
@@ -43,7 +43,7 @@ name = "骨折"
 emoji = "🦴"
 hours = 72
 weight = 10
-text = "不小心摔傷，走路一拐一拐。"
+text = "不小心摔傷，走路一拐一拐。牠堅持是地板先動手的。"
 
 [[illnesses]]
 id = "blockage"
@@ -51,7 +51,7 @@ name = "腸阻塞"
 emoji = "🌀"
 hours = 24
 weight = 8
-text = "吞了不該吞的東西，非常緊急。"
+text = "吞了不該吞的東西，非常緊急。你不見的那隻襪子找到了。"
 
 [[illnesses]]
 id = "tumor"
@@ -59,7 +59,7 @@ name = "腫瘤"
 emoji = "🎗️"
 hours = 120
 weight = 6
-text = "摸到一個硬塊，只能開刀。"
+text = "摸到一個硬塊，只能開刀。請多陪陪牠。"
 
 # ---------- 治療 ----------
 # type 決定治療的功能：
@@ -76,7 +76,7 @@ type = "checkup"
 percent = 2
 success = 100
 danger = 0
-text = "健康恢復到 100，不能治療疾病。"
+text = "健康恢復到 100，不能治療疾病。附贈一支牠不想要的棒棒糖。"
 
 [[treatments]]
 id = "vaccine"
@@ -87,7 +87,7 @@ percent = 3
 success = 100
 danger = 0
 days = 30
-text = "30 天內生病的機率減少七成。"
+text = "30 天內生病的機率減少七成。打完會記恨你三天。"
 
 [[treatments]]
 id = "medicine"
@@ -98,7 +98,7 @@ percent = 3
 success = 80
 danger = 0
 cures = ["cold", "parasite", "bad_shed"]
-text = "吃藥觀察，失敗了可以再試。"
+text = "吃藥觀察，失敗了可以再試。藥包在肉裡，牠只吃了肉。"
 
 [[treatments]]
 id = "hospital"
@@ -109,7 +109,7 @@ percent = 8
 success = 90
 danger = 5
 cures = ["cold", "parasite", "bad_shed", "pneumonia"]
-text = "有專人照顧，成功率比吃藥高。"
+text = "有專人照顧，成功率比吃藥高。伙食比你家好。"
 
 [[treatments]]
 id = "bone_surgery"
@@ -120,7 +120,7 @@ percent = 10
 success = 85
 danger = 20
 cures = ["fracture"]
-text = "打鋼釘固定骨頭。"
+text = "打鋼釘固定骨頭。從此過機場安檢會嗶一聲。"
 
 [[treatments]]
 id = "bowel_surgery"
@@ -131,7 +131,7 @@ percent = 15
 success = 75
 danger = 40
 cures = ["blockage"]
-text = "緊急開刀取出異物。"
+text = "緊急開刀取出異物。順便找回遙控器。"
 
 [[treatments]]
 id = "tumor_surgery"
@@ -142,4 +142,4 @@ percent = 20
 success = 65
 danger = 50
 cures = ["tumor"]
-text = "高風險的大手術，先把身體養好再開刀。"
+text = "高風險的大手術，先把身體養好再開刀。醫師說會盡全力。"

@@ -40,7 +40,7 @@ id = "bubble_tea"
 name = "珍珠奶茶"
 rarity = "N"
 emoji = "🧋"
-text = "半糖少冰，珍珠加倍。"
+text = "半糖少冰，店員永遠聽成微糖去冰。"
 image = "cards/bubble_tea.png"
 
 [[cards]]
@@ -48,7 +48,7 @@ id = "rice_ball"
 name = "飯糰"
 rarity = "N"
 emoji = "🍙"
-text = "早餐店老闆娘的愛心。"
+text = "老闆娘叫每個人都是帥哥美女。"
 image = "cards/rice_ball.png"
 
 [[cards]]
@@ -56,7 +56,7 @@ id = "stinky_tofu"
 name = "臭豆腐"
 rarity = "N"
 emoji = "🍢"
-text = "聞起來越臭，吃起來越香。"
+text = "聞起來越臭，吃起來越香，樓上鄰居不這麼想。"
 image = "cards/stinky_tofu.png"
 
 [[cards]]
@@ -64,7 +64,7 @@ id = "ramen"
 name = "泡麵"
 rarity = "N"
 emoji = "🍜"
-text = "半夜三點的好朋友。"
+text = "等三分鐘，是人類最有耐心的時刻。"
 image = "cards/ramen.png"
 
 [[cards]]
@@ -72,7 +72,7 @@ id = "shaved_ice"
 name = "剉冰"
 rarity = "N"
 emoji = "🍧"
-text = "夏天的救命恩人。"
+text = "想到老闆加料的手勢，就覺得人間有愛。"
 image = "cards/shaved_ice.png"
 
 [[cards]]
@@ -80,7 +80,7 @@ id = "scooter"
 name = "機車"
 rarity = "N"
 emoji = "🛵"
-text = "等紅燈時的瀑布之一。"
+text = "待轉區裡，人人平等。"
 image = "cards/scooter.png"
 
 [[cards]]
@@ -88,7 +88,7 @@ id = "slippers"
 name = "藍白拖"
 rarity = "N"
 emoji = "🩴"
-text = "防身、打蟑螂、逛夜市三用。"
+text = "防身、打蟑螂、出國登機三用。"
 image = "cards/slippers.png"
 
 [[cards]]
@@ -96,7 +96,7 @@ id = "umbrella"
 name = "雨傘"
 rarity = "N"
 emoji = "☂️"
-text = "出門忘記帶，就一定會下雨。"
+text = "帶了不下，不帶就下，借出去就沒了。"
 image = "cards/umbrella.png"
 
 [[cards]]
@@ -104,7 +104,7 @@ id = "night_market"
 name = "夜市"
 rarity = "R"
 emoji = "🏮"
-text = "說好只逛一圈。"
+text = "說好只逛一圈，回家多了五公斤。"
 image = "cards/night_market.png"
 
 [[cards]]
@@ -112,7 +112,7 @@ id = "mahjong"
 name = "麻將"
 rarity = "R"
 emoji = "🀄"
-text = "三缺一，快來。"
+text = "三缺一，傷感情。"
 image = "cards/mahjong.png"
 
 [[cards]]
@@ -120,7 +120,7 @@ id = "mango"
 name = "芒果"
 rarity = "R"
 emoji = "🥭"
-text = "吃完整件白衣服都是證據。"
+text = "買回來的禮盒，不要隨便切好帶上飛機。"
 image = "cards/mango.png"
 
 [[cards]]
@@ -128,7 +128,7 @@ id = "squirrel"
 name = "校園松鼠"
 rarity = "R"
 emoji = "🐿️"
-text = "已經不怕人類了。"
+text = "台大校園的老學長，已經不怕人類了。"
 image = "cards/squirrel.png"
 
 [[cards]]
@@ -136,7 +136,7 @@ id = "hot_spring"
 name = "溫泉"
 rarity = "R"
 emoji = "♨️"
-text = "冬天不想起來的理由。"
+text = "泡完一定要喝的那瓶牛奶，才是本體。"
 image = "cards/hot_spring.png"
 
 [[cards]]
@@ -144,7 +144,7 @@ id = "sky_lantern"
 name = "許願燈火"
 rarity = "R"
 emoji = "🎇"
-text = "希望這次十連有金卡。"
+text = "寫了十個願望，九個是中樂透。"
 image = "cards/sky_lantern.png"
 
 [[cards]]
@@ -152,7 +152,7 @@ id = "black_bear"
 name = "台灣黑熊"
 rarity = "SR"
 emoji = "🐻"
-text = "胸前有一道白色的月亮。"
+text = "胸前的 V 是勝利，不是名牌。"
 image = "cards/black_bear.png"
 
 [[cards]]
@@ -160,7 +160,7 @@ id = "forest_train"
 name = "森林小火車"
 rarity = "SR"
 emoji = "🚂"
-text = "往雲海的方向前進。"
+text = "開得很慢，但比連假的國道快。"
 image = "cards/forest_train.png"
 
 [[cards]]
@@ -168,7 +168,7 @@ id = "high_mountain"
 name = "高山日出"
 rarity = "SR"
 emoji = "🌄"
-text = "為了這一刻，凌晨兩點起床。"
+text = "凌晨兩點起床，結果看到一整片白。"
 image = "cards/high_mountain.png"
 
 [[cards]]
@@ -176,7 +176,7 @@ id = "eel"
 name = "洄游的鰻魚"
 rarity = "SR"
 emoji = "🌊"
-text = "游了幾千公里才回家。"
+text = "游了幾千公里回家，結果變成便當。"
 image = "cards/eel.png"
 
 [[cards]]
@@ -184,7 +184,7 @@ id = "golden_dragon"
 name = "金龍"
 rarity = "SSR"
 emoji = "🐉"
-text = "傳說看到牠的人，當天刮刮樂都會中。"
+text = "看到牠的人，當天刮刮樂都會中，中一百。"
 image = "cards/golden_dragon.png"
 
 [[cards]]
@@ -192,5 +192,5 @@ id = "group_crown"
 name = "群主的皇冠"
 rarity = "SSR"
 emoji = "👑"
-text = "擁有它的人，說話會自動變粗體。"
+text = "戴上之後，說「收到」的人會變多。"
 image = "cards/group_crown.png"

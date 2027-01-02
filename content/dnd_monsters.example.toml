@@ -3,7 +3,7 @@
 # points 是強度，每場戰鬥會依隊伍人數湊滿點數。首領不看 points，血量和攻擊次數會隨人數增加
 [[monsters]]
 id = "goblin"
-name = "哥布林"
+name = "沒領到薪水的哥布林"
 emoji = "👺"
 hp = 9
 armor = 13
@@ -15,7 +15,7 @@ image = "dnd/goblin.png"
 
 [[monsters]]
 id = "wolf"
-name = "惡狼"
+name = "自稱小紅帽的惡狼"
 emoji = "🐺"
 hp = 11
 armor = 12
@@ -27,7 +27,7 @@ image = "dnd/wolf.png"
 
 [[monsters]]
 id = "slime"
-name = "酸液史萊姆"
+name = "轉生失敗的史萊姆"
 emoji = "🦠"
 hp = 18
 armor = 8
@@ -39,7 +39,7 @@ image = "dnd/slime.png"
 
 [[monsters]]
 id = "skeleton"
-name = "骷髏兵"
+name = "減肥過頭的骷髏兵"
 emoji = "💀"
 hp = 16
 armor = 13
@@ -51,7 +51,7 @@ image = "dnd/skeleton.png"
 
 [[monsters]]
 id = "zombie"
-name = "殭屍"
+name = "週一早上的殭屍"
 emoji = "🧟"
 hp = 24
 armor = 9
@@ -63,7 +63,7 @@ image = "dnd/zombie.png"
 
 [[monsters]]
 id = "wraith"
-name = "怨靈"
+name = "網購沒收到貨的怨靈"
 emoji = "👻"
 hp = 24
 armor = 13
@@ -75,7 +75,7 @@ image = "dnd/wraith.png"
 
 [[monsters]]
 id = "cultist"
-name = "邪教徒"
+name = "拉人直銷的邪教徒"
 emoji = "🧙"
 hp = 32
 armor = 13
@@ -87,7 +87,7 @@ image = "dnd/cultist.png"
 
 [[monsters]]
 id = "ogre"
-name = "食人魔"
+name = "吃到飽拒絕往來食人魔"
 emoji = "👹"
 hp = 50
 armor = 12
@@ -99,7 +99,7 @@ image = "dnd/ogre.png"
 
 [[monsters]]
 id = "golem"
-name = "石像魔像"
+name = "從復活節請假的石像"
 emoji = "🗿"
 hp = 60
 armor = 15
@@ -111,7 +111,7 @@ image = "dnd/golem.png"
 
 [[monsters]]
 id = "fire"
-name = "火元素"
+name = "忘記關瓦斯的火元素"
 emoji = "🔥"
 hp = 70
 armor = 14
@@ -123,7 +123,7 @@ image = "dnd/fire.png"
 
 [[monsters]]
 id = "goblin_king"
-name = "哥布林王"
+name = "拖欠薪水的哥布林王"
 emoji = "🤴"
 hp = 32
 armor = 14
@@ -135,7 +135,7 @@ image = "dnd/goblin_king.png"
 
 [[monsters]]
 id = "lich"
-name = "巫妖"
+name = "論文寫了三百年的巫妖"
 emoji = "☠️"
 hp = 60
 armor = 14
@@ -147,7 +147,7 @@ image = "dnd/lich.png"
 
 [[monsters]]
 id = "minotaur"
-name = "牛頭人首領"
+name = "被點成五分熟的牛頭人"
 emoji = "🐂"
 hp = 105
 armor = 15
@@ -159,7 +159,7 @@ image = "dnd/minotaur.png"
 
 [[monsters]]
 id = "red_dragon"
-name = "紅龍"
+name = "打房打不到的紅龍"
 emoji = "🐉"
 hp = 170
 armor = 17

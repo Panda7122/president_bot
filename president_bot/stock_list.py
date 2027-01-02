@@ -24,7 +24,7 @@ RULES = {
     CASINO: {"profit": (0, 50, False), "full_profit": (1, 10**9, True), "activity": (0, 50, False), "players": (1, 100, True), "noise": (0, 50, False), "leverage": (1, 5, True)},
 }
 FIELDS = {CHAT: {"voice"}, CASINO: {"games"}}
-COMMON = {"id", "name", "emoji", "type", "channel", "price"}
+COMMON = {"id", "name", "emoji", "type", "channel", "price", "text"}
 
 
 @dataclass(frozen=True)
@@ -38,6 +38,7 @@ class StockEntry:
     games: frozenset[str]  # 記錄用的遊戲名稱，空的代表全部
     price: int  # 元
     rules: dict[str, float]
+    text: str = ""
 
     @property
     def title(self) -> str:
@@ -83,7 +84,7 @@ def load_stocks(folder: Path = CONTENT) -> dict[str, StockEntry]:
         entry = StockEntry(
             r.id(), r.text("name", limit=20), r.text("emoji", "📈"), kind, r.text("channel", "", 100).lstrip("#"),
             r.text("voice", "", 100),
-            frozenset(GAMES[x] for x in r.names("games", GAMES, "、".join(GAMES))), r.number("price", 1, default=100), _rules(r, kind, shared[kind]),
+            frozenset(GAMES[x] for x in r.names("games", GAMES, "、".join(GAMES))), r.number("price", 1, default=100), _rules(r, kind, shared[kind]), r.text("text", "", 100),
         )
         if entry.price > 100_000:
             r.fail("price 不能超過 100000")
